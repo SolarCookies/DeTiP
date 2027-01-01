@@ -299,6 +299,23 @@ void NewTarget(cursorMarker_s* marker, obj::objMsg_s* msg, avatarInst_s* targete
   support::supportPinataMsg_Send_AbilityModify(targeted, kAbilityHome, homeType < 2 ? 1u : 0u);
 }
 
+// The cursor's target sent again once talking is undone, which the button menu shows its actions for. Different from the
+// original on purpose: it always sent the tool's avatar, so the menu lost the character the cursor was still on, and its
+// Talk action stayed away until the cursor had left the character and come back. The target only sends itself when it
+// changes. Without a target the tool's avatar is sent, as the original does.
+void AnnounceTargetAfterTalking(cursorMarker_s* marker) {
+  cursorInst_s* cursor = marker->cursor;
+  const cursorTarget_s* target = cursor->target;
+  const cursorTool_s* tool = cursor->tool;
+  avatarInst_s* avatar = tool != nullptr ? tool->avatar.get() : nullptr;
+  int32_t interfaceId = marker->helpMode;
+  if (target != nullptr && target->info.avatar != nullptr) {
+    avatar = target->info.avatar;
+    interfaceId = target->info.interfaceId;
+  }
+  support::supportPinataMsg_Send_CursorHasNewTargetEx(cursor, avatar, nullptr, static_cast<uint32_t>(interfaceId), static_cast<uint32_t>(util::AppSceneType(cursor->base.scene)));
+}
+
 // Message 135: a shop service ended on this box: the shop undone and left, and the service slot of the cursor's session
 // key freed.
 void ShopServiceEnded(cursorMarker_s* marker, obj::objMsg_s* msg, avatarInst_s* targeted) {
@@ -400,7 +417,7 @@ DETIP_NATIVE(sub_822D1060, cursorMarker_meSetUpTalking);
 // cursorMarker_meCleanUpTalking(marker, avatar): the talking set up undone while its hijack and talk hold are still
 // there: the cursor detached, the action group before talking back, the cursor (and its partner) unhijacked and let go,
 // the controls frozen for a tick, the camera reset and, unless a partner watched, the avatar's kept camera distance and
-// height put back once the player has talked before or outside the tutorial; then the cursor's new target sent. The
+// height put back once the player has talked before or outside the tutorial; then the cursor's target sent again. The
 // original returns what its last call left in r3; no caller reads it.
 void cursorMarker_meCleanUpTalking(cursorMarker_s* marker, avatarInst_s* avatar) {
   if (marker->attached == 0) {
@@ -442,13 +459,8 @@ void cursorMarker_meCleanUpTalking(cursorMarker_s* marker, avatarInst_s* avatar)
     camera->height = height;
     CameraBody(camera)->wantedDistance = height;
   }
-  cursorInst_s* owner = marker->cursor;
   marker->attached = 0;
-  const int32_t sceneType = util::AppSceneType(owner->base.scene);
-  // The original reads the tool's avatar without checking the tool.
-  const cursorTool_s* tool = owner->tool;
-  avatarInst_s* held = tool != nullptr ? tool->avatar.get() : nullptr;
-  support::supportPinataMsg_Send_CursorHasNewTargetEx(owner, held, nullptr, static_cast<uint32_t>(marker->helpMode), static_cast<uint32_t>(sceneType));
+  AnnounceTargetAfterTalking(marker);
 }
 DETIP_NATIVE(sub_822D1308, cursorMarker_meCleanUpTalking);
 
