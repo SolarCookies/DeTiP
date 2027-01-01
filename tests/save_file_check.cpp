@@ -355,6 +355,13 @@ void ChecksOfTheEnd() {
   Check(Read(save) == Save('c') && Read(platform::SavePreviousPath(save)) == Save('b'), "a save after the end is in place at once");
 }
 
+// The player's saves are in Documents\detip when no other folder is asked for. Nothing is written there.
+void ChecksOfTheFolder(const std::filesystem::path& content) {
+  platform::FilesSetRoots({.contentRoot = content});
+  const std::filesystem::path documents = platform::DocumentsFolder();
+  Check(platform::SaveRoot() == (documents.empty() ? platform::PlayerFolder() : documents) / "detip", "saves go to detip under Documents");
+}
+
 }  // namespace
 
 int main(int count, char** arguments) {
@@ -364,6 +371,7 @@ int main(int count, char** arguments) {
   }
   const std::filesystem::path folder = std::filesystem::temp_directory_path() / std::format("detip_save_file_check_{}", std::chrono::steady_clock::now().time_since_epoch().count());
   std::filesystem::create_directories(folder);
+  ChecksOfTheFolder(folder);
   platform::FilesSetRoots({.contentRoot = folder, .saveRoot = folder / "saves"});
   ChecksOfAGoodSave();
   ChecksOfFailedSaves();

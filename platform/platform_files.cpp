@@ -27,8 +27,8 @@
 
 namespace detip::native::platform {
 
-// The one place the folder's name is written: the current game's save folder, kept so its saves load.
-const std::string_view kSaveFolderName = "retip";
+// The one place the folder's name is written.
+const std::string_view kSaveFolderName = "detip";
 
 namespace {
 

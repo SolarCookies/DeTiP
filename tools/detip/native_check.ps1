@@ -98,17 +98,11 @@ $forbidden = @(
   @{ Pattern = '\brex/'; What = 'a rex/ header' },
   @{ Pattern = '^\s*#\s*include\s*[<"][^>"]*\bdecomp(_native)?/'; What = 'an include of decomp/ code' }
 )
-# Lines the rule lets through, each named exactly with its reason. The save folder's name is the current game's, kept so
-# its saves load (docs/detip_native.md, The platform layer); it is data, not a reference to the old game's code.
-$allowed = @(
-  @{ File = 'platform\platform_files.cpp'; Line = 'const std::string_view kSaveFolderName = "retip";' }
-)
 $violations = 0
 foreach ($file in Get-ChildItem $source -Recurse -File) {
   $relative = [System.IO.Path]::GetRelativePath($root, $file.FullName)
   foreach ($rule in $forbidden) {
     foreach ($hit in Select-String -Path $file.FullName -Pattern $rule.Pattern) {
-      if ($allowed | Where-Object { $_.File -eq $relative -and $_.Line -eq $hit.Line.Trim() }) { continue }
       $violations++
       "ISOLATION ${relative}:$($hit.LineNumber): $($rule.What): $($hit.Line.Trim())"
     }

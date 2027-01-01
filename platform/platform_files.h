@@ -5,8 +5,8 @@
 //
 // * The content root is the installed content (docs/native_install.md): the `content` folder an install made, with its
 //   manifest.json, index.csv and a folder per asset type. Read only.
-// * The save root is where saves live. It is the folder the current game keeps them in, Documents\<kSaveFolderName>,
-//   laid out as the console's content storage was, so saves the current game wrote load as they are:
+// * The save root is where saves live. It is Documents\<kSaveFolderName>, laid out as the console's content
+//   storage was, so saves the recompilation wrote load once they are copied into it:
 //
 //     <save root>\<profile XUID, 16 hex digits>\<title id, 8 hex digits>\<content type, 8 hex digits>\<content name>\...
 //     <save root>\<profile XUID>\<title id>\Headers\<content type>\<content name>.header
@@ -27,7 +27,7 @@
 
 namespace detip::native::platform {
 
-// The folder under Documents the current game keeps its saves in.
+// The folder under Documents the saves are in.
 extern const std::string_view kSaveFolderName;
 
 // The game's title id, the folder under a profile its content is kept in.

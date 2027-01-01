@@ -43,7 +43,7 @@ const fs::path kAccount = fs::path("rexliveless") / "account.json";
 int main() {
   const fs::path root = fs::temp_directory_path() / "detip_save_move_check";
   fs::remove_all(root);
-  const fs::path app = root / "app" / "retip";
+  const fs::path app = root / "app" / "detip";
   const fs::path shared = root / "games" / "DeTiP" / "saves";
 
   Check(platform::MoveSaves(app, shared) == SaveMove::kNothing && !fs::exists(shared), "no saves, nothing made");
@@ -58,7 +58,7 @@ int main() {
   Check(platform::MoveSaves(app, shared) == SaveMove::kMoved, "moved");
   Check(Read(shared / kProfile) == "first" && fs::file_size(shared / kAccount) == 3 << 20 && fs::exists(shared / "empty.txt"), "every file is there, whole");
   Check(!fs::exists(shared / "left.txt") && !fs::exists(root / "games" / "DeTiP" / "saves.part"), "nothing is left of a copy that was cut short");
-  Check(!fs::exists(app) && Read(root / "app" / "retip_moved" / kProfile) == "first", "the old folder has another name");
+  Check(!fs::exists(app) && Read(root / "app" / "detip_moved" / kProfile) == "first", "the old folder has another name");
   Check(platform::MoveSaves(app, shared) == SaveMove::kNothing, "and is not moved again");
 
   Write(app / kProfile, "second");
