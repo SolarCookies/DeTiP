@@ -15,6 +15,11 @@
 #include <vector>
 
 #include "game/tags/tags_raw.h"
+#include "ml/ml_types.h"
+
+namespace detip::native::app {
+struct appScene_s;
+}  // namespace detip::native::app
 
 namespace detip::native::avatar {
 struct avatarInst_s;
@@ -45,8 +50,18 @@ std::optional<std::vector<PhotoCrate>> ReadCrates(std::span<const uint8_t> chunk
 // The key of a thing in the crate whose mod is missing; empty when it can be made.
 std::string MissingMod(const PhotoCrate& crate);
 
-// The crate read, checked and put with the post office's received crates, as one a friend sent. False (logged) when it is
-// refused. On the game's thread, with the player's garden in play.
-bool DeliverCrate(PhotoCrate crate);
+// A pinata of the scene as a crate it alone is packed in. It is not to be used after this but to be removed. On the game's
+// thread.
+PhotoCrate PackAlone(app::appScene_s* scene, avatar::avatarInst_s* avatar);
+
+// The crate read, checked and made, closed and received, in no scene: nothing of it is seen, saved or sent to other players.
+// Null (logged) when it is refused. Its owner frees it with FreeCrate. On the game's thread, with the player's garden in play.
+avatar::avatarInst_s* MakeCrate(const PhotoCrate& crate, app::appScene_s* scene, const ml::mlVec& at);
+// What is still in a crate, packed again. None when nothing is.
+std::optional<PhotoCrate> PackRest(avatar::avatarInst_s* crate);
+void FreeCrate(avatar::avatarInst_s* crate);
+
+// The crate read, checked and put with the received crates at the post office. False (logged) when it is refused.
+bool DeliverCrate(const PhotoCrate& crate);
 
 }  // namespace detip::native::photos

@@ -7,6 +7,11 @@
 #include <bit>
 #include <cstdint>
 #include <cstring>
+#include <iterator>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
 
 #include "core/native.h"
 #include "game/app/app_trap_areas.h"
@@ -16,7 +21,11 @@
 #include "game/gl/gl_string/gl_string.h"
 #include "game/pad/pad.h"
 #include "game/pad/pad_types.h"
+#include "game/photos/photo_folder.h"
+#include "game/photos/photo_gallery.h"
+#include "game/photos/photo_release.h"
 #include "game/render/render_photo.h"
+#include "game/replay/replay.h"
 #include "game/scene/scene_obj.h"
 #include "game/support/support_avatar/support_avatar.h"
 #include "game/support/support_core.h"
@@ -110,6 +119,8 @@ constexpr float kStepHalf = 0.5f;
 constexpr float kFadeLength = std::bit_cast<float>(0x3EB33333u);  // 0.35, a float of the guest's data (0x82BC0EE4)
 
 uiXuiClassStatics_s g_photoScrollyListClass;  // 0x83D215A8, 0x83D215A4
+
+std::vector<photos::PhotoCrate> g_released;  // native only: the pinata taken out of a photo, until the photo is saved without it
 
 // The scrolly list's pinata scene part and its scene (the list is a pinata scene at its start).
 uiXuiScenePinata_s* ListPinata(uiXuiScrollyList_s* list) {
@@ -289,6 +300,24 @@ void AddContentPhoto(uiPhotosSlideshow_s* self, const platform::ContentData_s* i
   photo->pageSlot = -1;
   ++self->loadedCount;
   NoteDevice(self, item->deviceId);
+}
+
+// Native only: a picture of the pictures folder added as the player's own content, under the names the gallery gave it.
+void AddFolderPicture(uiPhotosSlideshow_s* self, const photos::GalleryPicture& picture) {
+  auto* photo = static_cast<uiPhoto_s*>(ds::dsList2InsertAndClear(&self->photos));
+  photo->isContent = 1;
+  platform::ContentData_s* const content = ContentOf(photo);
+  const std::u16string title = photos::PathOf(picture.title).u16string();
+  title.copy(content->displayName, std::size(content->displayName) - 1);
+  picture.content.copy(content->fileName, std::size(content->fileName) - 1);
+  photo->imageSlot = -1;
+  photo->pageSlot = -1;
+  ++self->loadedCount;
+}
+
+// Native only: whether a photo is one of the pictures folder alone, with no content file.
+bool IsOfFolder(const uiPhoto_s* photo) {
+  return photo->isContent != 0 && photos::IsFolderPicture(uiPhotoContentName(photo));
 }
 
 // A photo of an unlocked image's slot added, cleared, with the slot as its image and page slot.
@@ -493,24 +522,68 @@ const uiXuiSceneFuncs_s* SlideshowVtable() {
   });
 }
 
+// Native only: a folder picture asked of the gallery, and its image and page loaded once it is there. False when it cannot be.
+bool LoadFolderPicture(uiPhotosSlideshow_s* self, uiPhoto_s* photo, bool forImage) {
+  const std::string_view content = uiPhotoContentName(photo);
+  const photos::PictureLoad load = photos::photoGalleryLoad(content);
+  if (load == photos::PictureLoad::kLoaded) {
+    if (forImage) {
+      PhotosSlideshow___MeLoadPhotoImage(self, photo);
+    }
+    if (photo->pageSlot == -1) {
+      PhotosSlideshow___MeLoadPhotoPage(self, photo);
+    }
+    photo->file.done = 1;
+  }
+  if (load != photos::PictureLoad::kLoading) {
+    photos::photoGalleryLetGo(content);
+  }
+  return load != photos::PictureLoad::kFailed;
+}
+
+// The slideshow left for the garden with the plain cursor in hand.
+void CloseToCursor(uiPhotosSlideshow_s* self) {
+  app::appScene_s* const scene = garden::gardenMainGetTopMostGardenScene();
+  cursor::cursorMain_s* const cursors = scene != nullptr ? cursor::appSceneGetCursorMain(scene) : nullptr;
+  cursor::cursorInst_s* const cursor = cursors != nullptr ? cursor::cursorMainGetFirstCursor(cursors) : nullptr;
+  if (cursor != nullptr) {
+    PhotosSlideshow___MeSetState(self, kClosed);
+    cursor::cursorInstOpenToolEx(cursor, 0, 1, 1, nullptr, 0);
+  }
+}
+
 // State 1: once the enumeration is done, every item that is the player's own photo content becomes a photo (up to
-// 400); then state 2, or 25 with 400 or more.
+// 400); then state 2, or 25 with 400 or more. Natively the pictures of the pictures folder join them.
 uint32_t TickEnumerate(uiPhotosSlideshow_s* self) {
   fs::fsGameEnumInstTick(self->enumeration);
   fs::fsGameEnumInst_s* enumeration = self->enumeration;
   if (enumeration->pending != 0) {
     return 0;
   }
-  self->loadedCount = 0;
   const uint32_t found = enumeration->itemCount;
-  if (found != 0) {
-    ds::dsList2ConstructX(&self->photos, static_cast<int32_t>(sizeof(uiPhoto_s)), static_cast<int32_t>(found), 0);
+  const auto* const items = static_cast<const platform::ContentData_s*>(enumeration->buffer.get());
+  std::vector<std::string> names;
+  for (uint32_t item = 0; item < found; ++item) {
+    names.emplace_back(items[item].fileName);
+  }
+  const std::vector<photos::GalleryPicture>* const pictures = photos::photoGalleryLook(names);
+  if (pictures == nullptr) {
+    return 0;
+  }
+  self->loadedCount = 0;
+  if (found + pictures->size() != 0) {
+    ds::dsList2ConstructX(&self->photos, static_cast<int32_t>(sizeof(uiPhoto_s)), static_cast<int32_t>(found + pictures->size()), 0);
     for (uint32_t item = 0; item < found; ++item) {
-      const auto* content = static_cast<const platform::ContentData_s*>(self->enumeration->buffer.get()) + item;
+      const platform::ContentData_s* const content = items + item;
       if (support::supportPinataPhoto_meIsOwnContentName(content->fileName) == 0 || self->loadedCount >= static_cast<int32_t>(kMaxPhotos)) {
         continue;
       }
       AddContentPhoto(self, content);
+    }
+    for (const photos::GalleryPicture& picture : *pictures) {
+      if (self->loadedCount < static_cast<int32_t>(kMaxPhotos)) {
+        AddFolderPicture(self, picture);
+      }
     }
   }
   fs::fsGameEnumInstRelease(self->enumeration);
@@ -635,6 +708,9 @@ uint32_t TickWrite(uiPhotosSlideshow_s* self, uint32_t done, uint32_t failed, bo
 // browsed. A photo without a file unit enters state 21 again.
 uint32_t TickDelete(uiPhotosSlideshow_s* self) {
   uiPhoto_s* photo = CurrentPhoto(self);
+  if (IsOfFolder(photo)) {
+    return kDeleted;  // native only: the gallery moves its file
+  }
   app::appMainFileUnit_s* unit = photo->file.unit;
   if (unit == nullptr) {
     self->state = 0;
@@ -893,6 +969,15 @@ void EnterWriteFailed(uiPhotosSlideshow_s* self, uint8_t* aid, bool clearCards, 
   ShowFailedToSavePip(self, photo, aid);
 }
 
+// Native only: the pinata just captured put into the photo's picture too, made from the card as releasing it makes it.
+void PutCaptureInPicture(uiPhotosSlideshow_s* self, const uiPhoto_s* photo) {
+  if (replay::replayPlaying() && !replay::replayPhotosNoted()) {
+    return;  // a recording from before did not make it
+  }
+  PhotosSlideshow___MeCreatePhotoPinata(self);
+  photos::photoGalleryAdd(uiPhotoContentName(photo), PhotosSlideshowPackPinata());
+}
+
 // State 11: the photo's file let go, the vision card drawn with the photo and shown as the photo's image, and the game
 // autosaved.
 void EnterWritten(uiPhotosSlideshow_s* self) {
@@ -906,6 +991,7 @@ void EnterWritten(uiPhotosSlideshow_s* self) {
   uiSceneRenderToTexture(card);
   uiXuiSystemImageElementSetTexture(self->photoImage, PhotosVisioncardGetTexture(uiGetPhotosVisionCard()));
   CloseSavingIndicator(self);
+  PutCaptureInPicture(self, photo);  // native only
   support::supportPinataSaveGameAutoSaveToDefaultSpot(1, 1, 0, 1);
 }
 
@@ -919,7 +1005,8 @@ void EnterWaitPending(uiPhotosSlideshow_s* self) {
   ShowSavingIndicator(self);
 }
 
-// State 19: the vision card blanked and the photo shown, its file let go, then the sent pip with the image's tag.
+// State 19: the vision card blanked and the photo shown, its file let go, then the sent pip with the image's tag. Natively a
+// pinata that can be placed at once was not sent: the player gets it in hand.
 void EnterSentPip(uiPhotosSlideshow_s* self) {
   ListButtonsOff(self);
   uiPhoto_s* photo = CurrentPhoto(self);
@@ -927,6 +1014,11 @@ void EnterSentPip(uiPhotosSlideshow_s* self) {
   uiXuiSystemImageElementSetTexture(self->photoImage, photo->image);
   LetGoFile(photo);
   CloseSavingIndicator(self);
+  if (!g_released.empty()) {
+    photos::photoRelease({}, {}, std::exchange(g_released, {}));
+    CloseToCursor(self);
+    return;
+  }
   ShowTagPip(self, self->aidSent, static_cast<int32_t>(ImageSlot(self, photo)->header.statsA[0]));
 }
 
@@ -960,6 +1052,9 @@ void EnterDelete(uiPhotosSlideshow_s* self) {
   uiPhoto_s* photo = PhotoAt(self, current);
   photo->file.open = nullptr;
   photo->file.unit = nullptr;
+  if (IsOfFolder(photo)) {
+    return;
+  }
   photo->file.unit = app::appMainFileUnitInitDelete(-1, support::supportPinataSaveGameGetContent()->device, ContentOf(photo));
 }
 
@@ -969,6 +1064,7 @@ void EnterDeleted(uiPhotosSlideshow_s* self) {
   ListButtonsOff(self);
   uiPhoto_s* photo = CurrentPhoto(self);
   LetGoFile(photo);
+  photos::photoGalleryDelete(uiPhotoContentName(photo));  // native only
   uiPhotoImageSlot_s* image = ImageSlot(self, photo);
   if (image->header.pictureSet == 0) {
     return;
@@ -1049,7 +1145,11 @@ bool EnterState(uiPhotosSlideshow_s* self, uint32_t state, uint8_t* aid) {
     case kSendToCrate:
       ListButtonsOff(self);
       PhotosSlideshow___MeCreatePhotoPinata(self);
-      PhotosSlideshow___MeSendPinataToCrate(self);
+      if (photos::photoReleaseIsPossible()) {
+        g_released.push_back(PhotosSlideshowPackPinata());  // native only: placed once the photo is saved without it
+      } else {
+        PhotosSlideshow___MeSendPinataToCrate(self);
+      }
       ClearImageCards(ImageSlot(self, CurrentPhoto(self)));
       LoadThumbnail();
       break;
@@ -1286,6 +1386,10 @@ uint32_t PhotosSlideshow___MeLoadNextPhoto(uiPhotosSlideshow_s* self) {
       return 1;
     }
   }
+  if (IsOfFolder(photo)) {
+    self->removeIndex = LoadFolderPicture(self, photo, forImage) ? self->removeIndex : found;
+    return 0;
+  }
   if (photo->file.active == 0) {
     support::supportPinataPermissions_meOpenContent(&photo->file);
     return 0;
@@ -1489,6 +1593,8 @@ void PhotosSlideshow__OnDestroy(uiPhotosSlideshow_s* self) {
     self->savingIndicator = 0xFFFFFFFFu;
   }
   PhotosSlideshow___MeClearDetails(self);
+  photos::photoGalleryClose();  // native only
+  g_released.clear();
   if (self->params.receivedCards != nullptr) {
     meVisionFreeCards();
     self->params.receivedCards = nullptr;
@@ -1534,7 +1640,7 @@ DETIP_NATIVE(sub_82624CD0, PhotosSlideshow__OnDestroy);
 // frees the received vision cards. Ui actions: 80 goes back to the list (to the new photos first, state 5 from 23,
 // while there are any; else state 3), 82 ends the slideshow (26) into the top garden's first cursor's tool 0, 201 ends
 // it and closes the bag, 202 asks to delete (20), 203 uploads (6), 204 asks for a tag (7), 205 sends the pinata to the
-// crate (16). Then the scene's own handling.
+// crate (16), or natively releases what the photo's picture holds. Then the scene's own handling.
 void PhotosSlideshow__GameMessageHandler(uiPhotosSlideshow_s* self, obj::objMsg_s* msg) {
   const uint32_t id = msg->id;
   if (id == kMsgAvatarGone || id == kMsgAvatarRemoved) {
@@ -1566,20 +1672,9 @@ void PhotosSlideshow__GameMessageHandler(uiPhotosSlideshow_s* self, obj::objMsg_
         PhotosSlideshow___MeSetState(self, kLoadPhotos);
       }
       break;
-    case 82: {
-      app::appScene_s* scene = garden::gardenMainGetTopMostGardenScene();
-      if (scene != nullptr) {
-        cursor::cursorMain_s* cursors = cursor::appSceneGetCursorMain(scene);
-        if (cursors != nullptr) {
-          cursor::cursorInst_s* cursor = cursor::cursorMainGetFirstCursor(cursors);
-          if (cursor != nullptr) {
-            PhotosSlideshow___MeSetState(self, kClosed);
-            cursor::cursorInstOpenToolEx(cursor, 0, 1, 1, nullptr, 0);
-          }
-        }
-      }
+    case 82:
+      CloseToCursor(self);
       break;
-    }
     case 201:
       PhotosSlideshow___MeSetState(self, kClosed);
       cursor::cursorToolBagCloseScene();
@@ -1593,9 +1688,17 @@ void PhotosSlideshow__GameMessageHandler(uiPhotosSlideshow_s* self, obj::objMsg_
     case 204:
       PhotosSlideshow___MeSetState(self, kAskTag);
       break;
-    case 205:
-      PhotosSlideshow___MeSetState(self, kSendToCrate);
+    case 205: {
+      // Native only: what the photo's picture holds goes into the player's hand.
+      const std::string_view content = uiPhotoContentName(CurrentPhoto(self));
+      if (photos::photoReleaseIsPossible() && photos::photoGalleryHolds(content)) {
+        photos::photoGalleryRelease(content);
+        CloseToCursor(self);
+      } else {
+        PhotosSlideshow___MeSetState(self, kSendToCrate);
+      }
       break;
+    }
     default:
       XuiClass_Scene_Pinata__GameMessageHandler(&self->scene, msg);
       return;

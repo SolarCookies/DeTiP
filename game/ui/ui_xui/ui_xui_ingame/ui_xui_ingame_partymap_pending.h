@@ -13,6 +13,7 @@
 
 #include "game/fs/fs_pending.h"
 #include "game/obj/obj_types.h"
+#include "game/photos/photo_crates.h"
 #include "game/ui/ui_xui/ui_xui_ingame/ui_xui_ingame_avatar/ui_xui_ingame_avatar_xui_pending.h"
 #include "game/ui/ui_xui/ui_xui_class/ui_xui_class_pinata/ui_xui_class_pinata_lists.h"
 #include "game/ui/ui_xui/ui_xui_module_pending.h"
@@ -237,6 +238,7 @@ void PhotosSlideshow___MeShowPhoto(uiPhotosSlideshow_s* self);
 void PhotosSlideshow___MeUpdateAbilities(uiPhotosSlideshow_s* self);
 void PhotosSlideshow___MeCreatePhotoPinata(uiPhotosSlideshow_s* self);
 void PhotosSlideshow___MeSendPinataToCrate(uiPhotosSlideshow_s* self);
+photos::PhotoCrate PhotosSlideshowPackPinata();  // native only: packed for a picture instead of being sent
 void PhotosSlideshow___MeDeleteCurrentPhoto(uiPhotosSlideshow_s* self);
 void PhotosSlideshow___MeRemovePhoto(uiPhotosSlideshow_s* self);
 void PhotosSlideshow___MeLoadPhotoPage(uiPhotosSlideshow_s* self, uiPhoto_s* photo);

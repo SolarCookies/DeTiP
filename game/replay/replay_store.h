@@ -60,6 +60,7 @@ struct replaySegmentInfo_s {
   std::map<std::string, std::string> options;
   bool optionsComplete = false;  // every test option that changed the game is in options, and route steps are events
   bool settingsScreenNoted = false;  // the PC settings screen's opening and closing are events (since 2026-12-20)
+  bool photosNoted = false;          // what the photo gallery finds in its folder is an event (since 2027-01-01)
   std::string modSet;                 // the identity of its mods, empty for none; segment.json only names mods when there are any
   std::vector<replayModInfo_s> mods;  // in load order
   uint64_t frames = 0;

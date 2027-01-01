@@ -19,6 +19,7 @@
 #include <cstdint>
 #include <functional>
 #include <optional>
+#include <span>
 #include <vector>
 
 #include "render/render_types.h"
@@ -62,6 +63,10 @@ renderPhotoReader renderTextureGetPhotoReader(renderTexture_s* texture);
 // Native only, for the photo's thumbnail: a JPEG decoded, scaled to width by height and saved as JPEG again at most
 // maxBytes (D3DXCreateTextureFromFileInMemoryEx then D3DXSaveTextureToFileInMemory). Null when it does not decode.
 renderBuffer_s* renderJpegResizedInMemory(const renderBuffer_s* jpeg, uint32_t width, uint32_t height, uint32_t maxBytes);
+
+// Native only, for the album's pictures from the pictures folder: a picture of 8 bit grey, RGB or RGBA pixels (rows packed)
+// scaled to width by height and saved as a JPEG of at most maxBytes. Empty when it does not fit. On any thread.
+std::vector<uint8_t> renderPictureToJpeg(std::span<const uint8_t> pixels, uint32_t channels, uint32_t fromWidth, uint32_t fromHeight, uint32_t width, uint32_t height, uint32_t maxBytes);
 
 // The ID3DXBuffer calls (inlined): a buffer's bytes and their count, and its release (a texture's too). A texture has
 // no bytes.

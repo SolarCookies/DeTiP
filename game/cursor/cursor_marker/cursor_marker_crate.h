@@ -51,6 +51,13 @@ void cursorMarkerCrateDropCarried(cursorMarker_s* marker, avatar::avatarInst_s* 
 // read). An emptied crate is cashed in, else the marker recoils.
 void cursorMarkerCrateGiveUnpackedItemsToGarden(cursorMarker_s* marker, uint32_t a, uint32_t count);
 
+// The crate the marker points at unpacked by this box, when it holds something there is room for.
+void cursorMarkerCrateStartUnpacking(cursorMarker_s* marker, avatar::avatarInst_s* crate);
+
+// Native only: a crate in no scene unpacked at once, its first thing in the marker's hand. False when nothing in it can be
+// placed now. For the host's own cursor with nothing in hand.
+bool cursorMarkerCrateOpenInHand(cursorMarker_s* marker, avatar::avatarInst_s* crate);
+
 // The crate the marker carries and what it points at shown. Returns whether the crate can take the target.
 uint32_t cursorMarkerCrateShowTargetInfo(cursorMarker_s* marker, avatar::avatarInst_s* target);
 

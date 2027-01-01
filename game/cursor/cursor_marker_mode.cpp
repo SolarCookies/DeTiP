@@ -1079,7 +1079,9 @@ void EnterUnpackCrate(const ModeChange& change) {
   if (crate == nullptr || !marker_util::IsLocal(marker)) {
     return;
   }
-  ui::uiGameAvatarShowDisplay(marker->cursor, crate);
+  if (crate->scene != nullptr) {  // native only: a picture's crate is in no scene and shows nothing
+    ui::uiGameAvatarShowDisplay(marker->cursor, crate);
+  }
   IdleTarget(change.target);
   AddToSceneCursors(marker, crate);
   SetDeflect(marker, kDeflectUnpackingCrate, 1);

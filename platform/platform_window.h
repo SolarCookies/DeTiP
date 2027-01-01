@@ -73,6 +73,8 @@ class Window {
 
   // The files dropped on the window since the last call, for the thread that pumps events.
   std::vector<std::filesystem::path> TakeDroppedFiles() { return std::exchange(droppedFiles_, {}); }
+  // A file as if it was dropped on the window, for a test run.
+  void DropFile(std::filesystem::path file) { droppedFiles_.push_back(std::move(file)); }
 
   // A live resize. While the system runs its own loop to size or move the window (dragging its edge or title bar, or
   // its title bar menu, on Windows), PumpEvents does not return until the loop ends, so the program's frames would

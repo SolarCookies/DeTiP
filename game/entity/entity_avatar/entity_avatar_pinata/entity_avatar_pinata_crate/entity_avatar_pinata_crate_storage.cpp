@@ -17,6 +17,7 @@
 #include "game/entity/entity_body_types.h"
 #include "game/entity/entity_scenecontrol/entity_scenecontrol_pinata/entity_scenecontrol_pinata_challenges.h"
 #include "game/entity/entity_strategy/entity_strategy_types.h"
+#include "game/garden/garden_in_play.h"
 #include "game/gl/gl_mem/gl_mem.h"
 #include "game/modding/variants/variant_wearers.h"
 #include "game/obj/obj.h"
@@ -871,7 +872,7 @@ uint32_t meEntityAvatarPinataCrateStorageUnpackPests(avatarInst_s* crate, uint32
     if (room == 0) {
       break;
     }
-    entityAvatarPinataCrateStorageCreate(crate, i, crate->scene, 0u);
+    entityAvatarPinataCrateStorageCreate(crate, i, crate->scene != nullptr ? crate->scene.get() : garden::gardenMainGetSceneInPlay(), 0u);  // native only: a picture's crate is in no scene
     avatar::avatarPosSet(part->storage.units[i].target, &pos);
   }
   if (room != 0) {

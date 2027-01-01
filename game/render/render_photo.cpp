@@ -271,6 +271,23 @@ renderBuffer_s* renderJpegResizedInMemory(const renderBuffer_s* jpeg, uint32_t w
   return SavedAsJpeg(picture, maxBytes);
 }
 
+std::vector<uint8_t> renderPictureToJpeg(std::span<const uint8_t> pixels, uint32_t channels, uint32_t fromWidth, uint32_t fromHeight, uint32_t width, uint32_t height, uint32_t maxBytes) {
+  const size_t count = size_t(fromWidth) * fromHeight;
+  if (count == 0 || channels == 0 || pixels.size() != count * channels) {
+    return {};
+  }
+  std::vector<uint8_t> rgba(count * kChannels, 0xFF);
+  for (size_t i = 0; i < count; ++i) {
+    for (uint32_t c = 0; c < 3; ++c) {
+      rgba[i * kChannels + c] = pixels[i * channels + (channels >= 3 ? c : 0)];
+    }
+  }
+  renderBuffer_s* const jpeg = SavedAsJpeg(Scaled(rgba.data(), fromWidth * kChannels, MiddleOfPhotoShape(fromWidth, fromHeight), width, height), maxBytes);
+  std::vector<uint8_t> bytes = jpeg != nullptr ? std::move(jpeg->bytes) : std::vector<uint8_t>();
+  renderBufferRelease(jpeg);
+  return bytes;
+}
+
 void* renderBufferGetPointer(renderBuffer_s* buffer) {
   return buffer->bytes.data();
 }

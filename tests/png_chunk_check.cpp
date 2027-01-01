@@ -4,6 +4,7 @@
 //
 // It prints every failed check and exits 1 when any failed.
 
+#include <algorithm>
 #include <array>
 #include <cstdint>
 #include <cstdio>
@@ -40,15 +41,26 @@ PngImage Picture() {
   return image;
 }
 
+// The chunk read without the rest of the file; a read past the file's end fails the check.
+std::optional<Bytes> ReadAlone(const Bytes& file, const std::array<char, 4>& type, uint32_t most = 1u << 20) {
+  const auto read = [&file](uint64_t at, std::span<uint8_t> into) {
+    const bool inside = at <= file.size() && into.size() <= file.size() - at;
+    Check(inside, "every read is inside the file");
+    if (inside) std::copy_n(file.begin() + static_cast<ptrdiff_t>(at), into.size(), into.begin());
+    return inside;
+  };
+  return ReadPngChunk(read, file.size(), type, most);
+}
+
 bool Holds(const Bytes& file, const std::array<char, 4>& type, const Bytes& wanted) {
   const std::optional<std::span<const uint8_t>> found = FindPngChunk(file, type);
-  return found && Bytes(found->begin(), found->end()) == wanted;
+  return found && Bytes(found->begin(), found->end()) == wanted && ReadAlone(file, type) == wanted;
 }
 
 // Each read is from a copy of exactly the bytes, so that one past the end is a fault under a memory checker.
 bool FindsNothing(std::span<const uint8_t> file) {
   const Bytes copy(file.begin(), file.end());
-  return !FindPngChunk(copy, kType);
+  return !FindPngChunk(copy, kType) && !ReadAlone(copy, kType);
 }
 
 }  // namespace
@@ -63,6 +75,8 @@ int main() {
   Check(Holds(packed, kType, data), "a chunk comes back as it was");
   Check(Holds(packed, kOtherType, {}), "so does an empty one");
   Check(FindsNothing(plain), "a picture without the chunk has none");
+
+  Check(!ReadAlone(packed, kType, static_cast<uint32_t>(data.size()) - 1), "a chunk of more bytes than asked for is not given");
 
   std::string why;
   const std::optional<PngImage> read = DecodePng(packed, &why);
@@ -88,6 +102,16 @@ int main() {
   Bytes endless(packed.begin(), packed.begin() + kSignatureBytes);
   endless.insert(endless.end(), {0xFF, 0xFF, 0xFF, 0xFF, 'd', 'p', 'C', 'r', 1, 2, 3, 4});
   Check(FindsNothing(endless), "nor is one of the greatest length");
+
+  const Bytes other = {7, 7, 7};
+  const Bytes added = WithPngChunk(plain, {kType, data});
+  const Bytes replaced = WithPngChunk(packed, {kType, other});
+  Check(Holds(added, kType, data), "a chunk added to a file comes back");
+  Check(Holds(replaced, kType, other) && Holds(replaced, kOtherType, {}), "one put in another's place does, and the rest stays");
+  Check(replaced.size() == packed.size() - data.size() + other.size(), "the one before is gone");
+  const std::optional<PngImage> kept = DecodePng(replaced, &why);
+  Check(kept && kept->pixels == image.pixels, "the picture stays as it was");
+  Check(WithPngChunk(std::span(packed).first(packed.size() - 1), {kType, other}).empty(), "nothing is added to a file cut short");
 
   if (g_failed == 0) {
     std::printf("png_chunk_check: all passed\n");

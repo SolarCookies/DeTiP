@@ -39,6 +39,7 @@ constexpr CheatInfo kCheats[] = {
     {Cheat::kNoGardenLimits, "no_garden_limits", "No Garden Limits", "For stress tests: the garden budget lets everything in and the visitor limit holds no visitor back. What came in stays when turned off."},
     {Cheat::kNoClip, "no_clip", "No Clip", "With nothing in hand the cursor can leave the garden and roam the whole map. Not a free camera."},
     {Cheat::kWalkThroughWalls, "walk_through_walls", "Walk Through Walls", "Pinatas and the town's people walk through fences, walls and gates. Fences stand as they were when turned off."},
+    {Cheat::kKeepPackedPictures, "keep_packed_pictures", "Keep Packed Pictures", "A picture with a pinata or an item packed in it stays in the pictures folder after it is unpacked, to be used again."},
 };
 static_assert(std::size(kCheats) == static_cast<size_t>(Cheat::kCount), "every cheat has its setting");
 

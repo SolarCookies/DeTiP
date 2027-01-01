@@ -39,6 +39,8 @@
 #include "game/gl/gl_string/gl_string.h"
 #include "game/loc/loc.h"
 #include "game/obj/obj.h"
+#include "game/photos/photo_gallery.h"
+#include "game/photos/photo_release.h"
 #include "game/pinatajuice/pinatajuice_types.h"
 #include "game/player/player.h"
 #include "game/render/render_device.h"
@@ -368,6 +370,10 @@ constexpr uint32_t kFileRead = 1;
 
 // The decoded photo a photo's read holds: its header, then its image's pixels and its page.
 const support::supportPinataPhotoThumbnailLayout_s* DecodedPhoto(const uiPhoto_s* photo) {
+  // Native only: a picture of the pictures folder is laid out the same by the gallery.
+  if (photos::IsFolderPicture(uiPhotoContentName(photo))) {
+    return reinterpret_cast<const support::supportPinataPhotoThumbnailLayout_s*>(photos::photoGalleryLoaded(uiPhotoContentName(photo)));
+  }
   return static_cast<const support::supportPinataPhotoThumbnailLayout_s*>(photo->file.open->data.get());
 }
 
@@ -717,6 +723,12 @@ DETIP_NATIVE(sub_82629740, PhotosSlideshow__ReleaseThumb);
 int32_t PhotosSlideshow___MeComparePhotos(const void* a, const void* b) {
   const auto* first = static_cast<const uiPhoto_s*>(a);
   const auto* second = static_cast<const uiPhoto_s*>(b);
+  // Native only: the pictures folder's own come after the album's, by name.
+  const bool firstOfFolder = first->isContent != 0 && photos::IsFolderPicture(uiPhotoContentName(first));
+  const bool secondOfFolder = second->isContent != 0 && photos::IsFolderPicture(uiPhotoContentName(second));
+  if (first->isContent != 0 && second->isContent != 0 && (firstOfFolder || secondOfFolder)) {
+    return firstOfFolder != secondOfFolder ? (firstOfFolder ? 1 : -1) : uiPhotoContentName(first).compare(uiPhotoContentName(second));
+  }
   if (second->isContent != 0) {
     if (first->isContent == 0) {
       return 1;
@@ -902,14 +914,20 @@ void PhotosSlideshow___MeUpdateAbilities(uiPhotosSlideshow_s* self) {
   uint32_t remove = 0;
   if (photo->isContent != 0) {
     const support::supportPinataPhotoThumbnailLayout_s& image = self->images[photo->imageSlot].header;
-    if (CanUseLive()) {
+    const bool ofFolder = photos::IsFolderPicture(uiPhotoContentName(photo));  // native only
+    if (CanUseLive() && !ofFolder) {
       upload = 1;
       if (JustForFun() && image.pictureSet != 0) {
         upload = 0;
       }
     }
     crate = PhotosSlideshow___MeCanSendToCrate(self);
-    online = (self->sessionValue != 0 && !JustForFun() && image.pictureSet != 0) ? 1u : 0u;
+    const bool hasPicture = photos::photoGalleryHasPicture(uiPhotoContentName(photo));  // native only: then only what the picture holds is released
+    online = (self->sessionValue != 0 && !JustForFun() && image.pictureSet != 0 && !hasPicture) ? 1u : 0u;
+    // Native only: what the photo's picture holds can be released too, once there is nothing to capture (one button does both).
+    if (crate == 0 && !JustForFun() && photos::photoReleaseIsPossible() && photos::photoGalleryHolds(uiPhotoContentName(photo))) {
+      online = 1;
+    }
     auto* tabScene = reinterpret_cast<garden::gardenTabScene_s*>(&self->scene);
     if (crate != 0) {
       garden::meSetTabEntryValue(tabScene, kTabEntryButtons, kAbilityCrate);
@@ -1034,7 +1052,8 @@ void PhotosSlideshow___MeSetDetails(uiPhotosSlideshow_s* self) {
   PhotosSlideshow___MeClearDetails(self);
   const uiPhoto_s* photo = PhotoAt(self, self->current);
   char16_t* text = uiTextBuffer();
-  if (photo->isContent != 0) {
+  const bool hasDetails = photo->isContent != 0 && !photos::IsFolderPicture(uiPhotoContentName(photo));  // native only: a folder picture has none
+  if (hasDetails) {
     const support::supportPinataPhotoThumbnailLayout_s& image = self->images[photo->imageSlot].header;
     uint8_t aid[kAidBytes];
     uint32_t icon = 0;
@@ -1081,7 +1100,7 @@ void PhotosSlideshow___MeSetDetails(uiPhotosSlideshow_s* self) {
     XuiTextElementSetText(&self->playerLevel, text);
     XuiElementSetShow(self->playerIcon, 1);
   }
-  XuiElementSetShow(self->photoInfoGroup, static_cast<uint32_t>(photo->isContent));
+  XuiElementSetShow(self->photoInfoGroup, hasDetails ? 1u : 0u);
 }
 DETIP_NATIVE(sub_82628660, PhotosSlideshow___MeSetDetails);
 
@@ -1157,6 +1176,18 @@ void PhotosSlideshow___MeSendPinataToCrate(uiPhotosSlideshow_s* self) {
   g_slideshowUnits.photoPinata = nullptr;
 }
 DETIP_NATIVE(sub_82628F88, PhotosSlideshow___MeSendPinataToCrate);
+
+// The photo's pinata packed for its picture instead of being sent, and removed from its scene (native only).
+photos::PhotoCrate PhotosSlideshowPackPinata() {
+  avatar::avatarInst_s* const pinata = g_slideshowUnits.photoPinata;
+  photos::PhotoCrate packed = photos::PackAlone(app::appSceneGetSceneInState(1), pinata);
+  if (pinata->deleteListNode.prevPtr == nullptr) {
+    scene::meRecursiveRemove(pinata->tickTreeNode.childPtr, pinata);
+    scene::meRemoveInst(pinata);
+  }
+  g_slideshowUnits.photoPinata = nullptr;
+  return packed;
+}
 
 // PhotosSlideshow::_MeCanSendToCrate(this): the avatar the slideshow opened for can go in a crate: the photos may go
 // online, the guest's garden is not played, the current photo is the first, the avatar can go in a crate for the host

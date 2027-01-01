@@ -187,6 +187,7 @@ bool replayStoreReadSegment(const std::filesystem::path& folder, replaySegmentIn
   }
   info.optionsComplete = value.value("optionsComplete", false);
   info.settingsScreenNoted = value.value("settingsScreenNoted", false);
+  info.photosNoted = value.value("photosNoted", false);
   info.modSet = value.value("modSet", "");
   if (const auto it = value.find("mods"); it != value.end() && it->is_array()) {
     for (const json& mod : *it) {
@@ -228,6 +229,7 @@ bool replayStoreWriteSegment(const std::filesystem::path& folder, const replaySe
       {"options", info.options},
       {"optionsComplete", info.optionsComplete},
       {"settingsScreenNoted", info.settingsScreenNoted},
+      {"photosNoted", info.photosNoted},
       {"frames", info.frames},
       {"seconds", info.seconds},
       {"playthroughSecondsAtStart", info.playthroughSecondsAtStart},

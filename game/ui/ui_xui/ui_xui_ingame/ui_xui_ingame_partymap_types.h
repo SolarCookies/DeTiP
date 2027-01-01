@@ -7,6 +7,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <string_view>
 
 #include "core/native_ptr.h"
 #include "game/avatar/avatar_types.h"
@@ -19,6 +20,7 @@
 #include "game/ui/ui_xui/ui_xui_class/ui_xui_class_pinata/ui_xui_class_pinata_lists_types.h"
 #include "game/ui/ui_xui/ui_xui_ingame/ui_xui_ingame_avatar/ui_xui_ingame_avatar_xui_pending.h"
 #include "ml/ml_types.h"
+#include "platform/platform_win32.h"
 
 namespace detip::native::requirements {
 struct reqAnimal_Structure_s;  // an animal's requirements (game/requirements)
@@ -175,6 +177,11 @@ struct uiPhoto_s {
   int32_t imageSlot;                             // +364
   int32_t pageSlot;                              // +368
 };
+
+// The name of a content photo's file (native only: a picture of the pictures folder has one the gallery made up).
+inline std::string_view uiPhotoContentName(const uiPhoto_s* photo) {
+  return reinterpret_cast<const platform::ContentData_s*>(&photo->file)->fileName;
+}
 
 // An image slot (0x2DAE0 bytes): the photo's header (its card, whether it came from online, its tag), its pixels, their
 // size and the db texture made around them.

@@ -8,6 +8,7 @@
 
 #include <array>
 #include <cstdint>
+#include <functional>
 #include <optional>
 #include <span>
 #include <string>
@@ -37,7 +38,17 @@ std::vector<uint8_t> EncodePng(const PngImage& image, std::span<const PngChunk> 
 // chunk or holds it damaged. The image itself is not read.
 std::optional<std::span<const uint8_t>> FindPngChunk(std::span<const uint8_t> file, const std::array<char, 4>& type);
 
-// The image of a PNG file; none, with `why`, for a file that is not a PNG this reads.
+// The same chunk of a file too big to read for it: `read` gives bytes of the file, false when it cannot, and a chunk of more
+// than `most` bytes is not given.
+using PngSource = std::function<bool(uint64_t at, std::span<uint8_t> into)>;
+std::optional<std::vector<uint8_t>> ReadPngChunk(const PngSource& read, uint64_t size, const std::array<char, 4>& type, uint32_t most);
+
+// The PNG file with the chunk in place of the one of its type, or before its end when it has none. Empty when the file is no
+// whole PNG.
+std::vector<uint8_t> WithPngChunk(std::span<const uint8_t> file, const PngChunk& chunk);
+
+// The image of a PNG file; none, with `why`, for a file that is not a PNG this reads or is of more than 2^26 pixels. Safe on
+// files from anyone.
 std::optional<PngImage> DecodePng(std::span<const uint8_t> file, std::string* why);
 
 }  // namespace detip::install

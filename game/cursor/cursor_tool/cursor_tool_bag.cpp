@@ -322,6 +322,7 @@ void EnterSave(cursorToolCamera_s* camera) {
   const uint32_t index = savedJustForFun + saved;
   support::supportPinataSaveGame_meBuildContentNames(reinterpret_cast<platform::ContentData_s*>(&content), static_cast<int32_t>(index));
   support::supportPinataPhoto_meSaveCapture(&content, &camera->contentUnit, &camera->contentFile);
+  photos::photoGalleryNameLast(reinterpret_cast<const platform::ContentData_s*>(&content)->fileName);  // native only
   if (camera->saving == kNoHandle) {
     camera->saving = ui::uiGameShowSaving(nullptr);
   }

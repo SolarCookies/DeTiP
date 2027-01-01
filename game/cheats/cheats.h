@@ -16,6 +16,8 @@
 //   cheats_garden.cpp      Full Sized Garden, All Totems, Unlock the Ban Board, Skip the Romance Maze, No Garden Limits
 //   cheats_movement.cpp    No Clip, Walk Through Walls
 //
+// Keep Packed Pictures is read where a picture is used up (game/photos/photo_release.cpp).
+//
 // Stage 1's co-op sync (cheats_sync.cpp, the host's cheats holding on every box) is not here: the native program has no
 // co-op yet. When it does, cheatsOn is the one place a guest would read the host's values.
 //
@@ -62,6 +64,7 @@ enum class Cheat : uint8_t {
   kNoGardenLimits,
   kNoClip,
   kWalkThroughWalls,
+  kKeepPackedPictures,
   kCount,
 };
 

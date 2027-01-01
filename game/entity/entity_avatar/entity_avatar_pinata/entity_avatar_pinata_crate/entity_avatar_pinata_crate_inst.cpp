@@ -305,12 +305,17 @@ DETIP_NATIVE(sub_8232ED90, meEntityAvatarPinataCrateProcessTextVerify);
 
 // entityAvatarPinataCrateInstFinishedUnpack(inst): the crate emptied: no cash, no unpack ability, what it stored let
 // go, its model blown into parts (when it has them), and it leaves the scene unless it is on its way out already. (The
-// original asks for its position first and never uses it.)
+// original asks for its position first and never uses it.) Natively a crate in no scene is only marked as freed: a picture's,
+// which photo_release.cpp made and lets go.
 void entityAvatarPinataCrateInstFinishedUnpack(avatarInst_s* inst) {
   ml::mlVec pos;
   CrateOf(inst)->cash = 0;
   support::supportPinataMsg_Send_AbilityModify(inst, kAbilityUnpack, 0u);
   entityAvatarPinataCrateStorageFree(inst, kFreeUnpacked);
+  if (inst->scene == nullptr) {
+    CrateOf(inst)->mode = kCrateModeFreed;
+    return;
+  }
   avatar::avatarPosGet(inst, &pos);
   BlowIntoParts(inst);
   inst->_fx.didExplosionLeadToItsRemoval = 1;

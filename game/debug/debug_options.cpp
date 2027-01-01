@@ -13,6 +13,7 @@
 #include "game/debug/debug_crate.h"
 #include "game/debug/debug_cursor.h"
 #include "game/debug/debug_disintegrate.h"
+#include "game/debug/debug_drop.h"
 #include "game/debug/debug_harm.h"
 #include "game/debug/debug_load_garden.h"
 #include "game/debug/debug_meal.h"
@@ -75,6 +76,7 @@ constexpr std::array kOptions = {
     Option{{"--camera-tool", "<second>,...", "The cursor takes out the camera (\"120\")."}, debugCameraToolConfigure, "not seconds with commas between; the camera is not taken out", false},
     Option{{"--compete", "<second>:<tag>,...", "The resident of a tag nearest the cursor is entered in a competition (\"120:19\")."}, debugCompeteConfigure, "not seconds, colons and tags with commas between; none is entered", false},
     Option{{"--give-crate", "[<second>:]<kind>:<tag>:<count>,...", "A crate put into the post office's Received Crates; the kinds are returned, self and mystery (\"100:returned:65:1\")."}, debugCrateConfigure, "not kinds, tags and counts (after an optional second) with colons and commas between; no crate is given", false},
+    Option{{"--drop-file", "<second>:<path>", "A file dropped on the window, as the player drops a picture (\"120:C:/pictures/a.png\")."}, debugDropConfigure, "not a second, a colon and a path; nothing is dropped", false},
     Option{{"--tool", "<second>:<tool>[:<level>],...", "The cursor takes out a tool: cursor, can, spade, packet, fertiliser, bag, stick or camera (\"120:spade,200:can:2\")."}, debugToolConfigure, "not seconds, colons and tools (and levels) with commas between; no tool is taken out", false},
     Option{{"--action", "<second>:<action>[:<tag>],...", "An action pressed as a button menu slot presses it, by the ability's number, on the cursor's tool or the avatar of a tag (\"130:34,160:7:65\")."}, debugActionConfigure, "not seconds, colons and actions (and tags) with commas between; nothing is pressed", false},
     Option{{"--budget-fill", "<second>:<tag>,...", "As many of a tag as the garden budget lets in added to its counts, then the refusal logged (\"130:62\")."}, budget::budgetFillConfigure, "not seconds, colons and tags with commas between; nothing is added", false},

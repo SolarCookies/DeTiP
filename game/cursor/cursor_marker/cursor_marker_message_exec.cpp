@@ -566,10 +566,7 @@ void ExecCrateUnpack(cursorMarker_s* marker, obj::objMsg_s* msg, avatarInst_s* p
   if (askHost) {
     cursorMarkerNetSyncRequestStartUnpackCrate(marker, picked);
   } else {
-    const uint32_t key = static_cast<uint8_t>(marker->cursor->sessionKey);
-    if (entity::entityAvatarPinataCrateStorageTryUnpack(picked, marker->tokens[kMarkerTokenFirst], 1u, nullptr, key) != 0) {
-      _cursorMarkerSelectTarget(marker);
-    }
+    cursorMarkerCrateStartUnpacking(marker, picked);
   }
   cursorMarkerCrateShowTargetInfo(marker, picked);
   Handled(msg);

@@ -17,6 +17,7 @@ constexpr std::array<uint8_t, 8> kSignature = {0x89, 'P', 'N', 'G', 0x0D, 0x0A, 
 constexpr int kDeflateLevel = 6;
 constexpr int kZlibWindowBits = 15;
 constexpr uint32_t kMaxSide = 1u << 16;
+constexpr uint64_t kMaxPixels = 1ull << 26;
 constexpr size_t kChunkFrame = 12;  // a chunk's length, type and CRC
 
 // The colour types of the 8 bit images this writes and reads, by channel count.
@@ -113,6 +114,39 @@ struct FreeMiniz {
   void operator()(void* p) const { mz_free(p); }
 };
 
+// Where a chunk is in a file: its first byte and its data's length.
+struct ChunkPlace {
+  uint64_t at = 0;
+  uint32_t length = 0;
+};
+
+// The first chunk of the type looked for, and where the IEND chunk starts. Without that the file is no whole PNG.
+struct ChunkPlaces {
+  std::optional<ChunkPlace> found;
+  std::optional<uint64_t> end;
+};
+
+// Every read is inside the file's size.
+template <typename Read>
+ChunkPlaces FindChunk(const Read& read, uint64_t size, const std::array<char, 4>& type) {
+  ChunkPlaces places;
+  std::array<uint8_t, 8> head;
+  if (size < kSignature.size() || !read(0, std::span<uint8_t>(head)) || head != kSignature) return places;
+  for (uint64_t at = kSignature.size(); size - at >= kChunkFrame;) {
+    if (!read(at, std::span<uint8_t>(head))) return places;
+    const uint32_t length = Big32(head.data());
+    if (length > size - at - kChunkFrame) return places;
+    const uint8_t* name = head.data() + 4;
+    if (std::memcmp(name, "IEND", 4) == 0) {
+      places.end = at;
+      return places;
+    }
+    if (!places.found && std::memcmp(name, type.data(), type.size()) == 0) places.found = ChunkPlace{at, length};
+    at += uint64_t(length) + kChunkFrame;
+  }
+  return places;
+}
+
 }  // namespace
 
 std::vector<uint8_t> EncodePng(const PngImage& image, std::span<const PngChunk> chunks) {
@@ -139,21 +173,41 @@ std::vector<uint8_t> EncodePng(const PngImage& image, std::span<const PngChunk> 
 }
 
 std::optional<std::span<const uint8_t>> FindPngChunk(std::span<const uint8_t> file, const std::array<char, 4>& type) {
-  if (file.size() < kSignature.size() || std::memcmp(file.data(), kSignature.data(), kSignature.size()) != 0) return std::nullopt;
-  std::optional<std::span<const uint8_t>> found;
-  for (size_t at = kSignature.size(); file.size() - at >= kChunkFrame;) {
-    const uint32_t length = Big32(file.data() + at);
-    if (length > file.size() - at - kChunkFrame) return std::nullopt;
-    const uint8_t* name = file.data() + at + 4;
-    const uint8_t* data = name + 4;
-    if (std::memcmp(name, "IEND", 4) == 0) return found;
-    if (!found && std::memcmp(name, type.data(), type.size()) == 0) {
-      if (uint32_t(mz_crc32(MZ_CRC32_INIT, name, size_t(length) + 4)) != Big32(data + length)) return std::nullopt;
-      found = std::span<const uint8_t>(data, length);
-    }
-    at += size_t(length) + kChunkFrame;
-  }
-  return std::nullopt;
+  const auto read = [file](uint64_t at, std::span<uint8_t> into) {
+    std::memcpy(into.data(), file.data() + at, into.size());
+    return true;
+  };
+  const ChunkPlaces places = FindChunk(read, file.size(), type);
+  if (!places.end || !places.found) return std::nullopt;
+  const uint8_t* name = file.data() + places.found->at + 4;
+  const size_t length = places.found->length;
+  if (uint32_t(mz_crc32(MZ_CRC32_INIT, name, length + 4)) != Big32(name + 4 + length)) return std::nullopt;
+  return std::span<const uint8_t>(name + 4, length);
+}
+
+std::optional<std::vector<uint8_t>> ReadPngChunk(const PngSource& read, uint64_t size, const std::array<char, 4>& type, uint32_t most) {
+  const ChunkPlaces places = FindChunk(read, size, type);
+  if (!places.end || !places.found || places.found->length > most) return std::nullopt;
+  std::vector<uint8_t> chunk(size_t(places.found->length) + 8);  // its type, data and CRC
+  if (!read(places.found->at + 4, chunk)) return std::nullopt;
+  const size_t checked = chunk.size() - 4;
+  if (uint32_t(mz_crc32(MZ_CRC32_INIT, chunk.data(), checked)) != Big32(chunk.data() + checked)) return std::nullopt;
+  return std::vector<uint8_t>(chunk.begin() + 4, chunk.begin() + ptrdiff_t(checked));
+}
+
+std::vector<uint8_t> WithPngChunk(std::span<const uint8_t> file, const PngChunk& chunk) {
+  const auto read = [file](uint64_t at, std::span<uint8_t> into) {
+    std::memcpy(into.data(), file.data() + at, into.size());
+    return true;
+  };
+  const ChunkPlaces places = FindChunk(read, file.size(), chunk.type);
+  if (!places.end) return {};
+  const size_t from = size_t(places.found ? places.found->at : *places.end);
+  const size_t rest = places.found ? from + places.found->length + kChunkFrame : from;
+  std::vector<uint8_t> out(file.begin(), file.begin() + ptrdiff_t(from));
+  PutChunk(out, std::string_view(chunk.type.data(), chunk.type.size()), chunk.data);
+  out.insert(out.end(), file.begin() + ptrdiff_t(rest), file.end());
+  return out;
 }
 
 std::optional<PngImage> DecodePng(std::span<const uint8_t> file, std::string* why) {
@@ -197,19 +251,20 @@ std::optional<PngImage> DecodePng(std::span<const uint8_t> file, std::string* wh
     }
     at += size_t(length) + 12;
   }
-  if (!header || image.width == 0 || image.height == 0 || image.width > kMaxSide || image.height > kMaxSide) {
+  if (!header || image.width == 0 || image.height == 0 || image.width > kMaxSide || image.height > kMaxSide || uint64_t(image.width) * image.height > kMaxPixels) {
     *why = "no usable IHDR";
     return std::nullopt;
   }
 
-  size_t inflated_bytes = 0;
-  const std::unique_ptr<void, FreeMiniz> inflated(tinfl_decompress_mem_to_heap(compressed.data(), compressed.size(), &inflated_bytes, TINFL_FLAG_PARSE_ZLIB_HEADER));
+  // Into a buffer of the rows' size: data made to inflate without end stops there.
   const size_t row_bytes = size_t(image.width) * image.channels;
-  if (!inflated || inflated_bytes != (row_bytes + 1) * image.height) {
+  const size_t rows_bytes = (row_bytes + 1) * image.height;
+  const std::unique_ptr<uint8_t[]> inflated(new uint8_t[rows_bytes]);
+  if (tinfl_decompress_mem_to_mem(inflated.get(), rows_bytes, compressed.data(), compressed.size(), TINFL_FLAG_PARSE_ZLIB_HEADER) != rows_bytes) {
     *why = "the image data does not inflate to its rows";
     return std::nullopt;
   }
-  const uint8_t* rows = static_cast<const uint8_t*>(inflated.get());
+  const uint8_t* rows = inflated.get();
   image.pixels.resize(row_bytes * image.height);
   const std::vector<uint8_t> zeros(row_bytes, 0);
   for (uint32_t y = 0; y < image.height; ++y) {

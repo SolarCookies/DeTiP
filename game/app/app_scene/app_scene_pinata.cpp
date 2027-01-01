@@ -14,6 +14,7 @@
 #include "game/app/app_scene_pending.h"
 #include "game/asset/asset.h"
 #include "game/debug/debug_crate.h"
+#include "game/debug/debug_drop.h"
 #include "game/debug/debug_harm.h"
 #include "game/debug/debug_meal.h"
 #include "game/debug/debug_packet.h"
@@ -27,7 +28,7 @@
 #include "game/garden/garden.h"
 #include "game/gl/gl_mem/gl_mem.h"
 #include "game/live/live.h"
-#include "game/photos/photo_gallery.h"
+#include "game/photos/photo_release.h"
 #include "game/player/player.h"
 #include "game/player/player_pending.h"
 #include "game/player/player_types.h"
@@ -154,8 +155,9 @@ DETIP_NATIVE(sub_822AFE88, meAppInitCallback);
 // left for a player in play who is signing in or out), traps and the garden budget.
 void meAppTickCallback([[maybe_unused]] appScene_s* scene) {
   game::gameDigitalObjectsTick();
-  photos::photoGalleryTick();  // native only: the crates in the photos the player was sent
+  photos::photoReleaseTick();  // native only: what a picture holds put into the player's hand
   debug::debugCrateTick();     // native only: the --give-crate test option
+  debug::debugDropTick();      // native only: the --drop-file test option
   debug::debugStrategyTick();  // native only: the --strategy test option
   debug::debugWatchTick();     // native only: the --watch-pinata test option
   debug::debugMealTick();      // native only: the --meal test option

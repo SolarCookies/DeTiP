@@ -22,6 +22,7 @@
 #include "game/fs/fs.h"
 #include "game/render/render_device.h"
 #include "game/render/render_screenshots.h"
+#include "game/photos/photo_gallery.h"
 #include "game/replay/replay.h"
 #include "game/replay/replay_fingerprint.h"
 #include "game/replay/replay_internal.h"
@@ -68,8 +69,9 @@ constexpr uint8_t kFramePointer = 4;
 // An event's kind and its text: a checkpoint's name; a setting's "<name>=<value>"; a game option's "<label>=<value>"; a
 // test option a route set, "<name>=<value>" (game/debug/debug_options.h). A test option comes straight after its frame's
 // record, as the route set it before the frame's clock moved on; recordings made before 2026-12-20 have none. The PC
-// settings screen opening or closing, "open" or "closed" (recordings with settingsScreenNoted).
-enum class EventKind : uint32_t { kCheckpoint = 1, kSetting = 2, kGameOption = 3, kTestOption = 4, kSettingsScreen = 5 };
+// settings screen opening or closing, "open" or "closed" (recordings with settingsScreenNoted). What the photo gallery's
+// threads told the game, as bytes (recordings with photosNoted).
+enum class EventKind : uint32_t { kCheckpoint = 1, kSetting = 2, kGameOption = 3, kTestOption = 4, kSettingsScreen = 5, kPhotos = 6 };
 
 // A full fingerprint every second of frames, the folded one in between.
 constexpr uint64_t kFullPrintEvery = 60;
@@ -610,6 +612,7 @@ void StartRecording(State& state, const Continuation* continuation) {
   }
   info.optionsComplete = true;
   info.settingsScreenNoted = true;
+  info.photosNoted = true;
   info.log = platform::LogFilePath().string();
   recorder.folder = replayStoreSegmentFolder(playthrough, info.name);
   platform::CreateDirectories(recorder.folder);
@@ -1121,6 +1124,9 @@ void PlayEvent(State& state, EventKind kind, const std::string& text) {
         settings::settingsScreenCloseForReplay();
       }
       break;
+    case EventKind::kPhotos:
+      photos::photoGalleryPlay(text);
+      break;
   }
 }
 
@@ -1381,6 +1387,14 @@ void replayNoteSettingsScreen(bool open) {
 
 bool replaySettingsScreenNoted() {
   return TheState().player.info.settingsScreenNoted;
+}
+
+void replayNotePhotos(std::string_view event) {
+  NoteEvent(EventKind::kPhotos, event);
+}
+
+bool replayPhotosNoted() {
+  return TheState().player.info.photosNoted;
 }
 
 void replayNoteGameOption(std::string_view label, double value) {

@@ -40,6 +40,7 @@
 #include "game/modding/modding.h"
 #include "game/net/net_deadreckoning.h"
 #include "game/pad/pad.h"
+#include "game/photos/photo_gallery.h"
 #include "game/render/render_device.h"
 #include "game/rendermanager/rendermanager.h"
 #include "game/replay/replay.h"
@@ -280,6 +281,8 @@ bool MainLoopFrame(void* running) {
   std::string_view loadingScene;
   const bool loading = SceneLoading(&loadingScene);
   assets::ServiceFrame(loading, loadingScene);
+  // Native only: what the photo gallery's threads found, told to the game (game/photos/photo_gallery.h).
+  photos::photoGalleryFrameEnd();
   // Native only: the frame's fingerprint and checkpoints of a recorded or replayed run (game/replay/replay.h).
   replay::replayFrameEnd();
   // Native only: the frame's end for the profiler and --frame-stats (core/profile.h, core/frame_stats.h), numbered as

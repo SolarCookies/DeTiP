@@ -136,6 +136,11 @@ bool HostUnpacks() {
   return session != nullptr && live::liveSessionInstGetState(session) != 0 && live::liveSessionInstGetIsHost(session) == 0;
 }
 
+// The scene a crate is unpacked into: its own, or natively the cursor's for a picture's crate, which is in none.
+app::appScene_s* UnpackScene(cursorMarker_s* marker, avatarInst_s* crate) {
+  return crate->scene != nullptr ? crate->scene.get() : util::SceneOf(marker->cursor);
+}
+
 // The crate the marker works on: what the first token carries, else the cursor's crate.
 avatarInst_s* MarkerCrate(cursorMarker_s* marker) {
   avatarInst_s* crate = TokenPickedUp(marker);
@@ -246,7 +251,7 @@ avatarInst_s* cursorMarkerCrateUnpackAvatarFromCrate(cursorMarker_s* marker, ava
   if (entity::entityAvatarPinataCrateInstIsRoomToUnpack(crate, 1u, key) == 0) {
     return nullptr;
   }
-  avatarInst_s* avatar = entity::entityAvatarPinataCrateStorageCreate(crate, index, crate->scene, 0u);
+  avatarInst_s* avatar = entity::entityAvatarPinataCrateStorageCreate(crate, index, UnpackScene(marker, crate), 0u);
   cursorMarkerCratePickUpUnpackedAvatar(marker, crate, avatar);
   return avatar;
 }
@@ -377,7 +382,7 @@ void cursorMarkerCratePickUpUnpackedAvatar(cursorMarker_s* marker, avatarInst_s*
   support::supportPinataPickUpPickingUp(marker->tokens[kMarkerTokenCarrier], avatar, offset, client);
   _cursorMarkerSetCarrySurfaceFlags(marker, avatar, 1u);
   // The original also passes the list's insert two zero floats and a word it does not read.
-  cursorTargetListAddAvatarToHead(AvatarSceneCursors(crate)->ignoreLists[0], avatar, marker->cursor);
+  cursorTargetListAddAvatarToHead(util::SceneCursors(UnpackScene(marker, crate))->ignoreLists[0], avatar, marker->cursor);
   meFillTargetInfoStructureEx(targets, avatar, nullptr, 1u, 0u);
   targets->kindCount = 0;
   const int32_t kind = static_cast<int32_t>(avatar->_pinata.tagClass);
@@ -523,6 +528,27 @@ void cursorMarkerCrateGiveUnpackedItemsToGarden(cursorMarker_s* marker, [[maybe_
   CashIn(crate, marker->tokens[kMarkerTokenFirst]);
 }
 DETIP_NATIVE(sub_822CD060, cursorMarkerCrateGiveUnpackedItemsToGarden);
+
+void cursorMarkerCrateStartUnpacking(cursorMarker_s* marker, avatarInst_s* crate) {
+  const uint32_t key = static_cast<uint8_t>(marker->cursor->sessionKey);
+  if (entity::entityAvatarPinataCrateStorageTryUnpack(crate, marker->tokens[kMarkerTokenFirst], 1u, nullptr, key) != 0) {
+    _cursorMarkerSelectTarget(marker);
+  }
+}
+
+bool cursorMarkerCrateOpenInHand(cursorMarker_s* marker, avatarInst_s* crate) {
+  cursorTarget_s* const target = marker->cursor->target;
+  meFillTargetInfoStructureEx(target, crate, nullptr, 1u, 0u);
+  cursorMarkerSyncTarget(marker, crate);
+  cursorMarkerCrateStartUnpacking(marker, crate);
+  if (marker->mode == kMarkerModeUnpackCrate) {
+    cursorMarkerCrateShowTargetInfo(marker, crate);
+    return true;
+  }
+  meFillTargetInfoStructureEx(target, nullptr, nullptr, 1u, 0u);
+  cursorMarkerSyncTarget(marker, nullptr);
+  return false;
+}
 
 // cursorMarkerCrateShowTargetInfo(marker, target): the crate the marker's first token carries and what it points at
 // (not the crate or the carrier) shown. The target gets the store action (137 when its juice has property 0x4) and

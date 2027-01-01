@@ -117,6 +117,12 @@ void replayNoteSettingsScreen(bool open);
 // screen closes on the recorded keys that closed it.
 bool replaySettingsScreenNoted();
 
+// What the photo gallery's threads found in the pictures folder, told to the game at the end of this frame
+// (game/photos/photo_gallery.h). A recording keeps it among the frame's events, and a replay tells it from there.
+void replayNotePhotos(std::string_view event);
+// Whether the recording being played keeps them (made since 2027-01-01).
+bool replayPhotosNoted();
+
 // A test option a route's option step set (app/main.cpp, game/debug/debug_options.h). A recording keeps it among the
 // records of the frame it was set in, before its clock moves on, and a replay sets it again at the same point of that
 // frame, as the route itself does not run in a replay. Main thread, before replayFramePump.
