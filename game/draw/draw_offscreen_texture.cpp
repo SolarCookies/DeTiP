@@ -37,6 +37,12 @@ constexpr uint32_t kAlphaGreater = 4;                                 // D3DCMP_
 // The sampler state the draw sets on s0: mirrored, linear filters and mips.
 constexpr render::Sampling kElementSampling{render::Address::kMirror, render::Address::kMirror, render::Filter::kLinear, render::Filter::kLinear, render::Filter::kLinear};
 
+// The colours blended over what the pass holds by their alpha, as the console did, and the alpha gathered as coverage
+// (source over), different from the console on purpose: it blended the alpha by itself too, so a soft edge drawn over an
+// opaque part left the finished texture see through there, and a label with black on black showed a faint outline of
+// its border and its picture.
+constexpr render::BlendState kElementBlend{true, render::Blend::kSrcAlpha, render::Blend::kInvSrcAlpha, render::BlendOp::kAdd, true, render::Blend::kOne, render::Blend::kInvSrcAlpha};
+
 // The rectangle the begin cleared (dword_82C3AD58), which the resolve copies: the offscreen pass's origin and size.
 support::supportPinataLabelRect_s gBegun{};
 
@@ -68,7 +74,7 @@ render::ui::UiDraw ElementDraw(const std::array<float, 4>& rect, const render::T
   using render::ui::UiVertex;
   render::ui::UiDraw draw;
   draw.program = pixelShader == kPixelShaderTwoTone ? render::ui::UiProgram::kTwoTone : render::ui::UiProgram::kImage;
-  draw.blend = render::kAlphaBlend;
+  draw.blend = kElementBlend;
   draw.textures[0] = render::TextureRef{texture.texture, texture.frame, kElementSampling};
   render::ui::UiConstants& c = draw.constants;
   const float width = static_cast<float>(std::max(BegunWidth(), 1));
