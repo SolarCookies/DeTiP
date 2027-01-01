@@ -26,6 +26,7 @@
 #include "game/scene/scene_types.h"
 #include "game/support/support_pinata_label.h"
 #include "game/support/support_pinata_msg.h"
+#include "game/support/support_pinata_msg_types.h"
 #include "game/ui/ui_system.h"
 #include "game/ui/ui_game.h"
 #include "game/ui/ui_xui/ui_xui.h"
@@ -172,14 +173,6 @@ constexpr uint32_t kCanDoMenus = 244;
 // A scene id a scene can go back to: not -1, not freed, below the scene table's.
 constexpr uint32_t kFreedHandle = 0xEEEEEEEEu;
 constexpr uint32_t kSceneIdLimit = 0x00960000u;
-
-// The message the menu's handler reads: the key (295) through its data, and +12 set when taken.
-struct uiTagEditorMsg_s {
-  obj::objMsg_s head;
-  Ptr<const int32_t> data;  // +4
-  uint32_t unknown_08;      // +8
-  uint32_t handled;         // +12
-};
 
 uiXuiScenePinata_s* PinataOf(uiTagEditorMainMenu_s* self) {
   return &self->scene;
@@ -822,23 +815,22 @@ DETIP_NATIVE(sub_826409D8, TagEditor_MainMenu__OnDestroy);
 // acted on and marked taken; a key up stops the cursor's bar at its next item; message 660 left unhandled. Every
 // message then goes to the pinata scene's handler.
 void TagEditor_MainMenu__GameMessageHandler(uiTagEditorMainMenu_s* self, obj::objMsg_s* msg) {
-  auto* message = reinterpret_cast<uiTagEditorMsg_s*>(msg);
   const uint32_t id = msg->id;
   if (id == kMsgKeyUp) {
     self->cursorBar->stopAtNext = 1;
   } else if (id == kMsgParentClosed) {
-    message->handled = 0;
+    reinterpret_cast<support::supportPinataMsgProposeAlertsBarSwitch_s*>(msg)->accepted = 0;
   } else if (id == kMsgButton) {
-    const int32_t* data = message->data;
-    const int32_t key = data != nullptr ? *data : kKeyNone;
+    auto* button = reinterpret_cast<uiXuiButtonActionMsg_s*>(msg);
+    const int32_t key = button->action != nullptr ? *button->action : kKeyNone;
     switch (key) {
       case kKeyAccept:
         OnAccept(self);
-        message->handled = 1;
+        button->handled = 1;
         break;
       case kKeyBack:
         OnBack(self);
-        message->handled = 1;
+        button->handled = 1;
         break;
       case kKeyHelp:
         if (self->labelChanged != 0) {
@@ -846,15 +838,15 @@ void TagEditor_MainMenu__GameMessageHandler(uiTagEditorMainMenu_s* self, obj::ob
         } else {
           XuiClass_Scene__Close(&self->scene.scene);
         }
-        message->handled = 1;
+        button->handled = 1;
         break;
       case kKeyRandomise:
         support::supportPinataLabelSave(&self->label->rawData);
-        message->handled = 1;
+        button->handled = 1;
         break;
       case kKeyReset:
         OnReset(self);
-        message->handled = 1;
+        button->handled = 1;
         break;
       default:
         break;
