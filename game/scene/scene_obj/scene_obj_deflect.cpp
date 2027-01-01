@@ -293,7 +293,9 @@ DETIP_NATIVE(sub_82264890, _sceneObjDeflectOffsetPoints);
 
 // meScenePartitionDeflectCallback(inst, context): the avatar of a partition entry tested against the cylinders
 // (_avatarDeflectTest). When it pushes, it joins the workspace's contact avatars, and the cylinders, the cull cylinder
-// and the summed deflection all move by its push. Ends the iteration (0) once a box push asked for a restart.
+// and the summed deflection all move by its push. Ends the iteration (0) once a box push asked for a restart. Retail quirk:
+// a ninth contact writes past the workspace's eight, into the hit tests' workspaces after it; natively the iteration ends
+// when they are full.
 int32_t meScenePartitionDeflectCallback(scenePartitionInst_s* inst, void* context) {
   DeflectContext_s* deflect = static_cast<DeflectContext_s*>(context);
   avatar::avatarInst_s* avatar = static_cast<avatar::avatarInst_s*>(inst->object.get());
@@ -302,6 +304,9 @@ int32_t meScenePartitionDeflectCallback(scenePartitionInst_s* inst, void* contex
   PrimCylinder_s* cylinders = deflect->cylinders;
   const int32_t count = deflect->numberOfCylinders;
   deflect->restart = 0;
+  if (workspace->numContactAvatars >= kSceneObjDeflectContacts) {
+    return 0;
+  }
   // The original also hands over the avatar offset (its fourth argument), which the test does not read.
   if (avatar::_avatarDeflectTest(avatar, deflect->avatar, workspace, 0u, deflect->initialBase, &deflect->cull, cylinders, count, &push, &deflect->restart) != 0) {
     sceneObjDeflectWorkspace_s* touched = deflect->workspace;

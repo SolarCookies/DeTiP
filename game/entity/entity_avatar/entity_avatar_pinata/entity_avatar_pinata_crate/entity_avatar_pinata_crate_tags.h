@@ -16,4 +16,10 @@ namespace detip::native::entity {
 // made from the console's messages, which name none.
 tags::RawTags CrateParamsTags(const obj::objNetSyncCreateParams_s* params);
 
+// Whether what a crate's version 2 create params hold can be made, for params from someone unknown (docs/native_photos.md).
+// Each thing has to be one the game packs, of the class its tag is made as, and what it was like has to be something the
+// game can show: an accessory and its colour, a label's pictures, how far a plant or a tree has grown, an egg's baby. Nothing
+// may be on its way out, as what is being eaten.
+bool CrateParamsCanBeMade(const obj::objNetSyncCreateParams_s* crate);
+
 }  // namespace detip::native::entity

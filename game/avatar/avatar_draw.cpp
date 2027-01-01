@@ -206,8 +206,12 @@ int32_t _avatarDrawInst(avatarInst_s* inst, const scene::sceneObjDrawParams_s* p
 DETIP_NATIVE(sub_821E0C80, _avatarDrawInst);
 
 // avatarDrawAddToLists(inst, scene): the avatar put in each view's draw list it is not in yet, after the last node
-// reached through the sentinel's first link. 1 when it was added to any.
+// reached through the sentinel's first link. 1 when it was added to any. Retail quirk: without a scene it reads guest low
+// memory; natively it is added to none, as a thing made hidden is shown before it is in its scene.
 int32_t avatarDrawAddToLists(avatarInst_s* inst, app::appScene_s* scene) {
+  if (scene == nullptr) {
+    return 0;
+  }
   int32_t added = 0;
   for (uint32_t view = 0; view < kDrawViews; ++view) {
     ds::dsLinkedListNode_s& node = inst->_draw.camera[view].listNode;

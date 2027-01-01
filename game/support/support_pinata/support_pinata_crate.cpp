@@ -331,6 +331,38 @@ int32_t meGetCrateContentTag(avatar::avatarInst_s* crate) {
 }
 DETIP_NATIVE(sub_825751D8, meGetCrateContentTag);
 
+// Native only: the part of meCanAvatarGoInCrate that asks only what a thing is, and not how it is: whether the game packs
+// things of the tag and its class.
+bool supportPinataTagCanGoInCrate(int32_t tag, uint32_t tagClass) {
+  switch (tagClass) {
+    case 0:
+    case 4:
+    case 5:
+    case 6:
+    case 13:
+    case 17:
+    case 21:
+    case 24:
+    case 28:
+    case 35:
+    case 36:
+    case 42:
+      return true;
+    case 2:
+      return supportPinataTagIsHiredHelp(tag) != 0;
+    case 12:
+      return tag != 211 && tag != 208;
+    case 18:
+      return tag != 639 && tag != 645;
+    case 25:
+      return tag != 719;
+    case 27:
+      return tag != 734 && tag != 906 && tag != 917;
+    default:
+      return false;
+  }
+}
+
 // meCanAvatarGoInCrate(avatar, a, player) (name proposed): nonzero when the avatar answers the can be picked up message
 // (292, question 122) and its class and tag allow it: an available, settled animal that is no pest, an available hired
 // helper, and the other packable classes but a few tags of each; never an avatar whose juice is marked as not for
@@ -372,44 +404,15 @@ int32_t meCanAvatarGoInCrate(avatar::avatarInst_s* avatar, uint32_t a, player::p
       if (supportPinataMsg_Send_IsAvailableForInteraction(avatar) == 0) {
         return 0;
       }
-      if (supportPinataTagIsHiredHelp(avatar->_pinata.tag) == 0) {
+      if (!supportPinataTagCanGoInCrate(tag, tagClass)) {
         return 0;
       }
-      break;
-    case 12:
-      if (tag == 211 || tag == 208) {
-        return 0;
-      }
-      break;
-    case 18:
-      if (tag == 639 || tag == 645) {
-        return 0;
-      }
-      break;
-    case 25:
-      if (tag == 719) {
-        return 0;
-      }
-      break;
-    case 27:
-      if (tag == 734 || tag == 906 || tag == 917) {
-        return 0;
-      }
-      break;
-    case 4:
-    case 5:
-    case 6:
-    case 13:
-    case 17:
-    case 21:
-    case 24:
-    case 28:
-    case 35:
-    case 36:
-    case 42:
       break;
     default:
-      return 0;
+      if (!supportPinataTagCanGoInCrate(tag, tagClass)) {
+        return 0;
+      }
+      break;
   }
   const auto* const juice = static_cast<const pinatajuice::pinatajuiceInst_s*>(avatar->_teamData.get());
   return (juice->props & kJuiceNotForCrates) == 0 ? 1 : 0;

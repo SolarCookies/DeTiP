@@ -7,8 +7,11 @@
 // the system sizes or moves it, its own loop holds PumpEvents, and the live resize callback is called from inside it.
 
 #include <cstdint>
+#include <filesystem>
 #include <initializer_list>
 #include <string>
+#include <utility>
+#include <vector>
 
 namespace detip::native::platform {
 
@@ -68,6 +71,9 @@ class Window {
   // True once after the pixel size changed, with the new size: the renderer resizes its swapchain then.
   bool TakeResize(uint32_t& pixelWidth, uint32_t& pixelHeight);
 
+  // The files dropped on the window since the last call, for the thread that pumps events.
+  std::vector<std::filesystem::path> TakeDroppedFiles() { return std::exchange(droppedFiles_, {}); }
+
   // A live resize. While the system runs its own loop to size or move the window (dragging its edge or title bar, or
   // its title bar menu, on Windows), PumpEvents does not return until the loop ends, so the program's frames would
   // stop. The callback is called from inside that loop on each tick of its timer (asked for every 10 ms, which the
@@ -94,7 +100,7 @@ class Window {
   // The SDL_Window, for the platform layer's own use (input's relative mouse mode, an ImGui backend).
   void* SdlWindow() const { return window_; }
 
-  // The window events platform::PumpEvents hands over. Takes an SDL_Event.
+  // The window events and the dropped files platform::PumpEvents hands over. Takes an SDL_Event.
   void HandleEvent(const void* sdlEvent);
   // A message of the system's for the window, before SDL handles it (SDL's Windows message hook), for the live resize
   // and the test drag. False when it was handled here, so SDL drops it. Takes a MSG.
@@ -117,6 +123,7 @@ class Window {
   bool focused_ = false;
   bool closeRequested_ = false;
   bool resized_ = false;
+  std::vector<std::filesystem::path> droppedFiles_;
   // The live resize and the test drag: the pumping thread's own, as the window's messages are handled on it.
   LiveResizeCallback liveResize_ = nullptr;
   void* liveResizeUser_ = nullptr;

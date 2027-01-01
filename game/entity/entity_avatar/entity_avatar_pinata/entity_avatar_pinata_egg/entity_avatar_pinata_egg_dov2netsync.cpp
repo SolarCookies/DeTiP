@@ -63,6 +63,10 @@ uint32_t entityAvatarPinataEggDOV2BabyTagOffset() {
   return static_cast<uint32_t>(offsetof(eggDOV2CreateParams_s, babyTag));
 }
 
+uint32_t entityAvatarPinataEggDOV2ModeOffset() {
+  return offsetof(eggDOV2CreateParams_s, mode);
+}
+
 // _entityAvatarPinataEggDOV2NetSyncPackCreate(egg, buffer, offset): its mode, previous mode, timer, wildcard id and
 // variant index; whether it is a wildcard, a twin and a variant; its food source; its baby tag (stage 1 calls it the
 // dino egg's word at +20).

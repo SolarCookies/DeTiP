@@ -238,6 +238,27 @@ renderBuffer_s* renderTextureSaveToJpegInMemory(renderTexture_s* texture, uint32
   return SavedAsJpeg(photo, maxBytes);
 }
 
+renderPhotoReader renderTextureGetPhotoReader(renderTexture_s* texture) {
+  return [capture = texture->capture]() -> std::optional<renderPhotoPicture_s> {
+    std::unique_lock lock(capture->mutex);
+    const auto settled = [&] { return capture->state == Capture::State::kReady || capture->state == Capture::State::kFailed; };
+    if (!capture->changed.wait_for(lock, kResolveTimeout, settled) || capture->state != Capture::State::kReady) {
+      return std::nullopt;
+    }
+    const rhi::ReadImage& frame = capture->frame;
+    const Rect part = MiddleOfPhotoShape(frame.width, frame.height);
+    renderPhotoPicture_s picture{part.width, part.height, {}};
+    picture.rgb.reserve(size_t(part.width) * part.height * 3);
+    for (uint32_t y = 0; y < part.height; ++y) {
+      const uint8_t* from = frame.pixels.data() + size_t(part.y + y) * frame.row_bytes + size_t(part.x) * kChannels;
+      for (uint32_t x = 0; x < part.width; ++x, from += kChannels) {
+        picture.rgb.insert(picture.rgb.end(), from, from + 3);
+      }
+    }
+    return picture;
+  };
+}
+
 renderBuffer_s* renderJpegResizedInMemory(const renderBuffer_s* jpeg, uint32_t width, uint32_t height, uint32_t maxBytes) {
   if (jpeg == nullptr || jpeg->bytes.empty() || width == 0 || height == 0) {
     return nullptr;

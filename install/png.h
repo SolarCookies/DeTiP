@@ -3,8 +3,10 @@
 // PNG files for the textures' viewer copies (docs/native_install.md 2.2, PNG copies): 8 bit grey, RGB or RGBA images,
 // not interlaced. The writer picks each row's filter by the smallest sum of its bytes as signed values (the usual
 // heuristic) and deflates them with miniz; the reader takes back what the writer makes (and any other PNG of those
-// colour types at 8 bits), for the checks.
+// colour types at 8 bits), for the checks. A file can also carry chunks of the program's own, which the photos keep crates in
+// (docs/native_photos.md).
 
+#include <array>
 #include <cstdint>
 #include <optional>
 #include <span>
@@ -21,8 +23,19 @@ struct PngImage {
   std::vector<uint8_t> pixels;
 };
 
-// The PNG file of an image; empty for an image of no pixels or another channel count.
-std::vector<uint8_t> EncodePng(const PngImage& image);
+// A chunk of the program's own beside the image. Other programs show the picture and skip a chunk whose type starts with a
+// small letter.
+struct PngChunk {
+  std::array<char, 4> type{};
+  std::vector<uint8_t> data;
+};
+
+// The PNG file of an image, with the chunks after its pixels; empty for an image of no pixels or another channel count.
+std::vector<uint8_t> EncodePng(const PngImage& image, std::span<const PngChunk> chunks = {});
+
+// The data of the first chunk of a type in a PNG file, a view into `file`; none when the file is no whole PNG, has no such
+// chunk or holds it damaged. The image itself is not read.
+std::optional<std::span<const uint8_t>> FindPngChunk(std::span<const uint8_t> file, const std::array<char, 4>& type);
 
 // The image of a PNG file; none, with `why`, for a file that is not a PNG this reads.
 std::optional<PngImage> DecodePng(std::span<const uint8_t> file, std::string* why);

@@ -212,6 +212,7 @@ void supportPinataCrateUpdateLog(const char16_t* title, const char16_t* text);
 uint32_t supportPinataCrateIsCrateInGarden(int32_t tag, int32_t sceneId);
 uint32_t meIsAnyCrateInGarden(int32_t sceneId);
 int32_t meGetCrateContentTag(avatar::avatarInst_s* crate);
+bool supportPinataTagCanGoInCrate(int32_t tag, uint32_t tagClass);  // native only
 int32_t meCanAvatarGoInCrate(avatar::avatarInst_s* avatar, uint32_t a, player::playerInst_s* player);
 uint32_t meIsCrateUnlocked(uint32_t crate);
 uint32_t meHasFreeCrateSlot();

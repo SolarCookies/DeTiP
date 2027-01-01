@@ -362,6 +362,26 @@ uint32_t supportPinataLabelRawDataIsValid(const supportPinataLabelRawData_s* raw
 }
 DETIP_NATIVE(sub_82580088, supportPinataLabelRawDataIsValid);
 
+bool supportPinataLabelCanBeDrawn(const supportPinataLabelRawData_s* rawData) {
+  if ((rawData->flags & (kLabelFlagDefault | kLabelFlagPlain)) != 0) {
+    return true;
+  }
+  const supportPinataLabelWorkspace_s* const workspace = GardenLabels();
+  const uint32_t formats[kLabelElements] = {kLabelGlobalsBackgroundFormat, kLabelGlobalsBorderFormat, (rawData->flags & kLabelFlagAlternateCentre) != 0 ? kLabelGlobalsPatternFormat : kLabelGlobalsCentreFormat};
+  const size_t colours = workspace->tagColours->colours.size();
+  for (uint32_t i = 0; i < kLabelElements; ++i) {
+    const supportPinataLabelElementData_s& element = rawData->elements[i];
+    char name[kLabelGlobalsNameSize];
+    uint8_t aid[asset::kAidSize];
+    asset::assetIdPrintf(name, workspace->globals->names[formats[i]].c_str(), element.texture);
+    asset::statsCommonGetStatsAidFromTag(name, aid);
+    if (asset::assetDbExists(aid) == 0 || element.primaryColour >= colours || element.secondaryColour >= colours) {
+      return false;
+    }
+  }
+  return true;
+}
+
 // supportPinataLabelDrawTexture(texture, rect, tinted, colourA, colourB, alpha): a texture drawn into the offscreen
 // rect, tinted by two colours (their top three bytes, each / 255) or plain white, at alpha.
 void supportPinataLabelDrawTexture(db::dbTexture_s* texture, const supportPinataLabelRect_s* rect, uint32_t tinted, uint32_t colourA, uint32_t colourB, float alpha) {

@@ -762,6 +762,7 @@ namespace {
 
 // The colour displacement name of each accessory colour (0x82BA6670), colour 0 using the default.
 constexpr const char* kColourNames[] = {"Default", "Red", "Orange", "Yellow", "Brown", "Pink", "Purple", "Green", "LGreen", "Blue", "LBlue", "Violet", "Black", "White"};
+static_assert(sizeof(kColourNames) / sizeof(kColourNames[0]) == kAccessoryColours);
 constexpr const char kDefaultColourName[] = "default";  // 0x82115BCC
 
 constexpr int32_t kOwnerUnlimited = 3;  // a juice owner that wears any number of accessories and costs no budget

@@ -9,6 +9,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <vector>
 
 #include "core/native.h"
 #include "core/native_alloc.h"
@@ -40,8 +41,10 @@
 #include "game/ml/ml_rnd/ml_rnd.h"
 #include "game/modding/variants/variant_wearers.h"
 #include "game/obj/obj.h"
+#include "game/photos/photo_crates.h"
 #include "game/pinataactor/pinataactor_accessory_types.h"
 #include "game/pinataactor/pinataactor_support.h"
+#include "game/render/render_photo.h"
 #include "game/scene/scene_misc.h"
 #include "game/scene/scene_obj.h"
 #include "game/scene/scene_obj_types.h"
@@ -637,6 +640,51 @@ void cursorToolCameraFindSubjects(cursorToolCamera_s* camera) {
   camera->candidates.top = first;
 }
 DETIP_NATIVE(sub_822E9BC8, cursorToolCameraFindSubjects);
+
+namespace {
+
+// Whether any part of the avatar is in the frustum.
+bool IsInFrustum(avatarInst_s* avatar, const ml::mlFrustum_s* frustum) {
+  app::appScene_s* const scene = avatar->scene;
+  scene::sceneObjHitWorkspace_s* const test = scene::sceneObjHitLock(&scene->objhit);
+  if (test == nullptr) {
+    return false;
+  }
+  const bool inside = avatar::avatarHitTestFrustumVol(avatar, frustum, kSightMask, kFrustumExclude, scene::sceneObjHitGetCurrentHitResultList(test)) != 0;
+  scene::sceneObjHitUnlock(test);
+  return inside;
+}
+
+}  // namespace
+
+// The scene's own list is gone through, as the frustum test the subjects are found with leaves crates out and stops at
+// 32 things.
+std::vector<avatarInst_s*> cursorToolCameraFindCrates(cursorToolCamera_s* camera) {
+  constexpr float kPhotoShape = static_cast<float>(render::kPhotoWidth) / static_cast<float>(render::kPhotoHeight);
+  const cam::camMainWorkspace_s* const workspace = cam::camMainGetWorkspace();
+  const cam::camVirt_s* const view = workspace->virtCam;
+  const ml::mlVec from = view != nullptr ? view->pos : ml::mlVec{};
+  const ml::mlVec direction = workspace->dirVec * ml::mlFastInvSqrt(LengthSq(workspace->dirVec));
+  ml::mlFrustum_s frustum{};
+  support::supportFrustumConstructClippingFrustum(workspace->fovY, std::min(kPhotoShape, cam::camMainGetAspectRatio()), camera->nearDist, camera->farDist, &workspace->visCamToWorldMtx, &frustum);
+  std::vector<avatarInst_s*> crates;
+  for (ds::dsLinkedListNode_s* node = app::appSceneGetFirstAvatarNode(camera->tool.avatar->scene); node != nullptr; node = node->nextPtr) {
+    avatarInst_s* const avatar = avatar::avatarInstFromListNode(node);
+    if (avatar->deleteListNode.prevPtr != nullptr || !photos::IsSharedCrate(avatar) || (avatar->_draw.visibilityFlags & 1u) == 0) {
+      continue;
+    }
+    if (!IsInFrustum(avatar, &frustum)) {
+      continue;
+    }
+    cursorToolCameraSubject_s crate{};
+    crate.avatar = avatar;
+    cursorToolCamera_meRateSubject(camera, &crate, &from, &direction, camera->farDist, workspace->fovY);
+    if (crate.seen != 0) {
+      crates.push_back(avatar);
+    }
+  }
+  return crates;
+}
 
 // cursorToolCamera_meBuildVisionCards(camera): the vision card of the shot's main subject (unless its tag makes none):
 // its tag, then what its kind shows (an animal's wildcard shot, variant, freshness and accessories, an egg's wildcard

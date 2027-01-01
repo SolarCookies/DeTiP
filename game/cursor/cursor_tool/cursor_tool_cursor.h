@@ -4,6 +4,7 @@
 // cursor_tool_cursor.cpp (stage 1 game/cursor/cursor_tool/cursor_tool_cursor.cpp).
 
 #include <cstdint>
+#include <vector>
 
 #include "game/cursor/cursor_tool/cursor_tool_bag_types.h"
 #include "game/cursor/cursor_types.h"
@@ -24,6 +25,9 @@ void cursorToolCameraUpdateReticule(cursorToolCamera_s* camera);
 void cursorToolCameraSetFlagB(uint32_t result, void* camera);
 void cursorToolCameraClearFlagA(void* camera);
 void cursorToolCameraFindSubjects(cursorToolCamera_s* camera);
+// Native only: the packed crates that can be seen in the shot, anywhere in the photo's 16:9 (the subjects are only looked for
+// in the reticule's square).
+std::vector<avatar::avatarInst_s*> cursorToolCameraFindCrates(cursorToolCamera_s* camera);
 void cursorToolCamera_meRateSubject(cursorToolCamera_s* camera, cursorToolCameraSubject_s* subject, const ml::mlVec* from, const ml::mlVec* direction, float range, float fov);
 int32_t cursorToolCamera_meCompareSubjects(const void* a, const void* b);
 void cursorToolCamera_meBuildVisionCards(cursorToolCamera_s* camera);

@@ -2,6 +2,7 @@
 
 #include <cstdint>
 
+#include "game/asset/asset.h"
 #include "game/bif/bif.h"
 #include "game/bif/bif_support.h"
 #include "game/entity/entity_avatar/entity_avatar_pinata/entity_avatar_pinata_bifplant/entity_avatar_pinata_bifplant_types.h"
@@ -65,14 +66,15 @@ void bifAnimStateRestore(bifAnim_s* anim, const bifAnimState_s* state, avatar::a
   if ((tag == kTagFlowerA || tag == kTagFlowerB) && state->forced != 0) {
     support::supportPinataMsg_Send_ReversingGrowth(reinterpret_cast<obj::objInst_s*>(entity::BifPlantOf(owner)->collaboration.get()));
   }
-  if (state->started == 0) {
+  if (state->started != 0 && setAids != 0) {
+    bifAnimSetAnimAid(anim, state->animationAid, state->animationEventAid);
+  }
+  // Natively an anim the game does not have is not started either (a crate a photo brought may ask for any).
+  if (state->started == 0 || asset::assetDbExists(anim->animationAid) == 0) {
     if (bifAnimIsStarted(anim) != 0) {
       bifAnimStop(anim);
     }
     return;
-  }
-  if (setAids != 0) {
-    bifAnimSetAnimAid(anim, state->animationAid, state->animationEventAid);
   }
   if (state->forced != 0) {
     if (bifAnimIsStarted(anim) != 0) {

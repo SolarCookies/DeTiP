@@ -3,6 +3,7 @@
 #include "core/native.h"
 #include "game/net/net_pack.h"
 #include "game/obj/obj.h"
+#include "game/obj/obj_netsync/obj_netsync_guard.h"
 #include "game/obj/obj_netsync/obj_netsync_support.h"
 
 namespace detip::native::obj {
@@ -18,14 +19,21 @@ uint32_t objNetSyncPackDOV2Create(objInst_s* inst, uint8_t* buffer, uint32_t* po
 DETIP_NATIVE(sub_82250DC0, objNetSyncPackDOV2Create);
 
 // objNetSyncUnpackDOV2CreateParams(data, pos, dest): a version 2 create message's parameters read from data at *pos
-// into dest (new memory without one); null for no class, or a class without a params size.
+// into dest (new memory without one); null for no class, or a class without a params size. Natively also null for what a
+// guard on this thread refuses (obj_netsync_guard.h).
 objNetSyncCreateParams_s* objNetSyncUnpackDOV2CreateParams(const uint8_t* data, uint32_t* pos, objNetSyncCreateParams_s* dest) {
   uint8_t* buffer = objNetSyncGetBuffer();
+  if (!objNetSyncGuardAllowsRead(buffer, *pos)) {
+    return objNetSyncGuardRefuse(buffer, dest);
+  }
   objNetSyncCreateParams_s* params = Params(buffer);
   uint32_t size = 0;
   const uint32_t consumed = net::netPackCommonDoWithSizeAndObjDefIdAndParamsAidMASTERFrom(data, &params->gameId, &size, &params->defId, &params->objParamsAidHash, *pos, 1);
   params->size = *pos + size;  // native only: where the message ends, for a class that may have more to read (pinataactor)
   *pos += consumed;
+  if (!objNetSyncGuardAllowsObject(params->defId)) {
+    return objNetSyncGuardRefuse(buffer, dest);
+  }
   objNetSyncCallGenericUnpack(kSetDOV2Create, nullptr, params->defId, params, data, pos);
   const uint32_t defId = params->defId;
   if (defId == 0) {
@@ -38,6 +46,9 @@ objNetSyncCreateParams_s* objNetSyncUnpackDOV2CreateParams(const uint8_t* data, 
     return nullptr;
   }
   const uint32_t paramsSize = funcs->netsync[kSetDOV2Create].netSyncGetGenericParamsSize(params);
+  if (!objNetSyncGuardAllowsCopy(*pos, paramsSize, dest)) {
+    return objNetSyncGuardRefuse(buffer, dest);
+  }
   return FinishParams(buffer, paramsSize, dest);
 }
 DETIP_NATIVE(sub_82250E30, objNetSyncUnpackDOV2CreateParams);

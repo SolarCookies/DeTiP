@@ -27,6 +27,7 @@
 #include "game/garden/garden.h"
 #include "game/gl/gl_mem/gl_mem.h"
 #include "game/live/live.h"
+#include "game/photos/photo_gallery.h"
 #include "game/player/player.h"
 #include "game/player/player_pending.h"
 #include "game/player/player_types.h"
@@ -153,6 +154,7 @@ DETIP_NATIVE(sub_822AFE88, meAppInitCallback);
 // left for a player in play who is signing in or out), traps and the garden budget.
 void meAppTickCallback([[maybe_unused]] appScene_s* scene) {
   game::gameDigitalObjectsTick();
+  photos::photoGalleryTick();  // native only: the crates in the photos the player was sent
   debug::debugCrateTick();     // native only: the --give-crate test option
   debug::debugStrategyTick();  // native only: the --strategy test option
   debug::debugWatchTick();     // native only: the --watch-pinata test option

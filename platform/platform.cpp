@@ -31,7 +31,7 @@ void* gRawEventHookUser = nullptr;
 int gPumpDepth = 0;
 
 bool IsWindowEvent(uint32_t type) {
-  return type >= SDL_EVENT_WINDOW_FIRST && type <= SDL_EVENT_WINDOW_LAST;
+  return (type >= SDL_EVENT_WINDOW_FIRST && type <= SDL_EVENT_WINDOW_LAST) || type == SDL_EVENT_DROP_FILE;
 }
 
 // The next event to take. The outer pump runs the system's messages (SDL_PollEvent) and with them any modal loop of the

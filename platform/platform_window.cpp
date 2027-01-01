@@ -186,6 +186,10 @@ WindowHandle Window::NativeHandle() const {
 
 void Window::HandleEvent(const void* sdlEvent) {
   const SDL_Event& event = *static_cast<const SDL_Event*>(sdlEvent);
+  if (event.type == SDL_EVENT_DROP_FILE) {
+    if (event.drop.data) droppedFiles_.emplace_back(reinterpret_cast<const char8_t*>(event.drop.data));
+    return;
+  }
   if (!window_ || event.window.windowID != SDL_GetWindowID(AsSdl(window_))) return;
   switch (event.type) {
     case SDL_EVENT_WINDOW_RESIZED:

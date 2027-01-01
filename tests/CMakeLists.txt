@@ -34,6 +34,10 @@ function(detip_native_test name source)
     add_test(NAME ${name} COMMAND ${name})
 endfunction()
 
+# The chunks a PNG file carries beside its picture, as the photos' crates (png_chunk_check.cpp).
+detip_native_test(png_chunk_check png_chunk_check.cpp "${DETIP_NATIVE_ROOT}/install/png.cpp")
+target_link_libraries(png_chunk_check PRIVATE detip_native_miniz)
+
 # The guest C runtime: qsort, bsearch, tolower and the wide character classes.
 file(GLOB DETIP_NATIVE_CRT_SOURCES CONFIGURE_DEPENDS "${DETIP_NATIVE_ROOT}/lib/crt/*.cpp")
 detip_native_test(native_crt_test native_crt_test.cpp ${DETIP_NATIVE_CRT_SOURCES})

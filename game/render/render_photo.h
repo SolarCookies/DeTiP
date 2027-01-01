@@ -17,6 +17,9 @@
 // as JPEG and decoded on the vision thread (game/vision/vision_thread.cpp), which waits for the read back.
 
 #include <cstdint>
+#include <functional>
+#include <optional>
+#include <vector>
 
 #include "render/render_types.h"
 
@@ -44,6 +47,17 @@ void renderResolveFrameIntoTexture(renderTexture_s* texture);
 // read back (waiting for it), at the best quality whose file is at most maxBytes (0: any size). Null when the resolve
 // failed or never came.
 renderBuffer_s* renderTextureSaveToJpegInMemory(renderTexture_s* texture, uint32_t maxBytes);
+
+// Native only, for the pictures folder (game/photos): the photo in full, its frame's middle 16:9 as it was drawn. The
+// reader keeps the capture after its texture is released and may be called once, from any thread: it waits for the read
+// back, and returns none when that failed or never came.
+struct renderPhotoPicture_s {
+  uint32_t width = 0;
+  uint32_t height = 0;
+  std::vector<uint8_t> rgb;  // rows packed
+};
+using renderPhotoReader = std::function<std::optional<renderPhotoPicture_s>()>;
+renderPhotoReader renderTextureGetPhotoReader(renderTexture_s* texture);
 
 // Native only, for the photo's thumbnail: a JPEG decoded, scaled to width by height and saved as JPEG again at most
 // maxBytes (D3DXCreateTextureFromFileInMemoryEx then D3DXSaveTextureToFileInMemory). Null when it does not decode.

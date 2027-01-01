@@ -6,6 +6,7 @@
 
 #include <cstdint>
 #include <cstring>
+#include <vector>
 
 #include "core/native.h"
 #include "game/avatar/avatar.h"
@@ -22,8 +23,10 @@
 #include "game/entity/entity_avatar/entity_avatar_pinata/entity_avatar_pinata_bag/entity_avatar_pinata_bag.h"
 #include "game/fs/fs.h"
 #include "game/garden/garden.h"
+#include "game/garden/garden_support.h"
 #include "game/obj/obj.h"
 #include "game/pinatajuice/pinatajuice_types.h"
+#include "game/photos/photo_gallery.h"
 #include "game/render/render_photo.h"
 #include "game/scene/scene_pinata_saving.h"
 #include "game/scene/scene_pinata_saving_types.h"
@@ -785,6 +788,7 @@ void cursorToolCameraTick(cursorTool_s* tool) {
     case kCameraShot:
       cursorToolCameraFindSubjects(camera);
       cursorToolCamera_meBuildVisionCards(camera);
+      photos::photoGallerySave(camera->captureTexture, garden::support::IsClientOfRunningSession() ? std::vector<avatarInst_s*>() : cursorToolCameraFindCrates(camera));  // native only
       next = fs::fsGameDeviceIsValidDeviceId(&support::supportPinataSaveGameContentOpenValue()) != 0 ? kCameraWrite : kCameraChooseDevice;
       break;
     case kCameraWrite:

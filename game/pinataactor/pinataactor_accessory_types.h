@@ -172,6 +172,7 @@ inline constexpr uint32_t kLabelBytes = 12;   // supportPinataLabelRawData_s
 
 // The accessory slots of the current and version 2 messages: six tags, then six colours.
 inline constexpr uint32_t kCreateAccessorySlots = 6;
+inline constexpr int32_t kAccessoryColours = 14;  // the default and the 13 named ones (pinataactor_accessory.cpp)
 
 // pinataactorNetSyncCreateParams_s: the net sync create params (_pinataactorNetSyncUnpackCreate, 8250CC20;
 // _pinataactorNetSyncCreateExecute, 8250D4B0; 1808 bytes). The juice's create data (pinatajuiceCreateData_s) starts at

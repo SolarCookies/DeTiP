@@ -277,7 +277,7 @@ void supportPinataAvatarEat_meSetMode(avatar::avatarInst_s* avatar, supportPinat
         break;
       }
       case kEatModeEating: {
-        if (food->claimedBy == nullptr) {
+        if (food == nullptr || food->claimedBy == nullptr) {  // no food natively: a crate a photo brought may ask for it
           mode = kEatModeDone;
           break;
         }

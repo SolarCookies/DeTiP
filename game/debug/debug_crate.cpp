@@ -22,6 +22,7 @@
 #include "game/game/game_digitalobjects.h"
 #include "game/garden/garden.h"
 #include "game/garden/garden_access.h"
+#include "game/garden/garden_in_play.h"
 #include "game/gl/gl_mem/gl_mem.h"
 #include "game/modding/pinatas/pinata_parts.h"
 #include "game/modding/variants/variant_visitors.h"
@@ -341,16 +342,7 @@ void debugCrateTick() {
   if (wanted.gifts.empty()) {
     return;
   }
-  // The main garden in play and made after its background: the title's garden is a main garden scene too, but only a
-  // preview without its labels, which packing the crate reads (the original's packing reads them the same way).
-  app::appScene_s* scene = garden::gardenMainGetTopMostGardenScene();
-  if (scene != nullptr && support::supportSceneIsThisTheMainGardenScene(scene) == 0) {
-    scene = nullptr;
-  }
-  const garden::gardenMain_s* const garden = garden::gardenMainGetGarden();
-  if (scene != nullptr && (scene->mode != app::kSceneModePlay || garden == nullptr || garden::gardenMainGetLabels(garden) == nullptr)) {
-    scene = nullptr;
-  }
+  app::appScene_s* const scene = garden::gardenMainGetSceneInPlay();
   // In a recorded or replayed run the seconds count from the virtual game clock's start, as --plant-seed's do.
   const platform::Ticks from = platform::GameClockIsVirtual() ? platform::kGameClockStart : wanted.start;
   const platform::Ticks elapsed = platform::GameNow() - from;

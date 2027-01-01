@@ -15,7 +15,7 @@ namespace detip::native::scene {
 
 namespace {
 
-// The most objects the static sphere and frustum tests keep.
+// The most objects a test keeps.
 constexpr int32_t kMaxHits = kSceneObjHitContacts;
 
 // Pinata tags 733 and 734, the props the frustum test leaves out.
@@ -117,12 +117,13 @@ int32_t sceneObjHitTestMovingPointVolCallback(scenePartitionInst_s* partitionIns
 DETIP_NATIVE(sub_82265740, sceneObjHitTestMovingPointVolCallback);
 
 // sceneObjHitTestMovingPointVolGrabCallback(partitionInstance, data): the object tested against the whole move; a hit
-// is kept and ignored for the rest of the grab.
+// is kept and ignored for the rest of the grab. Retail quirk: it does not look for room as the still sphere's does, and
+// writes past the contacts when more than 32 things are within the move; natively the ones past them are not kept.
 int32_t sceneObjHitTestMovingPointVolGrabCallback(scenePartitionInst_s* partitionInstance, void* data) {
   sceneObjHitMovingPointVolGrabData_s* test = static_cast<sceneObjHitMovingPointVolGrabData_s*>(data);
   avatar::avatarInst_s* object = ObjectOf(partitionInstance);
   sceneObjHitWorkspace_s* hitWorkspace = test->workspace;
-  if (Ignored(hitWorkspace, object)) {
+  if (Ignored(hitWorkspace, object) || hitWorkspace->numContacts >= kMaxHits) {
     return 1;
   }
   Ptr<ds::dsList_s>* results = sceneObjHitGetCurrentHitResultList(hitWorkspace);
@@ -155,7 +156,7 @@ int32_t sceneObjHitTestMovingSphereVolGrabCallback(scenePartitionInst_s* partiti
   sceneObjHitMovingSphereVolGrabData_s* test = static_cast<sceneObjHitMovingSphereVolGrabData_s*>(data);
   avatar::avatarInst_s* object = ObjectOf(partitionInstance);
   sceneObjHitWorkspace_s* hitWorkspace = test->workspace;
-  if (Ignored(hitWorkspace, object)) {
+  if (Ignored(hitWorkspace, object) || hitWorkspace->numContacts >= kMaxHits) {
     return 1;
   }
   Ptr<ds::dsList_s>* results = sceneObjHitGetCurrentHitResultList(hitWorkspace);

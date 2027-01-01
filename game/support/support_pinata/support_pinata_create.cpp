@@ -52,6 +52,7 @@ constexpr uint32_t kAidFormatSize = 2048;
 constexpr char kAidFormatSuffix[] = "%s";  // 0x8212E204
 
 constexpr char kAvatarParamsFormat[] = "aid_objparams_pinata_avatar_%s";  // 0x8213DD24
+constexpr char kActorParamsFormat[] = "aid_objparams_pinata_actor_%s";    // 0x8213DCD0
 constexpr uint32_t kAidNameSize = 240;
 constexpr uint32_t kAidTextSize = 128;  // an aid string, as statsCommonGetStatsAidFromTag writes it
 
@@ -255,5 +256,24 @@ void meCreatePinataAvatar(avatar::avatarInst_s** out, app::appScene_s* scene, co
   asset::assetDbPackageManagerFreeBundlesUsingLoadUnit(&loadUnit);
 }
 DETIP_NATIVE(sub_82575E50, meCreatePinataAvatar);
+
+uint32_t supportPinataCreateGetDefId(int32_t tag) {
+  const uint32_t tagClass = static_cast<uint32_t>(supportPinataTagClassify(tag));
+  if (tagClass > kClassLast || tagClass == kClassCamera || tagClass == kClassBackground) {
+    return 0;
+  }
+  const bool isActor = tagClass == kClassAnimal || tagClass == kClassHelper;
+  char aidName[kAidNameSize];
+  uint8_t aid[obj::kAidSize];
+  asset::assetIdPrintf(aidName, isActor ? kActorParamsFormat : kAvatarParamsFormat, TagClassName(static_cast<int32_t>(tagClass)));
+  asset::statsCommonGetStatsAidFromTag(aidName, aid);
+  obj::objParams_s* const params = asset::assetDbExists(aid) != 0 ? obj::objParamsAssetOpenDuplicate(aid) : nullptr;
+  if (params == nullptr) {
+    return 0;
+  }
+  const uint32_t defId = obj::objDefGetIdFromClassName(params->classId + kClassIdPrefix);
+  gl::glMemFree(params);
+  return defId;
+}
 
 }  // namespace detip::native::support

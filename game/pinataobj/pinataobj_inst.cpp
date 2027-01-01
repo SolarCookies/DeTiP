@@ -5,6 +5,7 @@
 #include <cmath>
 
 #include "core/native.h"
+#include "game/asset/asset.h"
 #include "game/avatar/avatar.h"
 #include "game/avatar/avatar_pos_ida.h"
 #include "game/avatar/avatar_types.h"
@@ -148,12 +149,18 @@ DETIP_NATIVE(sub_82523878, pinataobjPlaceHereFromCrate);
 
 // pinataobjGetLocNameOfStats(stats) (the stats overload): the localised name of a stats entry, from its journal loctext
 // in the section of its tag's class; tag 541 has a second key until the player's history records event 42. A missing
-// or empty text gives the shared fallback string.
+// or empty text gives the shared fallback string; natively so does a thing the game has no text of (the props 733 and 868),
+// which the original shows the dirty disc error for.
 const char16_t* pinataobjGetLocNameOfStats(const stats::statsCommon_s* stats) {
   static const char16_t kNoName[] = u"?";  // 0x8213BCB8: what a missing name shows
   char aid[256] = {};
   const int32_t tag = *reinterpret_cast<const int32_t*>(stats);
   stats::statsCommonGetJournalEntryLoctextAid(stats, aid);
+  uint8_t textAid[asset::kAidSize] = {};
+  asset::statsCommonGetStatsAidFromTag(aid, textAid);
+  if (asset::assetDbExists(textAid) == 0) {
+    return kNoName;
+  }
   const int32_t tagClass = support::supportPinataTagClassify(tag);
   const char* const section = tagClass != kTagClassUnnamed ? support::supportPinataTagClassGetTables()->inlineNames[tagClass] : "Unknown";
   const char* key = "name";

@@ -67,8 +67,10 @@ uint32_t entityAvatarPinataEggDOV1NetSyncGetCreateParamsSize(const obj::objNetSy
 // entity_avatar_pinata_egg/entity_avatar_pinata_egg_dov2netsync.cpp
 uint32_t _entityAvatarPinataEggDOV2NetSyncGetCreateSize(const obj::objInst_s* inst);
 uint32_t _entityAvatarPinataEggDOV2NetSyncGetCreateParamsSize(const obj::objNetSyncCreateParams_s* params);
-// Native only: where version 2's create params keep the baby's tag (entity_avatar_pinata_crate_tags.cpp).
+// Native only: where version 2's create params keep the baby's tag, and the mode the one before it follows
+// (entity_avatar_pinata_crate_tags.cpp).
 uint32_t entityAvatarPinataEggDOV2BabyTagOffset();
+uint32_t entityAvatarPinataEggDOV2ModeOffset();
 void _entityAvatarPinataEggDOV2NetSyncPackCreate(obj::objInst_s* inst, uint8_t* buffer, uint32_t* offset);
 void _entityAvatarPinataEggDOV2NetSyncUnpackCreate(obj::objInst_s* inst, obj::objNetSyncCreateParams_s* params, const uint8_t* buffer, uint32_t* offset);
 obj::objInst_s* _entityAvatarPinataEggDOV2NetSyncCreateExecute(obj::objInst_s* inst, obj::objNetSyncCreateParams_s* params);

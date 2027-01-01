@@ -301,6 +301,8 @@ void supportPinataCreateSetAvatarParamsModelForTag(avatar::avatarParams_s* param
 avatar::avatarInst_s* supportPinataCreateSpecificPinata(app::appScene_s* scene, int32_t tag, uint32_t resident, uint32_t a, uint32_t b, uint32_t c, uint32_t flags);
 void meSupportPinataCreateTweakTheParametersToTakeIntoAccountIfTheAvatarIsRemote(avatar::avatarParams_s* params, uint32_t remote, const obj::gameIdComplete_s* gameId);
 const char* supportPinataCreate_meGetActorAidFormat(int32_t tag);
+// Native only: the class (objDefId_e) the creators make a tag's things of; 0 for a tag they make nothing of.
+uint32_t supportPinataCreateGetDefId(int32_t tag);
 void meCreateAvatar(avatar::avatarInst_s** out, app::appScene_s* scene, const ml::mlVec* pos, const ml::mlRot_s* rot, float gameScale, int32_t tag, int32_t owner, float creationPlayedTime, float age, float modelScale, avatar::avatarInst_s* creator, uint32_t remote, const obj::gameIdComplete_s* gameId, const uint8_t* modelAid, serialise::serialiseStream_s* stream);
 avatar::avatarInst_s* supportPinataCreateGeneralForNet(app::appScene_s* scene, const ml::mlVec* pos, const ml::mlRot_s* rot, float gameScale, int32_t tag, float creationPlayedTime, float age, int32_t owner, const obj::gameIdComplete_s* gameId);
 void meCreatePinataAvatar(avatar::avatarInst_s** out, app::appScene_s* scene, const ml::mlVec* pos, const ml::mlRot_s* rot, float gameScale, int32_t tag, float creationPlayedTime, float age, float modelScale, avatar::avatarInst_s* creator, int32_t owner, uint32_t remote, const obj::gameIdComplete_s* gameId, const uint8_t* modelAid, serialise::serialiseStream_s* stream);

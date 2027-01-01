@@ -33,6 +33,7 @@
 #include "game/debug/debug_action.h"
 #include "game/debug/debug_options.h"
 #include "game/debug/debug_pointers.h"
+#include "game/photos/photo_gallery.h"
 #include "game/pinatascript/pinatascript_inst.h"
 #include "game/render/render_device.h"
 #include "game/render/render_screenshots.h"
@@ -250,6 +251,7 @@ int RunGame(int argc, char** argv) {
   detip::native::app::main_ReleaseNotOptBuild();
   profile::FrameStatsClose();
   const int32_t exitCode = replay::replayShutdown();
+  detip::native::photos::photoGalleryShutdown();
   assets::ServiceShutdown();
   render::renderDeviceShutdown();
   platform::Shutdown();

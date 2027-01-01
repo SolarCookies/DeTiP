@@ -20,6 +20,7 @@
 #include "game/support/support_pinata_avatar_types.h"
 #include "game/support/support_pinata_msg.h"
 #include "game/support/support_pinata_world.h"
+#include "platform/platform_log.h"
 
 namespace detip::native::net {
 
@@ -194,13 +195,19 @@ void netSyncBifCommonUnpackTotal(entity::plant::plantBifParams_s* params) {
 }
 
 // netSyncBifExecute and its copies: each part of the bif obj made from its create params, in the order of the pack, by
-// its class's create execute of the version's set.
+// its class's create execute of the version's set. Natively the parts end where the params do not go with the plant: past
+// the count sent, or at a part of another class (a crate a photo brought may hold anything).
 void netSyncBifCommonExecute(const netSyncBifVersion_s& version, avatar::avatarInst_s* obj, entity::plant::plantBifParams_s* params, app::appScene_s* scene, int32_t createForParams) {
   bif::bifPartInst_s* trunk = support::supportPinataMsg_Send_GetBifTrunk(obj);
   const PartList parts(trunk);
   uint8_t* cursor = netSyncBifParamsFirstPart(params);
-  for (Ptr<bif::bifPartInst_s>* node = parts.begin(); node < parts.end(); ++node) {
+  uint32_t left = netSyncBifParamsCount(params);
+  for (Ptr<bif::bifPartInst_s>* node = parts.begin(); node < parts.end(); ++node, --left) {
     netSyncBifPartCreateParams_s* partParams = reinterpret_cast<netSyncBifPartCreateParams_s*>(cursor);
+    if (left == 0 || partParams->generic.defId != (*node)->inst.defId) {
+      platform::LogWarn("net: a plant's message does not go with its parts; the rest stay as they were made");
+      return;
+    }
     if (createForParams != 0) {
       partParams->generic.properties |= kCreateForParamsOnly;
     }

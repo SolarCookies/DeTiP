@@ -5,6 +5,7 @@
 #include <cstring>
 #include <format>
 #include <memory>
+#include <string_view>
 
 #include <miniz.h>
 
@@ -16,6 +17,7 @@ constexpr std::array<uint8_t, 8> kSignature = {0x89, 'P', 'N', 'G', 0x0D, 0x0A, 
 constexpr int kDeflateLevel = 6;
 constexpr int kZlibWindowBits = 15;
 constexpr uint32_t kMaxSide = 1u << 16;
+constexpr size_t kChunkFrame = 12;  // a chunk's length, type and CRC
 
 // The colour types of the 8 bit images this writes and reads, by channel count.
 constexpr uint8_t kColourGrey = 0, kColourRgb = 2, kColourRgba = 6;
@@ -47,10 +49,10 @@ void PutBig32(std::vector<uint8_t>& out, uint32_t value) {
 
 uint32_t Big32(const uint8_t* p) { return uint32_t(p[0]) << 24 | uint32_t(p[1]) << 16 | uint32_t(p[2]) << 8 | p[3]; }
 
-void PutChunk(std::vector<uint8_t>& out, const char (&type)[5], std::span<const uint8_t> data) {
+void PutChunk(std::vector<uint8_t>& out, std::string_view type, std::span<const uint8_t> data) {
   PutBig32(out, uint32_t(data.size()));
   const size_t start = out.size();
-  out.insert(out.end(), type, type + 4);
+  out.insert(out.end(), type.begin(), type.end());
   out.insert(out.end(), data.begin(), data.end());
   PutBig32(out, uint32_t(mz_crc32(MZ_CRC32_INIT, out.data() + start, out.size() - start)));
 }
@@ -113,7 +115,7 @@ struct FreeMiniz {
 
 }  // namespace
 
-std::vector<uint8_t> EncodePng(const PngImage& image) {
+std::vector<uint8_t> EncodePng(const PngImage& image, std::span<const PngChunk> chunks) {
   const std::optional<uint8_t> colour = ColourType(image.channels);
   if (!colour || image.width == 0 || image.height == 0 || image.pixels.size() != size_t(image.width) * image.height * image.channels) return {};
 
@@ -131,8 +133,27 @@ std::vector<uint8_t> EncodePng(const PngImage& image) {
   std::vector<uint8_t> out(kSignature.begin(), kSignature.end());
   PutChunk(out, "IHDR", header);
   PutChunk(out, "IDAT", std::span<const uint8_t>(static_cast<const uint8_t*>(deflated.get()), deflated_bytes));
+  for (const PngChunk& chunk : chunks) PutChunk(out, std::string_view(chunk.type.data(), chunk.type.size()), chunk.data);
   PutChunk(out, "IEND", {});
   return out;
+}
+
+std::optional<std::span<const uint8_t>> FindPngChunk(std::span<const uint8_t> file, const std::array<char, 4>& type) {
+  if (file.size() < kSignature.size() || std::memcmp(file.data(), kSignature.data(), kSignature.size()) != 0) return std::nullopt;
+  std::optional<std::span<const uint8_t>> found;
+  for (size_t at = kSignature.size(); file.size() - at >= kChunkFrame;) {
+    const uint32_t length = Big32(file.data() + at);
+    if (length > file.size() - at - kChunkFrame) return std::nullopt;
+    const uint8_t* name = file.data() + at + 4;
+    const uint8_t* data = name + 4;
+    if (std::memcmp(name, "IEND", 4) == 0) return found;
+    if (!found && std::memcmp(name, type.data(), type.size()) == 0) {
+      if (uint32_t(mz_crc32(MZ_CRC32_INIT, name, size_t(length) + 4)) != Big32(data + length)) return std::nullopt;
+      found = std::span<const uint8_t>(data, length);
+    }
+    at += size_t(length) + kChunkFrame;
+  }
+  return std::nullopt;
 }
 
 std::optional<PngImage> DecodePng(std::span<const uint8_t> file, std::string* why) {

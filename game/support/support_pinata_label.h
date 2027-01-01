@@ -85,6 +85,8 @@ gl::glModelTexOverride_s* supportPinataLabelCreateTextureOverride(avatar::avatar
 void supportPinataLabelApplyPlayersLabel(avatar::avatarInst_s* inst);
 void supportPinataLabelApplyOriginalOwnersLabel(avatar::avatarInst_s* inst);
 void supportPinataLabelSetOriginalOwnersLabel(avatar::avatarInst_s* inst, const supportPinataLabelRawData_s* rawData);
+// Native only: whether the game has every picture and colour the label names, for one from someone unknown.
+bool supportPinataLabelCanBeDrawn(const supportPinataLabelRawData_s* rawData);
 db::dbTexture_s* supportPinataLabelCreateTextureFromRawData(render::TextureId* d3dTexture, const supportPinataLabelRawData_s* rawData, supportPinataLabelWorkspace_s* workspace);
 supportPinataLabel_s* supportPinataLabelGetPlayersLabelTexture(uint32_t player);
 db::dbTexture_s* gardenMainGetLabels(uint32_t player);
