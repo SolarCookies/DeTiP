@@ -1,0 +1,2039 @@
+{
+ "classes": {
+  "XuiClass_Button_c": {
+   "base": "XuiButton",
+   "props": [
+    {
+     "name": "ImagePath_1",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "ImagePath_2",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "ImagePath_3",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "AcceptAllInput",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiClass_DynamicTexture_c": {
+   "base": "XuiControl",
+   "props": []
+  },
+  "XuiClassList_c": {
+   "base": "XuiList",
+   "props": []
+  },
+  "XuiClass_Scene": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "XuiClass_MessageBox": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "XuiClass_SpeechBubble": {
+   "base": "XuiHtmlControl",
+   "props": []
+  },
+  "Common_Shared_Loading": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CommonSharedVideo": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "XuiClass_Scene_Pinata": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "XuiClassPinataAvatarViewer_c": {
+   "base": "XuiControl",
+   "props": []
+  },
+  "XuiClassPinataHyperList_c": {
+   "base": "XuiList",
+   "props": []
+  },
+  "XuiClassPinataReqsList_c": {
+   "base": "XuiList",
+   "props": []
+  },
+  "XuiClassPinataAccessoriesList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "ExperienceBarBead": {
+   "base": "XuiControl",
+   "props": []
+  },
+  "ExperienceBarWedge": {
+   "base": "XuiControl",
+   "props": []
+  },
+  "AwardList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "AwardListAnimal": {
+   "base": "XuiList",
+   "props": []
+  },
+  "AwardListPlant": {
+   "base": "XuiList",
+   "props": []
+  },
+  "AwardListTool": {
+   "base": "XuiList",
+   "props": []
+  },
+  "XuiClassPinataGamertagList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "XuiClassPinataCompetitionList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "XuiClassPinataGamerPic": {
+   "base": "XuiControl",
+   "props": []
+  },
+  "XuiClassPinataGamerTag": {
+   "base": "XuiControl",
+   "props": []
+  },
+  "XuiClassPinataScrollyList": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "FrontendOptionsList": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "FrontendOptionsListItems": {
+   "base": "XuiList",
+   "props": []
+  },
+  "FrontendSearchList": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "FrontendSearchListItems": {
+   "base": "XuiList",
+   "props": []
+  },
+  "AttractSequence": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "FrontendPlayerStatus": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "PressStart": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "SearchOptions": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "SearchQuick": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "TitleScreen": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "IngameAlertSubjectLine": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "IngameAlert": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "IngameAlertAward": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "IngameAlertCharacter": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "IngameAlertFight": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "IngameAlertFirstSighting": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "IngameAlertMail": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "IngameAlertMate": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "IngameAlertNewResident": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarDisplay": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarIcon": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarMeter": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarName": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarHitCounter": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarInfoDisplay": {
+   "base": "XuiTabScene",
+   "props": []
+  },
+  "AvatarInfoDisplayAnimal": {
+   "base": "XuiTabScene",
+   "props": []
+  },
+  "AvatarInfoDisplayHelper": {
+   "base": "XuiTabScene",
+   "props": []
+  },
+  "AvatarInfoDisplayPlant": {
+   "base": "XuiTabScene",
+   "props": []
+  },
+  "AvatarInfoTab": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarInfoTabAnimalConditionStatus": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarInfoTabAnimalBasicInfo": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarInfoTabAnimalTag": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarInfoTabAnimalAccessories": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarInfoTabAnimalValue": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarInfoTabAnimalBonusInfo": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarInfoTabHelperBasicInfo": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarInfoTabHelperBonusInfo": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarInfoTabPlantBasicInfo": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarInfo": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarInfoTabList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "AvatarList": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarList_List": {
+   "base": "XuiList",
+   "props": []
+  },
+  "CompetitionHud": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CompetitionHudMessage": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CompetitionLeaderboard": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CompetitionLeaderboardItems": {
+   "base": "XuiList",
+   "props": []
+  },
+  "CompetitionLobby": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CompetitionScrollyList": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "ShowJudgeQueue": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "ShowJudge": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CookieCutterUI": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CookieCutterShapeMenu": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CookieCutterSizebar": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "ExperienceBar": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "HistoryAnimal": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "HistoryAnimal_List_Events": {
+   "base": "XuiList",
+   "props": []
+  },
+  "HistoryAnimal_Edit_Details": {
+   "base": "XuiEdit",
+   "props": []
+  },
+  "JournalAwards": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalAwardsAnimal": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalAwardsPlant": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalAwardsTool": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalComputerRecords": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalComputerRecordsList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "JournalContents": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalContentsList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "JournalEntry": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalEntryOptionList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "JournalAvatarViewer": {
+   "base": "XuiControl",
+   "props": []
+  },
+  "JournalHtmlControl": {
+   "base": "XuiHtmlControl",
+   "props": []
+  },
+  "JournalHowTo": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "Ingame_Journal_LeaderboardDisplay3": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "Ingame_Journal_LeaderboardDisplay4": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "Ingame_Journal_LeaderboardDisplay_List": {
+   "base": "XuiList",
+   "props": []
+  },
+  "Ingame_Journal_LeaderboardMenu": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "Ingame_Journal_LeaderboardMenu_List": {
+   "base": "XuiList",
+   "props": []
+  },
+  "JournalMVP": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalMVPList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "JournalPlayerLog": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalPlayerLogList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "JournalPlayerPhotos": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalPlayerPhotosList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "JournalResidents": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalResidentsList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "JournalSpace": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalSpaceList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "JournalUnlockedImages": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalUnlockedImagesList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "JournalVillageGossip": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalVillageGossipList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "JournalBorder": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalEntry2": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalPlayerStatus": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JournalNavigation": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "DataTransfer": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "DataTransferLong": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "PartyMap": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CountryList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "PhotosSlideshow": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "PhotoScrollyList": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "Pip": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "IngameRemoteCameraFight": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "IngameRemoteCamera": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "IngameRemoteCameraAnimal": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "IngameRemoteCameraCutscene": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "IngameRemoteCameraMate": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "ShopAccessoriser": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AccessoryAvatarViewer": {
+   "base": "XuiControl",
+   "props": []
+  },
+  "SlotMachineTitle": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "SlotMachineSale": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "SlotMachineSection": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "SlotMachineItemDesc": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "SlotMachineItemPrice": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "SlotMachineBalance": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "SpeechBubble": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "SpeechBubbleSmall": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "StarMenu": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "StarMenuDummyControl": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "IngameAll": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "IngameAlertsBar": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AudioOptions": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "AvatarFinder": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "BagDisplay": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "Border": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "BuilderHouseblockCounter": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "ButtonMenu": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CameraReticule": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "Cheque": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CompetitionBorder": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CompetitionOptions": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CompetitionSearchQuick": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JudgeSelection": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "JudgeTalk": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CrateSendMenu": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CrateDisplayBox": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CreditsBorder": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "Credits": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "EndCredits": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "HouseBorder": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "CoOpHud": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "Loading": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "LoadingBorder": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "MateMiniGame": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "MateMiniGameResults": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "MateMiniGameBorder": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "NoController": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "Saving": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "SlotMachineCursor": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "SlotMachineSoldOut": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "StartMenu": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "ShopBorder": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "ShopDisplayBox": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "ShopMessageBox": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "ShopRequirements": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "TagEditor_MainMenu": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "Time": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "TotemCursor": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "VideoOptions": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "SubGardenBorder": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "SubGardenBorderMain": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "SubGardenBorderArctic": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "SubGardenBorderDesert": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "Store": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "StoreConfirmSale": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "BouncerBoard": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "BouncerBoardNameTag": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "HarvestMenu": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "Vision": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "GuideText": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "SplashScreen": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "PhotosVisioncard": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "BootBorder": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "PhotosUploadVisionCardMenu": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "PhotosViewPhoto": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "XuiElement": {
+   "base": null,
+   "props": [
+    {
+     "name": "Id",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Width",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Height",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Position",
+     "type": 7,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Scale",
+     "type": 7,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Rotation",
+     "type": 8,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Opacity",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Anchor",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Pivot",
+     "type": 7,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Show",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "BlendMode",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "DisableTimelineRecursion",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "DesignTime",
+     "type": 1,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "ColorWriteFlags",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "ClipChildren",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "EnableEffects",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "DisableFocusRecursion",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiCanvas": {
+   "base": "XuiElement",
+   "props": []
+  },
+  "XuiText": {
+   "base": "XuiElement",
+   "props": [
+    {
+     "name": "Text",
+     "type": 5,
+     "flags": 4,
+     "sub": null
+    },
+    {
+     "name": "TextColor",
+     "type": 6,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "DropShadowColor",
+     "type": 6,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "PointSize",
+     "type": 4,
+     "flags": 12,
+     "sub": null
+    },
+    {
+     "name": "Font",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "TextStyle",
+     "type": 3,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "LineSpacingAdjust",
+     "type": 2,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiLabel": {
+   "base": "XuiControl",
+   "props": []
+  },
+  "XuiFigure": {
+   "base": "XuiElement",
+   "props": [
+    {
+     "name": "Stroke",
+     "type": 9,
+     "flags": 2,
+     "sub": "0x826a1858"
+    },
+    {
+     "name": "Fill",
+     "type": 9,
+     "flags": 0,
+     "sub": "0x826a2668"
+    },
+    {
+     "name": "Closed",
+     "type": 1,
+     "flags": 2,
+     "sub": null
+    },
+    {
+     "name": "Points",
+     "type": 10,
+     "flags": 2,
+     "sub": null
+    }
+   ]
+  },
+  "XuiControl": {
+   "base": "XuiElement",
+   "props": [
+    {
+     "name": "ClassOverride",
+     "type": 5,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "Visual",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Enabled",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "UnfocusedInput",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "NavLeft",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "NavRight",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "NavUp",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "NavDown",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "NavTabForward",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "NavTabBackward",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Text",
+     "type": 5,
+     "flags": 4,
+     "sub": null
+    },
+    {
+     "name": "PointSize",
+     "type": 4,
+     "flags": 6,
+     "sub": null
+    },
+    {
+     "name": "ImagePath",
+     "type": 5,
+     "flags": 16,
+     "sub": null
+    }
+   ]
+  },
+  "XuiVisual": {
+   "base": "XuiElement",
+   "props": []
+  },
+  "XuiScene": {
+   "base": "XuiControl",
+   "props": [
+    {
+     "name": "DefaultFocus",
+     "type": 5,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "TransFrom",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "TransTo",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "TransBackFrom",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "TransBackTo",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "InterruptTransitions",
+     "type": 3,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "IgnorePresses",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiButton": {
+   "base": "XuiControl",
+   "props": [
+    {
+     "name": "PressKey",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiNavButton": {
+   "base": "XuiButton",
+   "props": [
+    {
+     "name": "PressPath",
+     "type": 5,
+     "flags": 16,
+     "sub": null
+    },
+    {
+     "name": "StayVisible",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "SrcTransIndex",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "DestTransIndex",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiBackButton": {
+   "base": "XuiButton",
+   "props": []
+  },
+  "XuiCheckbox": {
+   "base": "XuiControl",
+   "props": [
+    {
+     "name": "PressKey",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiRadioButton": {
+   "base": "XuiControl",
+   "props": [
+    {
+     "name": "PressKey",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiRadioGroup": {
+   "base": "XuiControl",
+   "props": []
+  },
+  "XuiTextPresenter": {
+   "base": "XuiElement",
+   "props": [
+    {
+     "name": "TextColor",
+     "type": 6,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "DropShadowColor",
+     "type": 6,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "PointSize",
+     "type": 4,
+     "flags": 12,
+     "sub": null
+    },
+    {
+     "name": "Font",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "TextStyle",
+     "type": 3,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "LineSpacingAdjust",
+     "type": 2,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "DataAssociation",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiGroup": {
+   "base": "XuiElement",
+   "props": []
+  },
+  "XuiSound": {
+   "base": "XuiElement",
+   "props": [
+    {
+     "name": "State",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Loop",
+     "type": 1,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "Finish",
+     "type": 1,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "Volume",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiTransition": {
+   "base": "XuiElement",
+   "props": []
+  },
+  "XuiListItem": {
+   "base": "XuiCheckbox",
+   "props": [
+    {
+     "name": "Layout",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Checkable",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "SelectedSize",
+     "type": 7,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "KeepSizeUnfocused",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "InterItemSpacing",
+     "type": 7,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "SmoothScroll",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "SmoothScrollBaseSpeed",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "SmoothScrollMaxSpeed",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "SmoothScrollAcceleration",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiScrollEnd": {
+   "base": "XuiControl",
+   "props": [
+    {
+     "name": "Direction",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiScrollBar": {
+   "base": "XuiControl",
+   "props": [
+    {
+     "name": "Direction",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "MinThumbSize",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiList": {
+   "base": "XuiControl",
+   "props": [
+    {
+     "name": "Wrap",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiCommonList": {
+   "base": "XuiList",
+   "props": [
+    {
+     "name": "ItemsText",
+     "type": 5,
+     "flags": 4,
+     "sub": null
+    },
+    {
+     "name": "ItemsImage",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "ItemsNavPath",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiComboBox": {
+   "base": "XuiControl",
+   "props": [
+    {
+     "name": "ComboBoxStyle",
+     "type": 3,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "MaxVisibleVertItems",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiComboBoxList": {
+   "base": "XuiList",
+   "props": []
+  },
+  "XuiProgressBar": {
+   "base": "XuiControl",
+   "props": [
+    {
+     "name": "RangeMin",
+     "type": 2,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "RangeMax",
+     "type": 2,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "Value",
+     "type": 2,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiSlider": {
+   "base": "XuiControl",
+   "props": [
+    {
+     "name": "RangeMin",
+     "type": 2,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "RangeMax",
+     "type": 2,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "Value",
+     "type": 2,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Step",
+     "type": 2,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Vertical",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "AccelInc",
+     "type": 2,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "AccelTime",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiEdit": {
+   "base": "XuiControl",
+   "props": [
+    {
+     "name": "TextLimit",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "AllowedChars",
+     "type": 5,
+     "flags": 4,
+     "sub": null
+    },
+    {
+     "name": "PasswordChar",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "ReadOnly",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Multiline",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "SmoothScroll",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiCaret": {
+   "base": "XuiControl",
+   "props": []
+  },
+  "XuiMessageBox": {
+   "base": "XuiScene",
+   "props": []
+  },
+  "XuiImagePresenter": {
+   "base": "XuiElement",
+   "props": [
+    {
+     "name": "SizeMode",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "DataAssociation",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "BrushFlags",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiImage": {
+   "base": "XuiElement",
+   "props": [
+    {
+     "name": "SizeMode",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "ImagePath",
+     "type": 5,
+     "flags": 16,
+     "sub": null
+    },
+    {
+     "name": "BrushFlags",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiTabScene": {
+   "base": "XuiScene",
+   "props": [
+    {
+     "name": "TabCount",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Wrap",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "UserInterrupt",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "VerticalTabs",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "NoAutoHide",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "DefaultTab",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiNineGrid": {
+   "base": "XuiElement",
+   "props": [
+    {
+     "name": "TextureFileName",
+     "type": 5,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "LeftOffset",
+     "type": 3,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "TopOffset",
+     "type": 3,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "RightOffset",
+     "type": 3,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "BottomOffset",
+     "type": 3,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "NoCenter",
+     "type": 1,
+     "flags": 8,
+     "sub": null
+    }
+   ]
+  },
+  "XuiEffect": {
+   "base": "XuiElement",
+   "props": [
+    {
+     "name": "Id",
+     "type": 5,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiTextureEffect": {
+   "base": "XuiEffect",
+   "props": [
+    {
+     "name": "TextureFileName",
+     "type": 5,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "Translation",
+     "type": 7,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Scale",
+     "type": 7,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Rotation",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "ColorFactor",
+     "type": 8,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "SrcBlendFactor",
+     "type": 3,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "DstBlendFactor",
+     "type": 3,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "WrapX",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "WrapY",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "BrushFlags",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiGrayscaleEffect": {
+   "base": "XuiEffect",
+   "props": [
+    {
+     "name": "GrayAmount",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiRecolorEffect": {
+   "base": "XuiEffect",
+   "props": [
+    {
+     "name": "ColorFactor",
+     "type": 8,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiBrightPassEffect": {
+   "base": "XuiEffect",
+   "props": [
+    {
+     "name": "Threshold",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiEdgeEffect": {
+   "base": "XuiEffect",
+   "props": []
+  },
+  "XuiHVBlurEffect": {
+   "base": "XuiEffect",
+   "props": [
+    {
+     "name": "Brightness",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "BlurAmount",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiHBlurEffect": {
+   "base": "XuiEffect",
+   "props": [
+    {
+     "name": "Brightness",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "BlurAmount",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiVBlurEffect": {
+   "base": "XuiEffect",
+   "props": [
+    {
+     "name": "Brightness",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "BlurAmount",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiHtmlPresenter": {
+   "base": "XuiElement",
+   "props": [
+    {
+     "name": "DataAssociation",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiHtmlElement": {
+   "base": "XuiElement",
+   "props": [
+    {
+     "name": "Text",
+     "type": 5,
+     "flags": 4,
+     "sub": null
+    },
+    {
+     "name": "TeletypeCount",
+     "type": 2,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiHtmlControl": {
+   "base": "XuiControl",
+   "props": [
+    {
+     "name": "LineHeight",
+     "type": 2,
+     "flags": 12,
+     "sub": null
+    },
+    {
+     "name": "TeletypeCount",
+     "type": 2,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  },
+  "XuiVideo": {
+   "base": "XuiElement",
+   "props": [
+    {
+     "name": "File",
+     "type": 5,
+     "flags": 16,
+     "sub": null
+    },
+    {
+     "name": "SizeMode",
+     "type": 3,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Pause",
+     "type": 1,
+     "flags": 0,
+     "sub": null
+    },
+    {
+     "name": "Loop",
+     "type": 1,
+     "flags": 8,
+     "sub": null
+    },
+    {
+     "name": "Volume",
+     "type": 4,
+     "flags": 0,
+     "sub": null
+    }
+   ]
+  }
+ },
+ "subs": {
+  "0x826a2668": [
+   {
+    "name": "FillType",
+    "type": 3,
+    "flags": 2,
+    "sub": null
+   },
+   {
+    "name": "FillColor",
+    "type": 6,
+    "flags": 2,
+    "sub": null
+   },
+   {
+    "name": "TextureFileName",
+    "type": 5,
+    "flags": 2,
+    "sub": null
+   },
+   {
+    "name": "Gradient",
+    "type": 9,
+    "flags": 2,
+    "sub": "0x826a1db8"
+   },
+   {
+    "name": "Translation",
+    "type": 7,
+    "flags": 0,
+    "sub": null
+   },
+   {
+    "name": "Scale",
+    "type": 7,
+    "flags": 0,
+    "sub": null
+   },
+   {
+    "name": "Rotation",
+    "type": 4,
+    "flags": 0,
+    "sub": null
+   },
+   {
+    "name": "WrapX",
+    "type": 3,
+    "flags": 0,
+    "sub": null
+   },
+   {
+    "name": "WrapY",
+    "type": 3,
+    "flags": 0,
+    "sub": null
+   },
+   {
+    "name": "BrushFlags",
+    "type": 3,
+    "flags": 0,
+    "sub": null
+   },
+   {
+    "name": "TransformVersion",
+    "type": 3,
+    "flags": 10,
+    "sub": null
+   }
+  ],
+  "0x826a1db8": [
+   {
+    "name": "Radial",
+    "type": 1,
+    "flags": 0,
+    "sub": null
+   },
+   {
+    "name": "NumStops",
+    "type": 2,
+    "flags": 10,
+    "sub": null
+   },
+   {
+    "name": "StopColor",
+    "type": 6,
+    "flags": 1,
+    "sub": null
+   },
+   {
+    "name": "StopPos",
+    "type": 4,
+    "flags": 1,
+    "sub": null
+   }
+  ],
+  "0x826a1858": [
+   {
+    "name": "StrokeWidth",
+    "type": 4,
+    "flags": 0,
+    "sub": null
+   },
+   {
+    "name": "StrokeColor",
+    "type": 6,
+    "flags": 0,
+    "sub": null
+   }
+  ]
+ }
+}

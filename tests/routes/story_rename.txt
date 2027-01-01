@@ -1,0 +1,139 @@
+# story_rename: Warm Up's Candiosity, from story_reside: the rename alert opened from the alerts bar (D-pad down, A on
+# "Open") and its pip read ("...the cheapest way is to name them"); the bar may hold the residency's award alert too,
+# so the route steps along it until the hint is the selected alert. Back to the garden (D-pad up), the resident
+# Bispotti selected, its info card opened with Y and Rename chosen with A. While the keyboard is up the pad types: one
+# A types the focused key after the name it comes with, and Start keeps it, so the name changes (keeping it as it came
+# is not a rename). The card is closed with B once the tutorial has seen the new name.
+include story_reside.txt
+wait seconds:8                    # the residency's award alert and its pip come a few seconds after the hint's
+wait not scene:Ingame_Pip/30
+# Into the alerts bar with D-pad down, tried up to three times and checked by what the bar shows: a selected alert offers
+# Clear, and Open or View. The guide hides its "view the Alert" line while a pip closes, and a D-pad press then is the
+# tools' hot swap, which takes a tool out; a "wait not" on that line can pass in a frame where it is merely hidden.
+wait text:view the Alert/30
++0.5:dpad_down
+wait seconds:1
+if text:Clear goto in_alerts_bar
+if text:Open goto in_alerts_bar
+wait seconds:1
+if text:Clear goto in_alerts_bar
+if text:Open goto in_alerts_bar
+wait seconds:1
+if text:Clear goto in_alerts_bar
+if text:Open goto in_alerts_bar
+wait seconds:1
+if text:Clear goto in_alerts_bar
+if text:Open goto in_alerts_bar
+wait seconds:1
+if text:Clear goto in_alerts_bar
+if text:Open goto in_alerts_bar
+wait text:view the Alert/30
++0.5:dpad_down
+wait seconds:1
+if text:Clear goto in_alerts_bar
+if text:Open goto in_alerts_bar
+wait seconds:1
+if text:Clear goto in_alerts_bar
+if text:Open goto in_alerts_bar
+wait seconds:1
+if text:Clear goto in_alerts_bar
+if text:Open goto in_alerts_bar
+wait seconds:1
+if text:Clear goto in_alerts_bar
+if text:Open goto in_alerts_bar
+wait seconds:1
+if text:Clear goto in_alerts_bar
+if text:Open goto in_alerts_bar
+wait text:view the Alert/30
++0.5:dpad_down
+wait seconds:1
+if text:Clear goto in_alerts_bar
+if text:Open goto in_alerts_bar
+wait seconds:1
+if text:Clear goto in_alerts_bar
+if text:Open goto in_alerts_bar
+wait seconds:1
+if text:Clear goto in_alerts_bar
+if text:Open goto in_alerts_bar
+wait seconds:1
+if text:Clear goto in_alerts_bar
+if text:Open goto in_alerts_bar
+wait seconds:1
+if text:Clear goto in_alerts_bar
+if text:Open goto in_alerts_bar
+wait text:Clear/20 pressing dpad_down every 4   # a fourth try, which stops the run if the bar still is not open
+label in_alerts_bar
+if text:Max Candiosity hint goto rename_hint   # the hint's subject line shows while it is the selected alert
++0.5:dpad_left                    # the residency's award alert may be selected instead: step along the bar
+wait seconds:1
+if text:Max Candiosity hint goto rename_hint
++0.5:dpad_left
+wait seconds:1
+if text:Max Candiosity hint goto rename_hint
++0.5:dpad_left
+wait seconds:1
+if text:Max Candiosity hint goto rename_hint
+wait text:Max Candiosity hint/30 pressing dpad_right every 2
+label rename_hint
+wait seconds:1
+if text:Max Candiosity hint goto rename_open   # still the selected alert (a late alert can take the selection)
+wait text:Max Candiosity hint/30 pressing dpad_left every 2
+label rename_open
+wait text:Open ?/20               # "Press the (Open) button"
++0.5:a
+wait text:cheapest way/20         # the hint's pip, closed by story_viewreqs' always step
+wait not text:cheapest way/20
+wait text:return to the garden/20
+wait seconds:2                    # the residency's award alert may still come and its pip be closed
+# Back to the garden with D-pad up, tried up to three times and checked by the garden's button menu (Menu), which the bar
+# does not show.
++0.5:dpad_up
+wait seconds:1
+if text:Menu goto out_of_alerts_bar
+wait seconds:1
+if text:Menu goto out_of_alerts_bar
+wait seconds:1
+if text:Menu goto out_of_alerts_bar
+wait seconds:1
+if text:Menu goto out_of_alerts_bar
+wait seconds:1
+if text:Menu goto out_of_alerts_bar
++0.5:dpad_up
+wait seconds:1
+if text:Menu goto out_of_alerts_bar
+wait seconds:1
+if text:Menu goto out_of_alerts_bar
+wait seconds:1
+if text:Menu goto out_of_alerts_bar
+wait seconds:1
+if text:Menu goto out_of_alerts_bar
+wait seconds:1
+if text:Menu goto out_of_alerts_bar
++0.5:dpad_up
+wait seconds:1
+if text:Menu goto out_of_alerts_bar
+wait seconds:1
+if text:Menu goto out_of_alerts_bar
+wait seconds:1
+if text:Menu goto out_of_alerts_bar
+wait seconds:1
+if text:Menu goto out_of_alerts_bar
+wait seconds:1
+if text:Menu goto out_of_alerts_bar
+wait text:Menu/20 pressing dpad_up every 3
+label out_of_alerts_bar
+option --cursor-to 0-90:65        # the resident Bispotti, held there while the route presses
+wait text:Information ?/40        # "Press the (Information) button"
++0.5:y
+wait text:Rename/20                # its info card's Basic Info page
+wait seconds:1
+shot card
+wait keyboard/20 pressing a every 3
++1:a                              # the keyboard's focused key typed after the name
++1:start
+wait not keyboard/20
+wait seconds:2
+shot renamed
+wait not text:Basic Info/30 pressing b every 3   # the card closed
+option --cursor-to 0:65           # the hold let go
+wait seconds:2

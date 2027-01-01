@@ -1,0 +1,90 @@
+# story_tappoppy: Warm Up's spade steps, from story_viewreqs: the shovel taken from the star menu (it opens on the leaf
+# the tutorial last pointed at, so the route steers to the Shovel leaf by name), the flagged poppy tapped with X for its
+# seed ("Tap Flower") once the cursor is on it (its name shows) and no first sighting's camera is in the way; then the
+# cursor taken to the open lawn in the middle of the garden (A on the poppy itself would hack it, and the beds lie near
+# the garden's edge) and a seed hole dug there with A.
+include story_viewreqs.txt
+# Up to a minute for the tutorial to ask for the star menu ("Press the (Menu) button"): opened before, its tool
+# leaves are still locked and the tutorial waits for it to close. Not waited on further, as the guide can be hidden (an
+# alert selected) while it asks.
+wait seconds:1
+if text:Menu ? goto menu_asked
+wait seconds:5
+if text:Menu ? goto menu_asked
+wait seconds:5
+if text:Menu ? goto menu_asked
+wait seconds:5
+if text:Menu ? goto menu_asked
+wait seconds:5
+if text:Menu ? goto menu_asked
+wait seconds:5
+if text:Menu ? goto menu_asked
+wait seconds:5
+if text:Menu ? goto menu_asked
+wait seconds:5
+if text:Menu ? goto menu_asked
+wait seconds:5
+if text:Menu ? goto menu_asked
+wait seconds:5
+if text:Menu ? goto menu_asked
+wait seconds:5
+if text:Menu ? goto menu_asked
+wait seconds:5
+if text:Menu ? goto menu_asked
+label menu_asked
+wait text:Back/60 pressing x every 5   # the star menu open (its B is "Back"; its scene stays listed while it fades)
+wait seconds:2
+if focus:Shovel goto tap_shovel
++0.5:lstick_up/0.8
+wait seconds:1.5
+if focus:Shovel goto tap_shovel
+wait not scene:starmenu/20 pressing b every 2   # a press a first sighting's pip took left the menu elsewhere:
+wait not scene:Ingame_Pip/30       # close it and open it again
+# the menu asked for again, as above
+wait seconds:1
+if text:Menu ? goto menu_asked_again
+wait seconds:5
+if text:Menu ? goto menu_asked_again
+wait seconds:5
+if text:Menu ? goto menu_asked_again
+wait seconds:5
+if text:Menu ? goto menu_asked_again
+wait seconds:5
+if text:Menu ? goto menu_asked_again
+wait seconds:5
+if text:Menu ? goto menu_asked_again
+wait seconds:5
+if text:Menu ? goto menu_asked_again
+wait seconds:5
+if text:Menu ? goto menu_asked_again
+wait seconds:5
+if text:Menu ? goto menu_asked_again
+wait seconds:5
+if text:Menu ? goto menu_asked_again
+wait seconds:5
+if text:Menu ? goto menu_asked_again
+wait seconds:5
+if text:Menu ? goto menu_asked_again
+label menu_asked_again
+wait text:Back/60 pressing x every 5
+wait seconds:2
+wait focus:Shovel/20 pressing lstick_up/0.8 every 2
+label tap_shovel
+wait text:Put Away/30 pressing a every 3   # the spade taken out (a first sighting may take a press)
+option --cursor-to 0-60:1073        # the flagged poppy, held there while the route presses
+wait not scene:remotecamera/90      # no first sighting's camera in the way
+wait text:Poppy/30                  # the cursor on the poppy: its name shows (the guide's text names the buttons)
+wait text:over some soil/90 pressing x every 4   # tapped: the seed drops and the guide says "Move the cursor over
+                                    # some soil" (a first sighting may take a press)
+wait seconds:1
+option --cursor-to 0:1073           # the hold let go
+shot tapped
+wait not scene:remotecamera/90
+wait text:Put Away/60               # the button menu is up
+option --cursor-at 0:0:-8           # the cursor on the open lawn in the middle of the garden, where it started
+wait not text:Poppy/20
+wait text:Dig Hole/30               # the spade can dig there
+wait seconds:1
+wait text:Fill Hole/120 pressing a every 4  # A digs (and closes a first sighting's pip the dug soil brings)
+wait seconds:2
+shot seed_hole

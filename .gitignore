@@ -1,0 +1,36 @@
+# Build output, installed content, saves and test runs: build.bat, install.bat and run.bat write everything under out\
+/out/
+
+# The game's files: extract the disc image into game_files\ (a folder, or a link to one)
+/game_files
+
+# Made by the tools while they run
+/logs/
+/dumps/
+/mods/
+*.log
+*.log1
+
+# Guest shader containers dumped from the game (tools/dump_shaders.py), and the game's shader source text extracted
+# from default.xex for reverse engineering (tools/truenative/re/dump_terrain_shaders.py)
+/shader_dump/
+/shader_hlsl/
+/data/effect_shaders/
+/data/post_shaders/
+/data/terrain_shaders/
+/data/ui_shaders/
+
+/docs
+
+# Tools that are not part of the project
+/tools/*.exe
+
+# Editors, IDA and Python leftovers
+/.vs/
+/.vscode/
+*.code-workspace
+*.aps
+*.i64
+*.bak
+__pycache__/
+*.pyc

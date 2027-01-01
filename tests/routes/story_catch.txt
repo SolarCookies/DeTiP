@@ -1,0 +1,11 @@
+# story_catch: Bring 'em Back Alive!'s catch, from story_bait: the cursor held on the trap (the Home Edition, tag 2189)
+# until a Sweetle walks into it for the Yam (from under half a minute to a minute and a half), then "Post Trap Now" (A)
+# sends it.
+include story_bait.txt
+option --cursor-to 0-400:2189      # the trap, held there while the Sweetle comes
+wait text:Post Trap Now ?/360     # caught: "Press the (Post Trap Now) button"
+shot caught
++0.5:a
+wait not text:Post Trap Now/30
+option --cursor-to 0:2189          # the hold let go
+wait seconds:2

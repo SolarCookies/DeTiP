@@ -1,0 +1,31 @@
+# wide_party_map: Langston's party map from the star menu's Village ring in a saved garden, for the wide display checks
+# (docs/native_widescreen.md), with frames of the ring and the map opening and closing. Saves as load_garden's, settings
+# with no_pip_popups and ignore_alerts (U:\RexDev\jn\pt.ini), so no pip or alert takes the focus from the ring.
+include load_garden.txt
+wait text:Back/60 pressing x every 5   # the star menu open
+wait seconds:2
+wait focus:Village/20 pressing lstick_down/0.8 every 2
++1:a
+wait focus:Costolot/20                 # the Village ring, opened on Costolot
+wait seconds:1
+wait focus:Langston/20 pressing lstick_down/0.8 every 2   # the leaf below
++1:a
+wait frames:4
+shot open1
+wait frames:4
+shot open2
+wait frames:4
+shot open3
+wait frames:4
+shot open4
+wait scene:partymap/30
+wait seconds:2
+list
+shot party_map
+wait not scene:partymap/30 pressing b every 2
+wait frames:4
+shot close1
+wait frames:4
+shot close2
+wait seconds:1
+quit

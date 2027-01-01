@@ -1,0 +1,18 @@
+# live_host: from the title to a new garden hosted on Xbox LIVE (Create Game), signed in (net2.sh).
+wait text:Press START/240
+wait text:Play a Garden/120 pressing a every 3
+wait seconds:1
+wait text:on Xbox LIVE/30 pressing lstick_right/0.3 every 2.5
++1:a
+wait text:Create Game - Set up/90
+wait seconds:1
++1:a
+wait text:Create Game Menu/60
+wait focus:New Garden/20
++1:a
+wait keyboard/60
++0.5:start
+wait garden/240 pressing a every 4
+wait not scene:loadingborder/120
+wait seconds:2
+shot garden

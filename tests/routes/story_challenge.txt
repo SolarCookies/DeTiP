@@ -1,0 +1,27 @@
+# story_challenge: Langston's first challenge (Warm Up) accepted from the party map, from story_start's Leafos pip: the
+# Bispotti's first sighting, the star menu's Village ring, Langston's leaf (already focused, it carries the challenge's
+# cloud), the map's tutorial entry accepted with A, then B back out to the garden. Ends on Leafos's hint to select the
+# Bispotti with the cursor.
+include story_start.txt
++1:a                             # Done on Leafos's pip
+wait text:first sighting/120     # the Bispotti's remote camera, then its pip
++1:a
+wait text:Press the /60          # "Press the Menu button"
+wait focus:Shovel/60 pressing x every 4
+wait focus:Village/20 pressing lstick_down/0.8 every 2
++1:a
+wait focus:Langston/20
++1:a
+wait text:Tutorial challenge/60  # the party map: "Select or skip the Tutorial challenge below:"
+wait seconds:2
+shot party_map
++1:a                             # Accept Challenge
+wait text:Your current challenge/30
+wait seconds:2
+shot accepted
+wait not scene:partymap/30 pressing b every 2   # back to the Village ring
+wait seconds:1
+wait not scene:starmenu/30 pressing b every 2   # the main ring, then the garden
+wait text:with the cursor/60     # "Select the (Bispotti) with the cursor"
+wait seconds:1
+shot challenge

@@ -1,0 +1,6 @@
+#pragma once
+
+// Written by render/CMakeLists.txt from DETIP_RHI_BACKENDS: the backend folders this build holds, in the order
+// Device::Create tries them (rhi_backend.h).
+
+#define DETIP_RHI_BACKEND_LIST(X) @DETIP_RHI_BACKEND_LIST@

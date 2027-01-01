@@ -1,0 +1,178 @@
+# journal_pages: every journal page reachable in a saved garden, a photo taken first so the photo album has one
+# (docs/native_routes.md, docs/native_journal.md), from a saved garden as load_garden's, such as a copy of the playtest's
+# (its Encyclopedia holds Bispotti, Geckie, Mothdrop, Pretztail, Raisant, Sweetle, Syrupent and Whirlm). The settings'
+# [cheats] no_pip_popups and ignore_alerts keep popups off the pages.
+include photo_taken.txt
+wait focus:Shovel/240 pressing x every 4   # the star menu, on its first leaf (X waits out any video)
++0.5:lstick_down+lstick_right/0.8
+wait focus:Journal
++1:a
+wait scene:journal_border/60
+wait focus:Encyclopedia/30       # the journal's index
+wait seconds:2
+shot index
+# The Encyclopedia: its Pinata list and three entries.
++1:a
+wait focus:Pi?ata/30
++1:a
+wait text:Syrupent/30
+wait seconds:2
+shot encyclopedia_list
++0.5:a                           # Bispotti, the first
+wait text:Base Value/30
+wait seconds:2
+shot entry_bispotti
++0.5:b
+wait text:Syrupent/30
+wait seconds:2                   # the list settled before it takes presses
++0.5:dpad_down
++0.5:dpad_down
++0.5:dpad_down
++0.5:dpad_down
++0.5:dpad_down
+wait seconds:1
+shot encyclopedia_sweetle
++0.5:a                           # Sweetle, the sixth
+wait text:Base Value/30
+wait seconds:2
+list
+shot entry_sweetle
++0.5:dpad_down                   # its Most Valuable List
+wait seconds:2
+shot entry_sweetle_mvp
++0.5:dpad_down                   # its Appear Requirements
+wait seconds:2
+shot entry_sweetle_appear
++0.5:b
+wait text:Syrupent/30
+wait seconds:2
++0.5:dpad_down
+wait seconds:1
++0.5:a                           # Syrupent, the seventh
+wait text:Base Value/30
+wait seconds:2
+list
+shot entry_syrupent
++0.5:x
+wait focus:leafbutton/30 pressing x every 3
+# The Garden Area, the Player Log, the residents, the Leafos Log and How To.
++0.5:lstick_up+lstick_right/0.8
+wait focus:Garden Area
++1:a
+wait text:View Surface Info/30
+wait seconds:2
+shot garden_space
++0.5:x
+wait focus:leafbutton/30 pressing x every 3
++0.5:lstick_right/0.8
+wait focus:Player Log
+wait seconds:1
+wait not focus:Player Log/30 pressing a every 3
+wait seconds:2
+shot player_log
++0.5:x
+wait focus:leafbutton/30 pressing x every 3
++0.5:lstick_down+lstick_right/0.8
+wait focus:Resident Pi
+wait seconds:1
+wait not focus:Resident Pi/30 pressing a every 3
+wait seconds:2
+shot residents
++0.5:x
+wait focus:leafbutton/30 pressing x every 3
++0.5:lstick_down+lstick_left/0.8
+wait focus:Leafos Log
+wait seconds:1
+wait not focus:Leafos Log/30 pressing a every 3
+wait seconds:2
+shot leafos_log
++0.5:x
+wait focus:leafbutton/30 pressing x every 3
++0.5:lstick_up+lstick_left/0.8
+wait focus:How To
++1:a
+wait text:How To Bait Bag/30
+wait seconds:2
+shot howto_list
++0.5:a
+wait not text:How To Place Houses/30
+wait seconds:2
+list
+shot howto_page
++0.5:x
+wait focus:leafbutton/30 pressing x every 3
+# Player Awards: its status, records, awards and photo albums.
++0.5:lstick_down/0.8
+wait focus:Player Awards
++1:a
+wait focus:Player Status/30
+wait seconds:2
+shot awards_ring
+wait seconds:1
+wait not focus:Player Status/30 pressing a every 3
+wait seconds:2
+list
+shot player_status
++0.5:b
+wait focus:leafbutton/30
++0.5:lstick_up+lstick_left/0.8
+wait focus:Computer Records
+wait seconds:1
+wait not focus:Computer Records/30 pressing a every 3
+wait seconds:2
+list
+shot computer_records
++0.5:b
+wait focus:leafbutton/30
++0.5:lstick_left/0.8
+wait focus:Tool Awards
+wait seconds:1
+wait not focus:Tool Awards/30 pressing a every 3
+wait seconds:2
+shot tool_awards
++0.5:b
+wait focus:leafbutton/30
++0.5:lstick_right/0.8
+wait focus:Plant Awards
+wait seconds:1
+wait not focus:Plant Awards/30 pressing a every 3
+wait seconds:2
+shot plant_awards
++0.5:b
+wait focus:leafbutton/30
++0.5:lstick_down/0.8
+wait focus:Pi?ata Awards
+wait seconds:1
+wait not focus:Pi?ata Awards/30 pressing a every 3
+wait seconds:2
+shot pinata_awards
++0.5:b
+wait focus:leafbutton/30
++0.5:lstick_up+lstick_right/0.8
+wait focus:Photo Albums
++1:a
+wait focus:My Photos/30
+wait seconds:2
+shot albums_ring
++1:a
+wait text:View/30
+wait seconds:3
+shot my_photos
++0.5:a
+wait focus:scenePhotosViewphoto/30
+wait seconds:2
+shot photo_view
++0.5:b
+wait text:View/30
+wait seconds:2
+shot my_photos_after
++0.5:b
+wait focus:leafbutton/30
++0.5:lstick_up+lstick_right/0.8
+wait seconds:2
+list
++0.5:a
+wait seconds:4
+list
+shot unlocked_photos
+quit

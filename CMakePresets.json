@@ -1,0 +1,164 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+    "configurePresets": [
+        {
+            "name": "native-base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/out/native/${presetName}",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "CMAKE_RC_COMPILER": "llvm-rc",
+                "DETIP_NATIVE_POINTER_BITS": "64"
+            },
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Windows"
+            }
+        },
+        {
+            "name": "linux-base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/out/native/${presetName}",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "clang",
+                "CMAKE_CXX_COMPILER": "clang++",
+                "DETIP_NATIVE_POINTER_BITS": "64"
+            },
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Linux"
+            }
+        },
+        {
+            "name": "linux-amd64-debug",
+            "displayName": "Native Linux AMD64 Debug (docs/native_linux.md)",
+            "inherits": "linux-base",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+        },
+        {
+            "name": "linux-amd64-release",
+            "displayName": "Native Linux AMD64 Release (docs/native_linux.md)",
+            "inherits": "linux-base",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+        },
+        {
+            "name": "mac-arm64-release",
+            "displayName": "Native Mac Apple Silicon Release (docs/native_builds.md)",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/out/native/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_OSX_ARCHITECTURES": "arm64",
+                "CMAKE_OSX_DEPLOYMENT_TARGET": "14.0",
+                "DETIP_NATIVE_POINTER_BITS": "64"
+            },
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Darwin"
+            }
+        },
+        {
+            "name": "ios-release",
+            "displayName": "Native iOS arm64 Release (docs/native_ios.md)",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/out/native/${presetName}",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_SYSTEM_NAME": "iOS",
+                "CMAKE_OSX_ARCHITECTURES": "arm64",
+                "CMAKE_OSX_DEPLOYMENT_TARGET": "17.0",
+                "CMAKE_MACOSX_BUNDLE": "OFF",
+                "DETIP_NATIVE_POINTER_BITS": "64"
+            },
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Darwin"
+            }
+        },
+        {
+            "name": "win-amd64-debug",
+            "displayName": "Native Windows AMD64 Debug",
+            "inherits": "native-base",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+        },
+        {
+            "name": "win-amd64-release",
+            "displayName": "Native Windows AMD64 Release",
+            "inherits": "native-base",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+        },
+        {
+            "name": "win-amd64-relwithdebinfo",
+            "displayName": "Native Windows AMD64 RelWithDebInfo",
+            "inherits": "native-base",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "RelWithDebInfo" }
+        },
+        {
+            "name": "win-amd64-profile",
+            "displayName": "Native Windows AMD64 Profile, a release build with the Tracy profiler's zones (docs/native_profiling.md)",
+            "inherits": "native-base",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Release", "DETIP_PROFILE": "ON" }
+        },
+        {
+            "name": "win-amd64-release-ptr32",
+            "displayName": "Native Windows AMD64 Release, 32 bit pointers (the guest layout check mode)",
+            "inherits": "native-base",
+            "cacheVariables": { "CMAKE_BUILD_TYPE": "Release", "DETIP_NATIVE_POINTER_BITS": "32" }
+        },
+        {
+            "name": "switch-release",
+            "displayName": "Native Switch homebrew Release (docs/native_switch.md)",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/out/native/${presetName}",
+            "toolchainFile": "${sourceDir}/cmake/switch.cmake",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "DETIP_NATIVE_POINTER_BITS": "64",
+                "DETIP_RHI_BACKENDS": "deko3d",
+                "DETIP_SHADER_TOOL": "${sourceDir}/out/native/win-amd64-release/bin/detip_shader_tool.exe"
+            }
+        },
+        {
+            "name": "android-release",
+            "displayName": "Native Android arm64 Release (docs/native_android.md)",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/out/native/${presetName}",
+            "toolchainFile": "${sourceDir}/cmake/android.cmake",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "DETIP_NATIVE_POINTER_BITS": "64",
+                "DETIP_SHADER_TOOL": "${sourceDir}/out/native/win-amd64-release/bin/detip_shader_tool.exe"
+            }
+        }
+    ],
+    "buildPresets": [
+        { "name": "win-amd64-debug", "configurePreset": "win-amd64-debug" },
+        { "name": "win-amd64-release", "configurePreset": "win-amd64-release" },
+        { "name": "win-amd64-relwithdebinfo", "configurePreset": "win-amd64-relwithdebinfo" },
+        { "name": "win-amd64-profile", "configurePreset": "win-amd64-profile" },
+        { "name": "win-amd64-release-ptr32", "configurePreset": "win-amd64-release-ptr32" },
+        { "name": "linux-amd64-debug", "configurePreset": "linux-amd64-debug" },
+        { "name": "linux-amd64-release", "configurePreset": "linux-amd64-release" },
+        { "name": "mac-arm64-release", "configurePreset": "mac-arm64-release" },
+        { "name": "ios-release", "configurePreset": "ios-release" },
+        { "name": "switch-release", "configurePreset": "switch-release" },
+        { "name": "android-release", "configurePreset": "android-release" }
+    ],
+    "testPresets": [
+        { "name": "win-amd64-debug", "configurePreset": "win-amd64-debug", "output": { "outputOnFailure": true } },
+        { "name": "win-amd64-release", "configurePreset": "win-amd64-release", "output": { "outputOnFailure": true } },
+        { "name": "win-amd64-relwithdebinfo", "configurePreset": "win-amd64-relwithdebinfo", "output": { "outputOnFailure": true } },
+        { "name": "win-amd64-profile", "configurePreset": "win-amd64-profile", "output": { "outputOnFailure": true } },
+        { "name": "win-amd64-release-ptr32", "configurePreset": "win-amd64-release-ptr32", "output": { "outputOnFailure": true } },
+        { "name": "linux-amd64-debug", "configurePreset": "linux-amd64-debug", "output": { "outputOnFailure": true } },
+        { "name": "linux-amd64-release", "configurePreset": "linux-amd64-release", "output": { "outputOnFailure": true } }
+    ]
+}

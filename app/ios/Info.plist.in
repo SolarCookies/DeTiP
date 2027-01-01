@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>DeTiP</string>
+    <key>CFBundleDisplayName</key><string>DeTiP</string>
+    <key>CFBundleIdentifier</key><string>com.detip.game</string>
+    <key>CFBundleExecutable</key><string>detip_native</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleShortVersionString</key><string>@DETIP_BUNDLE_VERSION@</string>
+    <key>CFBundleVersion</key><string>@DETIP_BUNDLE_VERSION@</string>
+    <key>CFBundleSupportedPlatforms</key><array><string>iPhoneOS</string></array>
+    <key>MinimumOSVersion</key><string>@CMAKE_OSX_DEPLOYMENT_TARGET@</string>
+    <key>LSRequiresIPhoneOS</key><true/>
+    <key>LSApplicationCategoryType</key><string>public.app-category.games</string>
+    <!-- Asked the first time the game talks to a device on the same router. -->
+    <key>NSLocalNetworkUsageDescription</key><string>DeTiP plays with other copies of the game on your network.</string>
+    <!-- iPhone and iPad. -->
+    <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
+    <key>UIRequiredDeviceCapabilities</key><array><string>arm64</string><string>metal</string></array>
+    <!-- The app's Documents folder in the Files app and in the Finder, for the game's files, the saves and the log. -->
+    <key>UIFileSharingEnabled</key><true/>
+    <key>LSSupportsOpeningDocumentsInPlace</key><true/>
+    <!-- Without a launch screen the system gives an app a small old screen. -->
+    <key>UILaunchScreen</key><dict/>
+    <key>UIRequiresFullScreen</key><true/>
+    <key>UIStatusBarHidden</key><true/>
+    <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
+    <key>UIApplicationSupportsIndirectInputEvents</key><true/>
+    <key>CFBundleIcons</key>
+    <dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>AppIcon60x60</string></array></dict></dict>
+    <key>CFBundleIcons~ipad</key>
+    <dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>AppIcon60x60</string><string>AppIcon76x76</string><string>AppIcon83.5x83.5</string></array></dict></dict>
+</dict>
+</plist>

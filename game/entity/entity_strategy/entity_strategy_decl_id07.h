@@ -1,0 +1,138 @@
+#pragma once
+
+// entity strategy, native: the functions of the id07 part of the strategy id files (entity_strategy_pinata_animal_id:
+// nap to performtrick and the pest subfolder; one part of the module's declarations, gathered into entity_strategy.h
+// when the module is done). Each is marked with its guest symbol where it is defined.
+
+#include <cstdint>
+
+#include "game/entity/entity_strategy/entity_strategy_types.h"
+#include "game/scene/scene_pinata_foodsource_types.h"
+
+namespace detip::native::app {
+
+struct appScene_s;
+
+}  // namespace detip::native::app
+
+namespace detip::native::serialise {
+
+struct serialiseStream_s;
+
+}  // namespace detip::native::serialise
+
+namespace detip::native::avatar {
+
+struct avatarInst_s;
+
+}  // namespace detip::native::avatar
+
+namespace detip::native::entity {
+
+// The context the pest item list search hands its callback (the original's stack block): the searching actor first.
+struct entityStrategyPinataAnimalIdPestSearchContext_s {
+  avatar::avatarInst_s* actor;
+  uint32_t unknown_04;
+};
+
+// entity_strategy_pinata_animal_id/entity_strategy_pinata_animal_id_parentismating.cpp: the parameters of a strategy
+// in the table (its entry's params), which the strategy files read through their own records.
+const entityStrategyPinataAnimalIdParams_s* entityStrategyPinataAnimalIdParamsGet(entityStrategyPinataAnimalInst_s* strategy, uint32_t id);
+float entityStrategyPinataAnimalIdParentIsMatingCanDo(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdParentIsMatingRelease(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdParentIsMatingInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdParentIsMatingTick(entityStrategyPinataAnimalInst_s* strategy);
+int32_t entityStrategyPinataAnimalIdParentIsMating_meHandleInterrupt(entityStrategyPinataAnimalInst_s* strategy);
+int32_t entityStrategyPinataAnimalIdParentIsMating_meSetSubState(entityStrategyPinataAnimalInst_s* strategy, int32_t subState);
+
+// entity_strategy_pinata_animal_id/entity_strategy_pinata_animal_id_nap.cpp, _null.cpp, _pack.cpp and _paralysed.cpp
+// (entityStrategyPinataAnimalIdNever is the zero CanDo or IntendToDo many strategies share)
+void entityStrategyPinataAnimalIdNapInit(entityStrategyPinataAnimalInst_s* strategy);
+float entityStrategyPinataAnimalIdNapCanDo(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdNapRelease(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdNapTick(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdNullInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPackInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPackTick(entityStrategyPinataAnimalInst_s* strategy);
+float entityStrategyPinataAnimalIdNever(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdParalysedInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdParalysedTick(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdParalysed_meSetSubState(entityStrategyPinataAnimalInst_s* strategy, uint32_t subState);
+
+// entity_strategy_pinata_animal_id/entity_strategy_pinata_animal_id_peek.cpp, _perch.cpp and _performtrick.cpp
+void entityStrategyPinataAnimalIdPeekTick(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPeek_meSetSubState(entityStrategyPinataAnimalInst_s* strategy, int32_t state);
+float entityStrategyPinataAnimalIdPerchCanDo(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPerchInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPerchTick(entityStrategyPinataAnimalInst_s* strategy);
+float entityStrategyPinataAnimalIdPerformTrickIntendToDo(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPerformTrickInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPerformTrickTick(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPerformTrick_meSetSubState(entityStrategyPinataAnimalInst_s* strategy, uint32_t subState);
+
+// entity_strategy_pinata_animal_id/entity_strategy_pinata_animal_id_pest/entity_strategy_pinata_animal_id_pest_common.cpp
+int32_t entityStrategyPinataAnimalIdPestCommonTryPathToNextItem(entityStrategyPinataAnimalInst_s* strategy, uint32_t skipValidFood, uint32_t* outFinished);
+int32_t entityStrategyPinataAnimalIdPestCommonBuildItemList(entityStrategyPinataAnimalInst_s* strategy, int32_t ownerId, int32_t tagClass, uint32_t classType, scene::scenePinataSearchExtraFunc callback, int32_t sortMode, int32_t sortByStats, int32_t sortByValue, uint32_t includeFlagged, int32_t sortByResident);
+int32_t entityStrategyPinataAnimalIdPestExitGardenIfNeeded(entityStrategyPinataAnimalInst_s* strategy, uint32_t chooseNext);
+
+// entity_strategy_pinata_animal_id/entity_strategy_pinata_animal_id_pest: the pest strategies (the linker placed the
+// FillInPond ExitInterrupted with AttackPlant and the CoughUpSweet Tick with CoughUpSmelly). meSecondaryBehaviourDone
+// (PestDryUpPlant's file) ends every secondary pest behaviour.
+float entityStrategyPinataAnimalIdPestAttackPlantIntendToDo(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestAttackPlantInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestAttackPlantRelease(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestAttackPlantTick(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestFillInPondExitInterrupted(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestBlowUpInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestBlowUpTick(entityStrategyPinataAnimalInst_s* strategy);
+float entityStrategyPinataAnimalIdPestBreakProduceIntendToDo(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestBreakProduceInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestBreakProduceRelease(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestBreakProduceTick(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdCoughUpSweetTick(entityStrategyPinataAnimalInst_s* strategy);
+float entityStrategyPinataAnimalIdPestCoughUpSmellyCanDo(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestCoughUpSmellyInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestCoughUpSmellyRelease(entityStrategyPinataAnimalInst_s* strategy);
+float entityStrategyPinataAnimalIdPestDryUpPlantIntendToDo(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestDryUpPlantInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestDryUpPlantRelease(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestDryUpPlantTick(entityStrategyPinataAnimalInst_s* strategy);
+void meSecondaryBehaviourDone(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestCommonRemoveItem(entityStrategyPinataAnimalInst_s* strategy, avatar::avatarInst_s* item);
+float entityStrategyPinataAnimalIdPestEatRomanceSweetIntendToDo(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestEatRomanceSweetInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestEatRomanceSweetRelease(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestEatRomanceSweetTick(entityStrategyPinataAnimalInst_s* strategy);
+float entityStrategyPinataAnimalIdPestFillInPondIntendToDo(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestFillInPondInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestFillInPondRelease(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestFillInPondTick(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestFillInPond_meSetSubState(entityStrategyPinataAnimalInst_s* strategy, uint32_t subState);
+float entityStrategyPinataAnimalIdPestKillTheMoodIntendToDo(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestKillTheMoodInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestKillTheMoodRelease(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestKillTheMoodMessage(entityStrategyPinataAnimalInst_s* strategy, obj::objMsg_s* msg);
+void entityStrategyPinataAnimalIdPestKillTheMoodTick(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestKillTheMoodExitInterrupted(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestKillTheMood_meSetSubState(entityStrategyPinataAnimalInst_s* strategy, uint32_t subState);
+float entityStrategyPinataAnimalIdPestRemoveSurfaceIntendToDo(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestRemoveSurfaceInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestRemoveSurfaceRelease(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestRemoveSurfaceTick(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestRemoveSurface_meSetSubState(entityStrategyPinataAnimalInst_s* strategy, uint32_t subState);
+float entityStrategyPinataAnimalIdPestRotFruitVegIntendToDo(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestRotFruitVegInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestRotFruitVegTick(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestRotFruitVeg_meSetSubState(entityStrategyPinataAnimalInst_s* strategy, uint32_t subState);
+float entityStrategyPinataAnimalIdPestStingIntendToDo(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestStingMessage(entityStrategyPinataAnimalInst_s* strategy, obj::objMsg_s* msg);
+void entityStrategyPinataAnimalIdPestStingTick(entityStrategyPinataAnimalInst_s* strategy);
+void meEntityStrategyPinataAnimalIdPestKillTheMoodYoinkAvatar(entityStrategyPinataAnimalInst_s* strategy, avatar::avatarInst_s* avatar);
+float entityStrategyPinataAnimalIdPestTrampleCanDo(entityStrategyPinataAnimalInst_s* strategy);
+float entityStrategyPinataAnimalIdPestTrampleIntendToDo(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestTrampleInit(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestTrampleRelease(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestTrampleTick(entityStrategyPinataAnimalInst_s* strategy);
+void entityStrategyPinataAnimalIdPestTrample_meSetSubState(entityStrategyPinataAnimalInst_s* strategy, uint32_t subState);
+
+}  // namespace detip::native::entity

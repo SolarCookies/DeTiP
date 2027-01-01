@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=DeTiP
+Comment=Viva Pinata: Trouble in Paradise on your PC
+Exec=detip_native
+Icon=detip
+Categories=Game;
+Terminal=false
+StartupWMClass=detip_native

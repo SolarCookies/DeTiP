@@ -1,0 +1,6 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+# Batch files need CRLF, or cmd misreads labels and goto
+*.bat text eol=crlf
+# And shell scripts need LF, or Linux looks for a bash with a carriage return in its name
+*.sh text eol=lf

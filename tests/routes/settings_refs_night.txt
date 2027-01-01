@@ -1,0 +1,16 @@
+# settings_refs_night: the improved lighting options' reference pictures at night (game/settings/settings_refs.h,
+# docs/native_settings.md), from the playtest's garden as load_garden's, in front of the ban board (its bulbs and icon
+# glow at night). Run it as settings_refs.txt is, with the Renderer at Deferred and Improved Lighting on in its settings
+# (the options light only then); the pictures go to its refs folder, to be copied into data/settings_refs.
+include load_garden.txt
+
+wait seconds:3
+option --garden-time 0:23
+option --cursor-to 1:2162
+wait seconds:12
++0.5:start
+wait seconds:2
+option --settings-refs refs|moonlit_nights,garden_lights,emissive_lights,improved_lighting,cursor_light
+wait seconds:40
+shot night
+quit

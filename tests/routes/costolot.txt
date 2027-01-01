@@ -1,0 +1,32 @@
+# costolot: Costolot's store, a seed bought and paid for (docs/native_routes.md), from a new garden as new_garden's with
+# the shops unlocked (unlock_shops = true).
+include new_garden.txt
+wait focus:Shovel/240 pressing x every 4   # the star menu, on its first leaf (X waits out any video)
+wait focus:Village/20 pressing lstick_down/0.8 every 2
++1:a
+wait focus:Costolot
++1:a
+wait text:Buy Items/240          # the store's wheel, once it has loaded
+wait seconds:1
+shot store
++1:a
+wait text:Shop Main Menu
++1:a
+wait text:Garlic Seed            # the seed stock, on its first item
++1:a
+wait text:Continue               # Costolot's word on the pick
++1:x                             # past it
+wait not text:Continue
++1:back
+wait text:Plant Seed             # the seed over the garden, to be placed
+wait seconds:1
+shot placing
++0.5:a                           # planted
+wait seconds:2
++0.5:back                        # finish shopping: Costolot's checkout
+wait seconds:3
+list
+shot checkout
+wait seconds:3
+list
+quit

@@ -1,0 +1,6976 @@
+{
+ "format": 1,
+ "version": 1,
+ "rules": 1,
+ "calibration": {
+  "build": "provisional",
+  "date": "2026-12-17",
+  "devices": [],
+  "routes": [],
+  "note": "the 360's figures, Large and Huge times 2 and 4 (tools/budget/provisional_table.py)"
+ },
+ "lines": [
+  {
+   "id": "memory",
+   "unit": "KiB"
+  },
+  {
+   "id": "simulation",
+   "unit": "points"
+  },
+  {
+   "id": "drawing",
+   "unit": "points"
+  }
+ ],
+ "types": {
+  "original": {
+   "countFactor": 1,
+   "capacity": {
+    "memory": 374780,
+    "simulation": 1982152,
+    "drawing": 11936
+   }
+  },
+  "large": {
+   "countFactor": 2,
+   "capacity": {
+    "memory": 749560,
+    "simulation": 3964304,
+    "drawing": 23872
+   }
+  },
+  "huge": {
+   "countFactor": 4,
+   "capacity": {
+    "memory": 1499120,
+    "simulation": 7928608,
+    "drawing": 47744
+   }
+  },
+  "unlimited": {
+   "countFactor": 0,
+   "capacity": {
+    "memory": 0,
+    "simulation": 0,
+    "drawing": 0
+   }
+  }
+ },
+ "newGardenDefault": [
+  {
+   "type": "huge",
+   "memoryGiB": 32,
+   "cpuThreads": 16,
+   "gpuClass": "high"
+  },
+  {
+   "type": "large",
+   "memoryGiB": 12,
+   "cpuThreads": 8,
+   "gpuClass": "mid"
+  },
+  {
+   "type": "original"
+  }
+ ],
+ "gpuClasses": [
+  {
+   "vendor": "nvidia",
+   "name": "RTX 4090",
+   "class": "high"
+  },
+  {
+   "vendor": "nvidia",
+   "name": "RTX 4080",
+   "class": "high"
+  },
+  {
+   "vendor": "nvidia",
+   "name": "RTX 3090",
+   "class": "high"
+  },
+  {
+   "vendor": "nvidia",
+   "name": "RTX 3080",
+   "class": "high"
+  },
+  {
+   "vendor": "nvidia",
+   "name": "RTX 4070",
+   "class": "mid"
+  },
+  {
+   "vendor": "nvidia",
+   "name": "RTX 4060",
+   "class": "mid"
+  },
+  {
+   "vendor": "nvidia",
+   "name": "RTX 3070",
+   "class": "mid"
+  },
+  {
+   "vendor": "nvidia",
+   "name": "RTX 3060",
+   "class": "mid"
+  },
+  {
+   "vendor": "nvidia",
+   "name": "RTX 3050",
+   "class": "mid"
+  },
+  {
+   "vendor": "nvidia",
+   "name": "RTX 20",
+   "class": "mid"
+  },
+  {
+   "vendor": "amd",
+   "name": "RX 7900",
+   "class": "high"
+  },
+  {
+   "vendor": "amd",
+   "name": "RX 6900",
+   "class": "high"
+  },
+  {
+   "vendor": "amd",
+   "name": "RX 6800",
+   "class": "high"
+  },
+  {
+   "vendor": "amd",
+   "name": "RX 7800",
+   "class": "mid"
+  },
+  {
+   "vendor": "amd",
+   "name": "RX 7700",
+   "class": "mid"
+  },
+  {
+   "vendor": "amd",
+   "name": "RX 7600",
+   "class": "mid"
+  },
+  {
+   "vendor": "amd",
+   "name": "RX 6700",
+   "class": "mid"
+  },
+  {
+   "vendor": "amd",
+   "name": "RX 6600",
+   "class": "mid"
+  }
+ ],
+ "comfortable": [
+  {
+   "type": "huge",
+   "memoryGiB": 32,
+   "cpuThreads": 16,
+   "gpuClass": "high"
+  },
+  {
+   "type": "large",
+   "memoryGiB": 12,
+   "cpuThreads": 8,
+   "gpuClass": "mid"
+  },
+  {
+   "type": "original"
+  }
+ ],
+ "classes": {
+  "Animal": {
+   "instance": {
+    "memory": 24,
+    "drawing": 83
+   }
+  },
+  "Camera": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  },
+  "Helper": {
+   "instance": {
+    "memory": 24,
+    "drawing": 85
+   }
+  },
+  "Background": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  },
+  "Accessory": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  },
+  "BifPlant": {
+   "instance": {
+    "memory": 15,
+    "drawing": 38
+   }
+  },
+  "BifTree": {
+   "instance": {
+    "memory": 67,
+    "drawing": 191
+   }
+  },
+  "Bud": {
+   "instance": {
+    "memory": 10,
+    "drawing": 19
+   }
+  },
+  "CameraTarget": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  },
+  "Contract": {
+   "instance": {
+    "memory": 10,
+    "drawing": 19
+   }
+  },
+  "Crate": {
+   "instance": {
+    "memory": 12,
+    "drawing": 26
+   }
+  },
+  "Cursor": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  },
+  "Egg": {
+   "instance": {
+    "memory": 12,
+    "drawing": 22
+   }
+  },
+  "Fence": {
+   "instance": {
+    "memory": 13,
+    "drawing": 26
+   }
+  },
+  "Fertiliser": {
+   "instance": {
+    "memory": 9,
+    "drawing": 16
+   }
+  },
+  "FertiliserPile": {
+   "instance": {
+    "memory": 9,
+    "drawing": 16
+   }
+  },
+  "FlowerHead": {
+   "instance": {
+    "memory": 10,
+    "drawing": 18
+   }
+  },
+  "Fruit": {
+   "instance": {
+    "memory": 9,
+    "drawing": 17
+   }
+  },
+  "Home": {
+   "instance": {
+    "memory": 23,
+    "drawing": 57
+   }
+  },
+  "HouseBlock": {
+   "instance": {
+    "memory": 13,
+    "drawing": 34
+   }
+  },
+  "Journal": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  },
+  "LifeSweet": {
+   "instance": {
+    "memory": 10,
+    "drawing": 18
+   }
+  },
+  "Money": {
+   "instance": {
+    "memory": 9,
+    "drawing": 17
+   }
+  },
+  "Packet": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  },
+  "Paving": {
+   "instance": {
+    "memory": 1,
+    "drawing": 1
+   }
+  },
+  "Produce": {
+   "instance": {
+    "memory": 10,
+    "drawing": 18
+   }
+  },
+  "Projectile": {
+   "instance": {
+    "memory": 9,
+    "drawing": 16
+   }
+  },
+  "Prop": {
+   "instance": {
+    "memory": 11,
+    "drawing": 20
+   }
+  },
+  "Seed": {
+   "instance": {
+    "memory": 10,
+    "drawing": 19
+   }
+  },
+  "SeedHole": {
+   "instance": {
+    "memory": 9,
+    "drawing": 16
+   }
+  },
+  "ShopKeeper": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  },
+  "SlotMachine": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  },
+  "Spade": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  },
+  "SpadePart": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  },
+  "Surface": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  },
+  "Sweet": {
+   "instance": {
+    "memory": 10,
+    "drawing": 18
+   }
+  },
+  "Vegetable": {
+   "instance": {
+    "memory": 11,
+    "drawing": 21
+   }
+  },
+  "WateringCan": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  },
+  "ZZBag": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  },
+  "ZZBouncerBoard": {
+   "instance": {
+    "memory": 17,
+    "drawing": 42
+   }
+  },
+  "ZZSignpost": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  },
+  "ZZStore": {
+   "instance": {
+    "memory": 11,
+    "drawing": 23
+   }
+  },
+  "ZZToy": {
+   "instance": {
+    "memory": 13,
+    "drawing": 27
+   }
+  },
+  "ZZTrap": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  },
+  "ZZTrickStick": {
+   "instance": {
+    "memory": 0,
+    "drawing": 0
+   }
+  }
+ },
+ "tags": {
+  "tip:Animal_ant": {
+   "instance": {
+    "simulation": 10088
+   }
+  },
+  "tip:Animal_zz2sandsnake": {
+   "instance": {
+    "simulation": 12088
+   }
+  },
+  "tip:Animal_badger": {
+   "instance": {
+    "simulation": 13136
+   }
+  },
+  "tip:Animal_bat": {
+   "instance": {
+    "simulation": 14968
+   }
+  },
+  "tip:Animal_bear": {
+   "instance": {
+    "simulation": 12160
+   }
+  },
+  "tip:Animal_beaver": {
+   "instance": {
+    "simulation": 19408
+   }
+  },
+  "tip:Animal_bee": {
+   "instance": {
+    "simulation": 11600
+   }
+  },
+  "tip:Animal_blackbutterfly": {
+   "instance": {
+    "simulation": 13872
+   }
+  },
+  "tip:Animal_bluebottle": {
+   "instance": {
+    "simulation": 10248
+   }
+  },
+  "tip:Animal_bluebutterfly": {
+   "instance": {
+    "simulation": 13032
+   }
+  },
+  "tip:Animal_boomslang": {
+   "instance": {
+    "simulation": 15760
+   }
+  },
+  "tip:Animal_brownbutterfly": {
+   "instance": {
+    "simulation": 13728
+   }
+  },
+  "tip:Animal_bushbaby": {
+   "instance": {
+    "simulation": 13680
+   }
+  },
+  "tip:Animal_buzzard": {
+   "instance": {
+    "simulation": 18408
+   }
+  },
+  "tip:Animal_zz3skunk": {
+   "instance": {
+    "simulation": 14752
+   }
+  },
+  "tip:Animal_canary": {
+   "instance": {
+    "simulation": 10640
+   }
+  },
+  "tip:Animal_zz3armadillo": {
+   "instance": {
+    "simulation": 14248
+   }
+  },
+  "tip:Animal_cat": {
+   "instance": {
+    "simulation": 11928
+   }
+  },
+  "tip:Animal_chameleon": {
+   "instance": {
+    "simulation": 13488
+   }
+  },
+  "tip:Animal_chicken": {
+   "instance": {
+    "simulation": 17136
+   }
+  },
+  "tip:Animal_zz2camel": {
+   "instance": {
+    "simulation": 14120
+   }
+  },
+  "tip:Animal_cow": {
+   "instance": {
+    "simulation": 19368
+   }
+  },
+  "tip:Animal_zz3crab": {
+   "instance": {
+    "simulation": 15168
+   }
+  },
+  "tip:Animal_crocodile": {
+   "instance": {
+    "simulation": 13184
+   }
+  },
+  "tip:Animal_crow": {
+   "instance": {
+    "simulation": 16224
+   }
+  },
+  "tip:Animal_deer": {
+   "instance": {
+    "simulation": 14312
+   }
+  },
+  "tip:Animal_zz3dinosaur": {
+   "instance": {
+    "simulation": 9680
+   }
+  },
+  "tip:Animal_dog": {
+   "instance": {
+    "simulation": 12280
+   }
+  },
+  "tip:Animal_zz2sandant": {
+   "instance": {
+    "simulation": 10088
+   }
+  },
+  "tip:Animal_dragon": {
+   "instance": {
+    "simulation": 31272
+   }
+  },
+  "tip:Animal_dragonfly": {
+   "instance": {
+    "simulation": 11152
+   }
+  },
+  "tip:Animal_duck": {
+   "instance": {
+    "simulation": 12216
+   }
+  },
+  "tip:Animal_zz2sandspider": {
+   "instance": {
+    "simulation": 11832
+   }
+  },
+  "tip:Animal_eagle": {
+   "instance": {
+    "simulation": 19840
+   }
+  },
+  "tip:Animal_zz2sandbuzzard": {
+   "instance": {
+    "simulation": 18408
+   }
+  },
+  "tip:Animal_elephant": {
+   "instance": {
+    "simulation": 13840
+   }
+  },
+  "tip:Animal_firefly": {
+   "instance": {
+    "simulation": 11624
+   }
+  },
+  "tip:Animal_firesalamander": {
+   "instance": {
+    "simulation": 17688
+   }
+  },
+  "tip:Animal_zz2sandrhino": {
+   "instance": {
+    "simulation": 14776
+   }
+  },
+  "tip:Animal_flyingpig": {
+   "instance": {
+    "simulation": 16016
+   }
+  },
+  "tip:Animal_fox": {
+   "instance": {
+    "simulation": 13744
+   }
+  },
+  "tip:Animal_frog": {
+   "instance": {
+    "simulation": 10408
+   }
+  },
+  "tip:Animal_zz2gecko": {
+   "instance": {
+    "simulation": 20392
+   }
+  },
+  "tip:Animal_zz1snowfox": {
+   "instance": {
+    "simulation": 13744
+   }
+  },
+  "tip:Animal_zz1snowrabbit": {
+   "instance": {
+    "simulation": 12488
+   }
+  },
+  "tip:Animal_zz1snowowl": {
+   "instance": {
+    "simulation": 14448
+   }
+  },
+  "tip:Animal_zz1snowgoose": {
+   "instance": {
+    "simulation": 13064
+   }
+  },
+  "tip:Animal_zz1snowtiger": {
+   "instance": {
+    "simulation": 17384
+   }
+  },
+  "tip:Animal_goose": {
+   "instance": {
+    "simulation": 13064
+   }
+  },
+  "tip:Animal_zz3gorilla": {
+   "instance": {
+    "simulation": 17576
+   }
+  },
+  "tip:Animal_grasssnake": {
+   "instance": {
+    "simulation": 12088
+   }
+  },
+  "tip:Animal_greenbutterfly": {
+   "instance": {
+    "simulation": 13408
+   }
+  },
+  "tip:Animal_hedgehog": {
+   "instance": {
+    "simulation": 12472
+   }
+  },
+  "tip:Animal_hippo": {
+   "instance": {
+    "simulation": 15032
+   }
+  },
+  "tip:Animal_horse": {
+   "instance": {
+    "simulation": 16872
+   }
+  },
+  "tip:Animal_zz2hyena": {
+   "instance": {
+    "simulation": 15768
+   }
+  },
+  "tip:Animal_hydra": {
+   "instance": {
+    "simulation": 58168
+   }
+  },
+  "tip:Animal_zz1lemming": {
+   "instance": {
+    "simulation": 15496
+   }
+  },
+  "tip:Animal_zz1lemmingpest": {
+   "instance": {
+    "simulation": 15776
+   }
+  },
+  "tip:Animal_zz3ladybird": {
+   "instance": {
+    "simulation": 10464
+   }
+  },
+  "tip:Animal_lion": {
+   "instance": {
+    "simulation": 27104
+   }
+  },
+  "tip:Animal_mandrill": {
+   "instance": {
+    "simulation": 17408
+   }
+  },
+  "tip:Animal_mole": {
+   "instance": {
+    "simulation": 15624
+   }
+  },
+  "tip:Animal_monkey": {
+   "instance": {
+    "simulation": 13496
+   }
+  },
+  "tip:Animal_zz1moose": {
+   "instance": {
+    "simulation": 15472
+   }
+  },
+  "tip:Animal_moth": {
+   "instance": {
+    "simulation": 13856
+   }
+  },
+  "tip:Animal_mouse": {
+   "instance": {
+    "simulation": 10304
+   }
+  },
+  "tip:Animal_newt": {
+   "instance": {
+    "simulation": 11248
+   }
+  },
+  "tip:Animal_orangebutterfly": {
+   "instance": {
+    "simulation": 13408
+   }
+  },
+  "tip:Animal_zz2ostrich": {
+   "instance": {
+    "simulation": 17792
+   }
+  },
+  "tip:Animal_zz3owl": {
+   "instance": {
+    "simulation": 14448
+   }
+  },
+  "tip:Animal_zz3peacock": {
+   "instance": {
+    "simulation": 26368
+   }
+  },
+  "tip:Animal_parrot": {
+   "instance": {
+    "simulation": 21040
+   }
+  },
+  "tip:Animal_zz1polarbear": {
+   "instance": {
+    "simulation": 15600
+   }
+  },
+  "tip:Animal_zz1penguin": {
+   "instance": {
+    "simulation": 16160
+   }
+  },
+  "tip:Animal_pig": {
+   "instance": {
+    "simulation": 13712
+   }
+  },
+  "tip:Animal_pigeon": {
+   "instance": {
+    "simulation": 11000
+   }
+  },
+  "tip:Animal_poisonfrog": {
+   "instance": {
+    "simulation": 10768
+   }
+  },
+  "tip:Animal_pinkbutterfly": {
+   "instance": {
+    "simulation": 12896
+   }
+  },
+  "tip:Animal_pony": {
+   "instance": {
+    "simulation": 17320
+   }
+  },
+  "tip:Animal_purplebutterfly": {
+   "instance": {
+    "simulation": 14608
+   }
+  },
+  "tip:Animal_rabbit": {
+   "instance": {
+    "simulation": 12488
+   }
+  },
+  "tip:Animal_raccoon": {
+   "instance": {
+    "simulation": 15248
+   }
+  },
+  "tip:Animal_redbutterfly": {
+   "instance": {
+    "simulation": 13584
+   }
+  },
+  "tip:Animal_zz3rhino": {
+   "instance": {
+    "simulation": 14776
+   }
+  },
+  "tip:Animal_zz3rhinopest": {
+   "instance": {
+    "simulation": 14576
+   }
+  },
+  "tip:Animal_zz1robin": {
+   "instance": {
+    "simulation": 13472
+   }
+  },
+  "tip:Animal_zz3skunkpest": {
+   "instance": {
+    "simulation": 12680
+   }
+  },
+  "tip:Animal_sheep": {
+   "instance": {
+    "simulation": 16288
+   }
+  },
+  "tip:Animal_zz2scorpion": {
+   "instance": {
+    "simulation": 12944
+   }
+  },
+  "tip:Animal_zz2scorpionpest": {
+   "instance": {
+    "simulation": 13812
+   }
+  },
+  "tip:Animal_zz3smallbird": {
+   "instance": {
+    "simulation": 12136
+   }
+  },
+  "tip:Animal_sparrow": {
+   "instance": {
+    "simulation": 12672
+   }
+  },
+  "tip:Animal_spider": {
+   "instance": {
+    "simulation": 11832
+   }
+  },
+  "tip:Animal_squirrel": {
+   "instance": {
+    "simulation": 15432
+   }
+  },
+  "tip:Animal_swan": {
+   "instance": {
+    "simulation": 16880
+   }
+  },
+  "tip:Animal_zz3tiger": {
+   "instance": {
+    "simulation": 17384
+   }
+  },
+  "tip:Animal_zz3turtle": {
+   "instance": {
+    "simulation": 15560
+   }
+  },
+  "tip:Animal_unicorn": {
+   "instance": {
+    "simulation": 20888
+   }
+  },
+  "tip:Animal_batpest": {
+   "instance": {
+    "simulation": 10672
+   }
+  },
+  "tip:Animal_zz2vulture": {
+   "instance": {
+    "simulation": 16088
+   }
+  },
+  "tip:Animal_zz3walrus": {
+   "instance": {
+    "simulation": 19168
+   }
+  },
+  "tip:Animal_whitebutterfly": {
+   "instance": {
+    "simulation": 13032
+   }
+  },
+  "tip:Animal_zz3warthog": {
+   "instance": {
+    "simulation": 16616
+   }
+  },
+  "tip:Animal_wolf": {
+   "instance": {
+    "simulation": 13360
+   }
+  },
+  "tip:Animal_zz1yeti": {
+   "instance": {
+    "simulation": 16872
+   }
+  },
+  "tip:Animal_worm": {
+   "instance": {
+    "simulation": 8896
+   }
+  },
+  "tip:Animal_zz1yak": {
+   "instance": {
+    "simulation": 17600
+   }
+  },
+  "tip:Animal_yellowbutterfly": {
+   "instance": {
+    "simulation": 13032
+   }
+  },
+  "tip:Animal_zebra": {
+   "instance": {
+    "simulation": 15416
+   }
+  },
+  "tip:Animal_zz2scarab": {
+   "instance": {
+    "simulation": 14016
+   }
+  },
+  "tip:Animal_crowpest": {
+   "instance": {
+    "simulation": 14368
+   }
+  },
+  "tip:Animal_raccoonpest": {
+   "instance": {
+    "simulation": 15552
+   }
+  },
+  "tip:Animal_crocodilepest": {
+   "instance": {
+    "simulation": 12216
+   }
+  },
+  "tip:Animal_molepest": {
+   "instance": {
+    "simulation": 15400
+   }
+  },
+  "tip:Animal_wolfpest": {
+   "instance": {
+    "simulation": 14480
+   }
+  },
+  "tip:Animal_mandrillpest": {
+   "instance": {
+    "simulation": 15616
+   }
+  },
+  "tip:Animal_snail": {
+   "instance": {
+    "simulation": 11056
+   }
+  },
+  "tip:Animal_snailpest": {
+   "instance": {
+    "simulation": 11132
+   }
+  },
+  "tip:Crate_regular": {
+   "instance": {
+    "simulation": 5016
+   }
+  },
+  "tip:Crate_received": {
+   "instance": {
+    "simulation": 6424
+   }
+  },
+  "tip:Crate_factory": {
+   "instance": {
+    "simulation": 5016
+   }
+  },
+  "tip:Crate_world": {
+   "instance": {
+    "simulation": 5016
+   }
+  },
+  "tip:Crate_traphome": {
+   "instance": {
+    "simulation": 5736
+   }
+  },
+  "tip:Crate_trapbusiness": {
+   "instance": {
+    "simulation": 6632
+   }
+  },
+  "tip:Crate_trapultimate": {
+   "instance": {
+    "simulation": 9176
+   }
+  },
+  "tip:Egg_ant": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz3armadillo": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_badger": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_bat": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_bear": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_beaver": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_bee": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_bluebottle": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_boomslang": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_bushbaby": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_buzzard": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz2camel": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_canary": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_cat": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_chameleon": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_chicken": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz3crab": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_crocodile": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_crow": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_deer": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz3dinosaur": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_dog": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_dragon": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_dragonfly": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_duck": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_eagle": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_elephant": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_firefly": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_firesalamander": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_flyingpig": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_fox": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_frog": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz2gecko": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_goose": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz3gorilla": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_grasssnake": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_hedgehog": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_hippo": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_horse": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_hydra": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz2hyena": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz3ladybird": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz1lemming": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_lion": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_mandrill": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_mole": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_monkey": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz1moose": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_moth": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_mouse": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_newt": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz2ostrich": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz3owl": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_parrot": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz1penguin": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz3peacock": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_pig": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_pigeon": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_poisonfrog": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz1polarbear": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_pony": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_rabbit": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_raccoon": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_redbutterfly": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz1robin": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz3rhino": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz2scarab": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz2scorpion": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_sheep": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz3skunk": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz3smallbird": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_sparrow": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_spider": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_squirrel": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_swan": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz3tiger": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz3turtle": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_unicorn": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_batpest": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz3walrus": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz2vulture": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_whitebutterfly": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_wolf": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz3warthog": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_worm": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz1yak": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zebra": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_zz1yeti": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_cow": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Egg_snail": {
+   "instance": {
+    "simulation": 8748
+   }
+  },
+  "tip:Fruit_acorn": {
+   "instance": {
+    "simulation": 3488
+   }
+  },
+  "tip:Fruit_apple": {
+   "instance": {
+    "simulation": 3536
+   }
+  },
+  "tip:Fruit_banana": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Fruit_deadlynightshade": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Fruit_fircone": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Fruit_hazelnut": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Fruit_monkeynut": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Fruit_zz2orange": {
+   "instance": {
+    "simulation": 3640
+   }
+  },
+  "tip:Fruit_zz1hollyberry": {
+   "instance": {
+    "simulation": 3512
+   }
+  },
+  "tip:Fruit_blackberry": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Fruit_gooseberry": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Fruit_bluegem": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Fruit_greengem": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Fruit_purplegem": {
+   "instance": {
+    "simulation": 3408
+   }
+  },
+  "tip:Fruit_redgem": {
+   "instance": {
+    "simulation": 3408
+   }
+  },
+  "tip:Fruit_yellowgem": {
+   "instance": {
+    "simulation": 3408
+   }
+  },
+  "tip:Fruit_zz3coconut": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Fruit_zz3blueberry": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Helper_weeder": {
+   "instance": {
+    "simulation": 14768
+   }
+  },
+  "tip:Helper_dedos": {
+   "instance": {
+    "simulation": 18832
+   }
+  },
+  "tip:Helper_stork": {
+   "instance": {
+    "simulation": 25896
+   }
+  },
+  "tip:Helper_waterer": {
+   "instance": {
+    "simulation": 15424
+   }
+  },
+  "tip:Helper_seedos": {
+   "instance": {
+    "simulation": 19368
+   }
+  },
+  "tip:Helper_tinker": {
+   "instance": {
+    "simulation": 9512
+   }
+  },
+  "tip:Helper_miner": {
+   "instance": {
+    "simulation": 12448
+   }
+  },
+  "tip:Helper_ruffian3": {
+   "instance": {
+    "simulation": 7712
+   }
+  },
+  "tip:Helper_ruffian1": {
+   "instance": {
+    "simulation": 8120
+   }
+  },
+  "tip:Helper_ruffian2": {
+   "instance": {
+    "simulation": 12296
+   }
+  },
+  "tip:Helper_ruffian4": {
+   "instance": {
+    "simulation": 7760
+   }
+  },
+  "tip:Helper_doctor": {
+   "instance": {
+    "simulation": 9744
+   }
+  },
+  "tip:Helper_harvester": {
+   "instance": {
+    "simulation": 21432
+   }
+  },
+  "tip:Helper_groundskeeper": {
+   "instance": {
+    "simulation": 11544
+   }
+  },
+  "tip:Helper_groundskeepernight": {
+   "instance": {
+    "simulation": 11736
+   }
+  },
+  "tip:Helper_builder": {
+   "instance": {
+    "simulation": 19896
+   }
+  },
+  "tip:Helper_dastardos": {
+   "instance": {
+    "simulation": 19072
+   }
+  },
+  "tip:Helper_professor": {
+   "instance": {
+    "simulation": 8600
+   }
+  },
+  "tip:Seed_carrot": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_turnip": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_zz3garlic": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Seed_pumpkin": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_chilli": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_maize": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_zz1radish": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Seed_zz2yam": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Seed_daisy": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_buttercup": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Seed_bluebell": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_poppy": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_sunflower": {
+   "instance": {
+    "simulation": 3508
+   }
+  },
+  "tip:Seed_tulip": {
+   "instance": {
+    "simulation": 3508
+   }
+  },
+  "tip:Seed_snapdragon": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_birdofparadiseplant": {
+   "instance": {
+    "simulation": 3508
+   }
+  },
+  "tip:Seed_orchid": {
+   "instance": {
+    "simulation": 3508
+   }
+  },
+  "tip:Seed_zz1snowdrop": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Seed_zz2cactus": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Seed_zz3tigerlily": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Seed_zz3rose": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Seed_watercress": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_waterlily": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_bulrush": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_zz3pea": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Seed_thistle": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_poisonivy": {
+   "instance": {
+    "simulation": 3672
+   }
+  },
+  "tip:Seed_toadstool": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_venusflytrap": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_zz2pricklypear": {
+   "instance": {
+    "simulation": 3760
+   }
+  },
+  "tip:Seed_zz1fireweed": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Seed_zz3hemlock": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Seed_zz3dandelion": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Seed_apple": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_hazelnut": {
+   "instance": {
+    "simulation": 3508
+   }
+  },
+  "tip:Seed_oak": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_fir": {
+   "instance": {
+    "simulation": 3508
+   }
+  },
+  "tip:Seed_blackberrybush": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_banana": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_gooseberrybush": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_gem": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Seed_monkeynut": {
+   "instance": {
+    "simulation": 3508
+   }
+  },
+  "tip:Seed_nightshadebush": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Seed_zz3blueberrybush": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Seed_zz1hollybush": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Seed_zz2orange": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Seed_zz3palmtree": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Home_ant": {
+   "instance": {
+    "simulation": 6384
+   }
+  },
+  "tip:Home_badger": {
+   "instance": {
+    "simulation": 14568
+   }
+  },
+  "tip:Home_bat": {
+   "instance": {
+    "simulation": 7936
+   }
+  },
+  "tip:Home_bear": {
+   "instance": {
+    "simulation": 10208
+   }
+  },
+  "tip:Home_beaver": {
+   "instance": {
+    "simulation": 9008
+   }
+  },
+  "tip:Home_bee": {
+   "instance": {
+    "simulation": 6144
+   }
+  },
+  "tip:Home_bluebottle": {
+   "instance": {
+    "simulation": 12176
+   }
+  },
+  "tip:Home_butterfly": {
+   "instance": {
+    "simulation": 5800
+   }
+  },
+  "tip:Home_boomslang": {
+   "instance": {
+    "simulation": 8104
+   }
+  },
+  "tip:Home_beeshed": {
+   "instance": {
+    "simulation": 11384
+   }
+  },
+  "tip:Home_bushbaby": {
+   "instance": {
+    "simulation": 11776
+   }
+  },
+  "tip:Home_buzzard": {
+   "instance": {
+    "simulation": 6880
+   }
+  },
+  "tip:Home_zz3armadillo": {
+   "instance": {
+    "simulation": 5440
+   }
+  },
+  "tip:Home_canary": {
+   "instance": {
+    "simulation": 5136
+   }
+  },
+  "tip:Home_zz3crab": {
+   "instance": {
+    "simulation": 9176
+   }
+  },
+  "tip:Home_cat": {
+   "instance": {
+    "simulation": 10072
+   }
+  },
+  "tip:Home_chameleon": {
+   "instance": {
+    "simulation": 7456
+   }
+  },
+  "tip:Home_chicken": {
+   "instance": {
+    "simulation": 8168
+   }
+  },
+  "tip:Home_zz2camel": {
+   "instance": {
+    "simulation": 6936
+   }
+  },
+  "tip:Home_cow": {
+   "instance": {
+    "simulation": 8024
+   }
+  },
+  "tip:Home_cowshed": {
+   "instance": {
+    "simulation": 13408
+   }
+  },
+  "tip:Home_crocodile": {
+   "instance": {
+    "simulation": 8624
+   }
+  },
+  "tip:Home_crow": {
+   "instance": {
+    "simulation": 12000
+   }
+  },
+  "tip:Home_deer": {
+   "instance": {
+    "simulation": 12704
+   }
+  },
+  "tip:Home_dog": {
+   "instance": {
+    "simulation": 8928
+   }
+  },
+  "tip:Home_dragonfly": {
+   "instance": {
+    "simulation": 10072
+   }
+  },
+  "tip:Home_duck": {
+   "instance": {
+    "simulation": 15072
+   }
+  },
+  "tip:Home_eagle": {
+   "instance": {
+    "simulation": 10360
+   }
+  },
+  "tip:Home_elephant": {
+   "instance": {
+    "simulation": 15024
+   }
+  },
+  "tip:Home_firefly": {
+   "instance": {
+    "simulation": 8872
+   }
+  },
+  "tip:Home_firesalamander": {
+   "instance": {
+    "simulation": 8880
+   }
+  },
+  "tip:Home_flyingpig": {
+   "instance": {
+    "simulation": 13936
+   }
+  },
+  "tip:Home_fox": {
+   "instance": {
+    "simulation": 6528
+   }
+  },
+  "tip:Home_frog": {
+   "instance": {
+    "simulation": 8728
+   }
+  },
+  "tip:Home_zz2gecko": {
+   "instance": {
+    "simulation": 5264
+   }
+  },
+  "tip:Home_goose": {
+   "instance": {
+    "simulation": 8024
+   }
+  },
+  "tip:Home_zz3gorilla": {
+   "instance": {
+    "simulation": 7728
+   }
+  },
+  "tip:Home_grasssnake": {
+   "instance": {
+    "simulation": 4744
+   }
+  },
+  "tip:Home_hedgehog": {
+   "instance": {
+    "simulation": 7640
+   }
+  },
+  "tip:Home_hippo": {
+   "instance": {
+    "simulation": 10560
+   }
+  },
+  "tip:Home_horse": {
+   "instance": {
+    "simulation": 18256
+   }
+  },
+  "tip:Home_hydra": {
+   "instance": {
+    "simulation": 13768
+   }
+  },
+  "tip:Home_zz2hyena": {
+   "instance": {
+    "simulation": 8624
+   }
+  },
+  "tip:Home_zz1lemming": {
+   "instance": {
+    "simulation": 10488
+   }
+  },
+  "tip:Home_zz3ladybird": {
+   "instance": {
+    "simulation": 11360
+   }
+  },
+  "tip:Home_lion": {
+   "instance": {
+    "simulation": 17592
+   }
+  },
+  "tip:Home_mandrill": {
+   "instance": {
+    "simulation": 39752
+   }
+  },
+  "tip:Home_mole": {
+   "instance": {
+    "simulation": 5136
+   }
+  },
+  "tip:Home_monkey": {
+   "instance": {
+    "simulation": 5608
+   }
+  },
+  "tip:Home_zz1moose": {
+   "instance": {
+    "simulation": 14968
+   }
+  },
+  "tip:Home_moth": {
+   "instance": {
+    "simulation": 8416
+   }
+  },
+  "tip:Home_mouse": {
+   "instance": {
+    "simulation": 7992
+   }
+  },
+  "tip:Home_newt": {
+   "instance": {
+    "simulation": 6664
+   }
+  },
+  "tip:Home_zz2ostrich": {
+   "instance": {
+    "simulation": 7576
+   }
+  },
+  "tip:Home_zz3owl": {
+   "instance": {
+    "simulation": 15472
+   }
+  },
+  "tip:Home_zz3peacock": {
+   "instance": {
+    "simulation": 11656
+   }
+  },
+  "tip:Home_parrot": {
+   "instance": {
+    "simulation": 12920
+   }
+  },
+  "tip:Home_zz1polarbear": {
+   "instance": {
+    "simulation": 9472
+   }
+  },
+  "tip:Home_zz1penguin": {
+   "instance": {
+    "simulation": 7848
+   }
+  },
+  "tip:Home_pig": {
+   "instance": {
+    "simulation": 6888
+   }
+  },
+  "tip:Home_pigeon": {
+   "instance": {
+    "simulation": 8640
+   }
+  },
+  "tip:Home_poisonfrog": {
+   "instance": {
+    "simulation": 6680
+   }
+  },
+  "tip:Home_pony": {
+   "instance": {
+    "simulation": 16448
+   }
+  },
+  "tip:Home_rabbit": {
+   "instance": {
+    "simulation": 8712
+   }
+  },
+  "tip:Home_raccoon": {
+   "instance": {
+    "simulation": 6752
+   }
+  },
+  "tip:Home_zz3rhino": {
+   "instance": {
+    "simulation": 8520
+   }
+  },
+  "tip:Home_zz1robin": {
+   "instance": {
+    "simulation": 10864
+   }
+  },
+  "tip:Home_zz2scarab": {
+   "instance": {
+    "simulation": 7552
+   }
+  },
+  "tip:Home_sheep": {
+   "instance": {
+    "simulation": 9456
+   }
+  },
+  "tip:Home_sheepshed": {
+   "instance": {
+    "simulation": 8256
+   }
+  },
+  "tip:Home_zz2scorpion": {
+   "instance": {
+    "simulation": 5032
+   }
+  },
+  "tip:Home_zz3smallbird": {
+   "instance": {
+    "simulation": 7432
+   }
+  },
+  "tip:Home_sparrow": {
+   "instance": {
+    "simulation": 6248
+   }
+  },
+  "tip:Home_spider": {
+   "instance": {
+    "simulation": 6624
+   }
+  },
+  "tip:Home_squirrel": {
+   "instance": {
+    "simulation": 8136
+   }
+  },
+  "tip:Home_zz3skunk": {
+   "instance": {
+    "simulation": 5888
+   }
+  },
+  "tip:Home_swan": {
+   "instance": {
+    "simulation": 9816
+   }
+  },
+  "tip:Home_zz3tiger": {
+   "instance": {
+    "simulation": 13312
+   }
+  },
+  "tip:Home_zz3turtle": {
+   "instance": {
+    "simulation": 9752
+   }
+  },
+  "tip:Home_unicorn": {
+   "instance": {
+    "simulation": 16888
+   }
+  },
+  "tip:Home_zz2vulture": {
+   "instance": {
+    "simulation": 8120
+   }
+  },
+  "tip:Home_zz3walrus": {
+   "instance": {
+    "simulation": 11928
+   }
+  },
+  "tip:Home_zz3warthog": {
+   "instance": {
+    "simulation": 9288
+   }
+  },
+  "tip:Home_wolf": {
+   "instance": {
+    "simulation": 8208
+   }
+  },
+  "tip:Home_zz1yeti": {
+   "instance": {
+    "simulation": 8752
+   }
+  },
+  "tip:Home_worm": {
+   "instance": {
+    "simulation": 10872
+   }
+  },
+  "tip:Home_zz1yak": {
+   "instance": {
+    "simulation": 8432
+   }
+  },
+  "tip:Home_zebra": {
+   "instance": {
+    "simulation": 20312
+   }
+  },
+  "tip:Home_snail": {
+   "instance": {
+    "simulation": 7904
+   }
+  },
+  "tip:Home_helpermine": {
+   "instance": {
+    "simulation": 15488
+   }
+  },
+  "tip:Home_seedos": {
+   "instance": {
+    "simulation": 8968
+   }
+  },
+  "tip:Home_dastardos": {
+   "instance": {
+    "simulation": 10648
+   }
+  },
+  "tip:Home_dedos": {
+   "instance": {
+    "simulation": 8544
+   }
+  },
+  "tip:Home_helperhomeone": {
+   "instance": {
+    "simulation": 15704
+   }
+  },
+  "tip:Surface_soil": {
+   "instance": {
+    "simulation": 3368
+   }
+  },
+  "tip:Surface_sand": {
+   "instance": {
+    "simulation": 3816
+   }
+  },
+  "tip:Surface_snow": {
+   "instance": {
+    "simulation": 3720
+   }
+  },
+  "tip:Surface_grass": {
+   "instance": {
+    "simulation": 5784
+   }
+  },
+  "tip:Surface_mud": {
+   "instance": {
+    "simulation": 3368
+   }
+  },
+  "tip:Surface_grasslong": {
+   "instance": {
+    "simulation": 6568
+   }
+  },
+  "tip:Surface_shallowWater": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Surface_hardsoil": {
+   "instance": {
+    "simulation": 3800
+   }
+  },
+  "tip:Produce_honey": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Produce_milk": {
+   "instance": {
+    "simulation": 3304
+   }
+  },
+  "tip:Produce_wool": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Produce_airfreshner": {
+   "instance": {
+    "simulation": 3616
+   }
+  },
+  "tip:Produce_crisps": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Produce_cheesecake": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Produce_rainbowgem": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Produce_cheese": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Produce_bread": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Produce_jackolantern": {
+   "instance": {
+    "simulation": 3752
+   }
+  },
+  "tip:Produce_jam": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Produce_medicine": {
+   "instance": {
+    "simulation": 3192
+   }
+  },
+  "tip:Produce_mushroom": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Produce_sandwich": {
+   "instance": {
+    "simulation": 3304
+   }
+  },
+  "tip:Produce_largegoldnugget": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Produce_smallgoldnugget": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Produce_gooseberrypie": {
+   "instance": {
+    "simulation": 3712
+   }
+  },
+  "tip:Produce_peanutbutter": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Produce_bananasplit": {
+   "instance": {
+    "simulation": 3864
+   }
+  },
+  "tip:Produce_bone": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Produce_carrotcake": {
+   "instance": {
+    "simulation": 3520
+   }
+  },
+  "tip:Produce_toffeeapple": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Produce_jelly": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Produce_horseradish": {
+   "instance": {
+    "simulation": 3504
+   }
+  },
+  "tip:Produce_coconutmacaroons": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Produce_marmalade": {
+   "instance": {
+    "simulation": 3584
+   }
+  },
+  "tip:Produce_peasoup": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Produce_garlicbutter": {
+   "instance": {
+    "simulation": 3480
+   }
+  },
+  "tip:Produce_stew": {
+   "instance": {
+    "simulation": 3568
+   }
+  },
+  "tip:Produce_coffee": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Produce_muffin": {
+   "instance": {
+    "simulation": 3864
+   }
+  },
+  "tip:Produce_ambergem": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Produce_dinoredbone": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Produce_dinogreenbone": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Produce_dinobluebone": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Produce_dinoskull": {
+   "instance": {
+    "simulation": 3508
+   }
+  },
+  "tip:Produce_dinoribs": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Produce_dinospine": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Produce_figgypudding": {
+   "instance": {
+    "simulation": 3672
+   }
+  },
+  "tip:Prop_lantern": {
+   "instance": {
+    "simulation": 3864
+   }
+  },
+  "tip:Prop_statue": {
+   "instance": {
+    "simulation": 4368
+   }
+  },
+  "tip:Prop_turntable": {
+   "instance": {
+    "simulation": 5152
+   }
+  },
+  "tip:Prop_perimeterstone": {
+   "instance": {
+    "simulation": 3060
+   }
+  },
+  "tip:Prop_banjostatue": {
+   "instance": {
+    "simulation": 3672
+   }
+  },
+  "tip:Prop_birdbath1": {
+   "instance": {
+    "simulation": 3648
+   }
+  },
+  "tip:Prop_housestones": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Prop_surfboard": {
+   "instance": {
+    "simulation": 3536
+   }
+  },
+  "tip:Prop_windchime": {
+   "instance": {
+    "simulation": 4936
+   }
+  },
+  "tip:Prop_haybail": {
+   "instance": {
+    "simulation": 6888
+   }
+  },
+  "tip:Prop_milkchurn": {
+   "instance": {
+    "simulation": 3640
+   }
+  },
+  "tip:Prop_fountain1": {
+   "instance": {
+    "simulation": 4280
+   }
+  },
+  "tip:Prop_fountain2": {
+   "instance": {
+    "simulation": 4872
+   }
+  },
+  "tip:Prop_glowrock": {
+   "instance": {
+    "simulation": 4632
+   }
+  },
+  "tip:Prop_leafpile": {
+   "instance": {
+    "simulation": 6536
+   }
+  },
+  "tip:Prop_barrel": {
+   "instance": {
+    "simulation": 4400
+   }
+  },
+  "tip:Prop_sword": {
+   "instance": {
+    "simulation": 4848
+   }
+  },
+  "tip:Prop_woodenflower": {
+   "instance": {
+    "simulation": 3576
+   }
+  },
+  "tip:Prop_cartwheel": {
+   "instance": {
+    "simulation": 3944
+   }
+  },
+  "tip:Prop_moonlantern": {
+   "instance": {
+    "simulation": 4136
+   }
+  },
+  "tip:Prop_tombstone": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Prop_flag1": {
+   "instance": {
+    "simulation": 6896
+   }
+  },
+  "tip:Prop_discocontrol": {
+   "instance": {
+    "simulation": 4976
+   }
+  },
+  "tip:Prop_toxicbarrel": {
+   "instance": {
+    "simulation": 7048
+   }
+  },
+  "tip:Prop_sundial1": {
+   "instance": {
+    "simulation": 3648
+   }
+  },
+  "tip:Prop_minerslantern": {
+   "instance": {
+    "simulation": 3832
+   }
+  },
+  "tip:Prop_wishingwell": {
+   "instance": {
+    "simulation": 10992
+   }
+  },
+  "tip:Prop_totemskunk": {
+   "instance": {
+    "simulation": 3480
+   }
+  },
+  "tip:Prop_totemrhino": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Prop_totemlemming": {
+   "instance": {
+    "simulation": 3568
+   }
+  },
+  "tip:Prop_totemscorpion": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Prop_journal": {
+   "instance": {
+    "simulation": 7528
+   }
+  },
+  "tip:Prop_spade": {
+   "instance": {
+    "simulation": 3672
+   }
+  },
+  "tip:Prop_romancesweet": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Prop_background_prop": {
+   "instance": {
+    "simulation": 4064
+   }
+  },
+  "tip:Prop_golfflag": {
+   "instance": {
+    "simulation": 3640
+   }
+  },
+  "tip:Prop_gardenjunk80": {
+   "instance": {
+    "simulation": 3768
+   }
+  },
+  "tip:Prop_gardenjunk82": {
+   "instance": {
+    "simulation": 4888
+   }
+  },
+  "tip:Prop_gardenjunk83": {
+   "instance": {
+    "simulation": 4152
+   }
+  },
+  "tip:Prop_gardenjunk84": {
+   "instance": {
+    "simulation": 3992
+   }
+  },
+  "tip:Prop_gardenjunk85": {
+   "instance": {
+    "simulation": 3416
+   }
+  },
+  "tip:Prop_gardenjunk88": {
+   "instance": {
+    "simulation": 4440
+   }
+  },
+  "tip:Prop_mumbostatue": {
+   "instance": {
+    "simulation": 4704
+   }
+  },
+  "tip:Prop_firtreelog": {
+   "instance": {
+    "simulation": 4376
+   }
+  },
+  "tip:Prop_rainbow": {
+   "instance": {
+    "simulation": 3832
+   }
+  },
+  "tip:Prop_appletreelog": {
+   "instance": {
+    "simulation": 3920
+   }
+  },
+  "tip:Prop_junkdrum": {
+   "instance": {
+    "simulation": 6344
+   }
+  },
+  "tip:Prop_junkskip": {
+   "instance": {
+    "simulation": 3704
+   }
+  },
+  "tip:Prop_junkhomechicken": {
+   "instance": {
+    "simulation": 4536
+   }
+  },
+  "tip:Prop_junkfryingpan": {
+   "instance": {
+    "simulation": 3704
+   }
+  },
+  "tip:Prop_jamjar": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Prop_oillmap": {
+   "instance": {
+    "simulation": 4640
+   }
+  },
+  "tip:Prop_vase": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Prop_windchime2": {
+   "instance": {
+    "simulation": 4936
+   }
+  },
+  "tip:Prop_sword2": {
+   "instance": {
+    "simulation": 4672
+   }
+  },
+  "tip:Prop_advlight": {
+   "instance": {
+    "simulation": 3448
+   }
+  },
+  "tip:Prop_advruin": {
+   "instance": {
+    "simulation": 6000
+   }
+  },
+  "tip:Prop_advplane": {
+   "instance": {
+    "simulation": 4808
+   }
+  },
+  "tip:Prop_jukebox": {
+   "instance": {
+    "simulation": 4088
+   }
+  },
+  "tip:Prop_logojp": {
+   "instance": {
+    "simulation": 4744
+   }
+  },
+  "tip:Prop_totembase": {
+   "instance": {
+    "simulation": 3816
+   }
+  },
+  "tip:Prop_totembat": {
+   "instance": {
+    "simulation": 3960
+   }
+  },
+  "tip:Prop_totemcrocodile": {
+   "instance": {
+    "simulation": 3768
+   }
+  },
+  "tip:Prop_totemcrow": {
+   "instance": {
+    "simulation": 4336
+   }
+  },
+  "tip:Prop_totemmandrill": {
+   "instance": {
+    "simulation": 3832
+   }
+  },
+  "tip:Prop_totemmole": {
+   "instance": {
+    "simulation": 3872
+   }
+  },
+  "tip:Prop_totemraccoon": {
+   "instance": {
+    "simulation": 3672
+   }
+  },
+  "tip:Prop_totemsnail": {
+   "instance": {
+    "simulation": 3508
+   }
+  },
+  "tip:Prop_totemwolf": {
+   "instance": {
+    "simulation": 4216
+   }
+  },
+  "tip:Prop_logo": {
+   "instance": {
+    "simulation": 3060
+   }
+  },
+  "tip:Prop_racecrategreen": {
+   "instance": {
+    "simulation": 6424
+   }
+  },
+  "tip:Prop_fakepinata": {
+   "instance": {
+    "simulation": 4024
+   }
+  },
+  "tip:Prop_brickwall": {
+   "instance": {
+    "simulation": 3664
+   }
+  },
+  "tip:Prop_iceblock": {
+   "instance": {
+    "simulation": 3060
+   }
+  },
+  "tip:Prop_fallentree": {
+   "instance": {
+    "simulation": 6632
+   }
+  },
+  "tip:Prop_poisonousplants": {
+   "instance": {
+    "simulation": 5632
+   }
+  },
+  "tip:Prop_mediumruffianguard": {
+   "instance": {
+    "simulation": 5784
+   }
+  },
+  "tip:Prop_bigrock": {
+   "instance": {
+    "simulation": 5304
+   }
+  },
+  "tip:Prop_highruffianguard": {
+   "instance": {
+    "simulation": 4680
+   }
+  },
+  "tip:Prop_lowruffianguard": {
+   "instance": {
+    "simulation": 4760
+   }
+  },
+  "tip:Prop_sleepinghippo": {
+   "instance": {
+    "simulation": 7960
+   }
+  },
+  "tip:Prop_pileofsoil": {
+   "instance": {
+    "simulation": 3060
+   }
+  },
+  "tip:Prop_metalrailings": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Prop_stool": {
+   "instance": {
+    "simulation": 4040
+   }
+  },
+  "tip:Prop_origateway": {
+   "instance": {
+    "simulation": 5264
+   }
+  },
+  "tip:Prop_orilantern": {
+   "instance": {
+    "simulation": 4344
+   }
+  },
+  "tip:Prop_oriscreen": {
+   "instance": {
+    "simulation": 4824
+   }
+  },
+  "tip:Prop_orijadestatue": {
+   "instance": {
+    "simulation": 3888
+   }
+  },
+  "tip:Prop_indbolt": {
+   "instance": {
+    "simulation": 3856
+   }
+  },
+  "tip:Prop_indpipe": {
+   "instance": {
+    "simulation": 5208
+   }
+  },
+  "tip:Prop_indstove": {
+   "instance": {
+    "simulation": 5392
+   }
+  },
+  "tip:Prop_indspanner": {
+   "instance": {
+    "simulation": 3752
+   }
+  },
+  "tip:Prop_indvent": {
+   "instance": {
+    "simulation": 5408
+   }
+  },
+  "tip:Prop_racecratered": {
+   "instance": {
+    "simulation": 6424
+   }
+  },
+  "tip:Prop_musstand": {
+   "instance": {
+    "simulation": 4952
+   }
+  },
+  "tip:Prop_racecrateblue": {
+   "instance": {
+    "simulation": 4848
+   }
+  },
+  "tip:Prop_raceshellred": {
+   "instance": {
+    "simulation": 12736
+   }
+  },
+  "tip:Prop_muslight": {
+   "instance": {
+    "simulation": 4736
+   }
+  },
+  "tip:Prop_raceshellgreen": {
+   "instance": {
+    "simulation": 12736
+   }
+  },
+  "tip:Prop_raceshellblue": {
+   "instance": {
+    "simulation": 12736
+   }
+  },
+  "tip:Prop_faslipstick": {
+   "instance": {
+    "simulation": 4032
+   }
+  },
+  "tip:Prop_fasmirror": {
+   "instance": {
+    "simulation": 5352
+   }
+  },
+  "tip:Prop_fasscissors": {
+   "instance": {
+    "simulation": 4024
+   }
+  },
+  "tip:Prop_fasshoe": {
+   "instance": {
+    "simulation": 4544
+   }
+  },
+  "tip:Prop_faslight": {
+   "instance": {
+    "simulation": 4016
+   }
+  },
+  "tip:Prop_pirisland": {
+   "instance": {
+    "simulation": 5232
+   }
+  },
+  "tip:Prop_pirrocks": {
+   "instance": {
+    "simulation": 5800
+   }
+  },
+  "tip:Prop_howtolink": {
+   "instance": {
+    "simulation": 4376
+   }
+  },
+  "tip:Prop_pirjollyroger": {
+   "instance": {
+    "simulation": 6816
+   }
+  },
+  "tip:Prop_pirlantern": {
+   "instance": {
+    "simulation": 3616
+   }
+  },
+  "tip:Prop_spaufo": {
+   "instance": {
+    "simulation": 4488
+   }
+  },
+  "tip:Prop_spadish": {
+   "instance": {
+    "simulation": 3984
+   }
+  },
+  "tip:Prop_spalights": {
+   "instance": {
+    "simulation": 4688
+   }
+  },
+  "tip:Prop_spogravestone": {
+   "instance": {
+    "simulation": 3968
+   }
+  },
+  "tip:Prop_spolight": {
+   "instance": {
+    "simulation": 5200
+   }
+  },
+  "tip:Prop_spotomb": {
+   "instance": {
+    "simulation": 5040
+   }
+  },
+  "tip:WateringCan_1": {
+   "instance": {
+    "simulation": 5192
+   }
+  },
+  "tip:WateringCan_2": {
+   "instance": {
+    "simulation": 3428
+   }
+  },
+  "tip:WateringCan_3": {
+   "instance": {
+    "simulation": 9608
+   }
+  },
+  "tip:WateringCan_4": {
+   "instance": {
+    "simulation": 5992
+   }
+  },
+  "tip:WateringCan_5": {
+   "instance": {
+    "simulation": 3584
+   }
+  },
+  "tip:WateringCan_6": {
+   "instance": {
+    "simulation": 3584
+   }
+  },
+  "tip:Packet_grass": {
+   "instance": {
+    "simulation": 3568
+   }
+  },
+  "tip:Packet_grasslong": {
+   "instance": {
+    "simulation": 3568
+   }
+  },
+  "tip:Packet_sand": {
+   "instance": {
+    "simulation": 3568
+   }
+  },
+  "tip:Packet_snow": {
+   "instance": {
+    "simulation": 3568
+   }
+  },
+  "tip:Fence_twobar": {
+   "instance": {
+    "simulation": 3920
+   }
+  },
+  "tip:Fence_twobargate": {
+   "instance": {
+    "simulation": 4512
+   }
+  },
+  "tip:Fence_hedge": {
+   "instance": {
+    "simulation": 5296
+   }
+  },
+  "tip:Fence_stone": {
+   "instance": {
+    "simulation": 3956
+   }
+  },
+  "tip:Fence_irongate": {
+   "instance": {
+    "simulation": 3784
+   }
+  },
+  "tip:Fence_oakgate": {
+   "instance": {
+    "simulation": 3984
+   }
+  },
+  "tip:Fence_picket": {
+   "instance": {
+    "simulation": 3952
+   }
+  },
+  "tip:Fence_wire": {
+   "instance": {
+    "simulation": 3636
+   }
+  },
+  "tip:Fence_iron": {
+   "instance": {
+    "simulation": 4152
+   }
+  },
+  "tip:Fence_birdproof": {
+   "instance": {
+    "simulation": 7472
+   }
+  },
+  "tip:Fence_birdproofgate": {
+   "instance": {
+    "simulation": 4168
+   }
+  },
+  "tip:Money_bronze": {
+   "instance": {
+    "simulation": 3216
+   }
+  },
+  "tip:Money_silver": {
+   "instance": {
+    "simulation": 3280
+   }
+  },
+  "tip:Money_gold": {
+   "instance": {
+    "simulation": 3280
+   }
+  },
+  "tip:Money_biggold": {
+   "instance": {
+    "simulation": 3280
+   }
+  },
+  "tip:BifTree_apple": {
+   "instance": {
+    "simulation": 16360
+   }
+  },
+  "tip:BifTree_hazelnut": {
+   "instance": {
+    "simulation": 24896
+   }
+  },
+  "tip:BifTree_oak": {
+   "instance": {
+    "simulation": 29136
+   }
+  },
+  "tip:BifTree_fir": {
+   "instance": {
+    "simulation": 31408
+   }
+  },
+  "tip:BifTree_blackberrybush": {
+   "instance": {
+    "simulation": 14304
+   }
+  },
+  "tip:BifTree_banana": {
+   "instance": {
+    "simulation": 27184
+   }
+  },
+  "tip:BifTree_gooseberrybush": {
+   "instance": {
+    "simulation": 21176
+   }
+  },
+  "tip:BifTree_gem": {
+   "instance": {
+    "simulation": 40728
+   }
+  },
+  "tip:BifTree_monkeynut": {
+   "instance": {
+    "simulation": 36472
+   }
+  },
+  "tip:BifTree_nightshadebush": {
+   "instance": {
+    "simulation": 32120
+   }
+  },
+  "tip:BifTree_zz1hollybush": {
+   "instance": {
+    "simulation": 31840
+   }
+  },
+  "tip:BifTree_zz2orange": {
+   "instance": {
+    "simulation": 25472
+   }
+  },
+  "tip:BifTree_zz3palmtree": {
+   "instance": {
+    "simulation": 18720
+   }
+  },
+  "tip:BifTree_zz3blueberrybush": {
+   "instance": {
+    "simulation": 21560
+   }
+  },
+  "tip:BifPlant_carrot": {
+   "instance": {
+    "simulation": 5048
+   }
+  },
+  "tip:BifPlant_turnip": {
+   "instance": {
+    "simulation": 5368
+   }
+  },
+  "tip:BifPlant_zz3garlic": {
+   "instance": {
+    "simulation": 7408
+   }
+  },
+  "tip:BifPlant_pumpkin": {
+   "instance": {
+    "simulation": 7112
+   }
+  },
+  "tip:BifPlant_chilli": {
+   "instance": {
+    "simulation": 5496
+   }
+  },
+  "tip:BifPlant_zz3pea": {
+   "instance": {
+    "simulation": 9136
+   }
+  },
+  "tip:BifPlant_maize": {
+   "instance": {
+    "simulation": 5792
+   }
+  },
+  "tip:BifPlant_zz1radish": {
+   "instance": {
+    "simulation": 4792
+   }
+  },
+  "tip:BifPlant_zz2yam": {
+   "instance": {
+    "simulation": 7096
+   }
+  },
+  "tip:BifPlant_daisy": {
+   "instance": {
+    "simulation": 9104
+   }
+  },
+  "tip:BifPlant_buttercup": {
+   "instance": {
+    "simulation": 8920
+   }
+  },
+  "tip:BifPlant_bluebell": {
+   "instance": {
+    "simulation": 11600
+   }
+  },
+  "tip:BifPlant_poppy": {
+   "instance": {
+    "simulation": 9408
+   }
+  },
+  "tip:BifPlant_sunflower": {
+   "instance": {
+    "simulation": 9360
+   }
+  },
+  "tip:BifPlant_tulip": {
+   "instance": {
+    "simulation": 10040
+   }
+  },
+  "tip:BifPlant_snapdragon": {
+   "instance": {
+    "simulation": 9176
+   }
+  },
+  "tip:BifPlant_birdofparadiseplant": {
+   "instance": {
+    "simulation": 9696
+   }
+  },
+  "tip:BifPlant_orchid": {
+   "instance": {
+    "simulation": 9992
+   }
+  },
+  "tip:BifPlant_zz1snowdrop": {
+   "instance": {
+    "simulation": 10624
+   }
+  },
+  "tip:BifPlant_zz2cactus": {
+   "instance": {
+    "simulation": 12552
+   }
+  },
+  "tip:BifPlant_zz3tigerlily": {
+   "instance": {
+    "simulation": 16424
+   }
+  },
+  "tip:BifPlant_zz3rose": {
+   "instance": {
+    "simulation": 10560
+   }
+  },
+  "tip:BifPlant_watercress": {
+   "instance": {
+    "simulation": 12768
+   }
+  },
+  "tip:BifPlant_waterlily": {
+   "instance": {
+    "simulation": 9904
+   }
+  },
+  "tip:BifPlant_bulrush": {
+   "instance": {
+    "simulation": 11440
+   }
+  },
+  "tip:BifPlant_thistle": {
+   "instance": {
+    "simulation": 5312
+   }
+  },
+  "tip:BifPlant_poisonivy": {
+   "instance": {
+    "simulation": 7928
+   }
+  },
+  "tip:BifPlant_toadstool": {
+   "instance": {
+    "simulation": 4496
+   }
+  },
+  "tip:BifPlant_venusflytrap": {
+   "instance": {
+    "simulation": 6808
+   }
+  },
+  "tip:BifPlant_zz2pricklypear": {
+   "instance": {
+    "simulation": 5072
+   }
+  },
+  "tip:BifPlant_zz1fireweed": {
+   "instance": {
+    "simulation": 6280
+   }
+  },
+  "tip:BifPlant_zz3hemlock": {
+   "instance": {
+    "simulation": 7536
+   }
+  },
+  "tip:BifPlant_zz3dandelion": {
+   "instance": {
+    "simulation": 6728
+   }
+  },
+  "tip:Spade": {
+   "instance": {
+    "simulation": 22256
+   }
+  },
+  "tip:SpadePart_head1": {
+   "instance": {
+    "simulation": 3108
+   }
+  },
+  "tip:SpadePart_head2": {
+   "instance": {
+    "simulation": 3456
+   }
+  },
+  "tip:SpadePart_head3": {
+   "instance": {
+    "simulation": 3696
+   }
+  },
+  "tip:SpadePart_head4": {
+   "instance": {
+    "simulation": 3320
+   }
+  },
+  "tip:SpadePart_head5": {
+   "instance": {
+    "simulation": 3544
+   }
+  },
+  "tip:SpadePart_handle1": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:SpadePart_handle2": {
+   "instance": {
+    "simulation": 5080
+   }
+  },
+  "tip:SpadePart_handle3": {
+   "instance": {
+    "simulation": 6456
+   }
+  },
+  "tip:SpadePart_handle4": {
+   "instance": {
+    "simulation": 8600
+   }
+  },
+  "tip:SpadePart_handle5": {
+   "instance": {
+    "simulation": 7448
+   }
+  },
+  "tip:SpadePart_handle6": {
+   "instance": {
+    "simulation": 14936
+   }
+  },
+  "tip:SpadePart_extra1": {
+   "instance": {
+    "simulation": 3776
+   }
+  },
+  "tip:Cursor_inner": {
+   "instance": {
+    "simulation": 3060
+   }
+  },
+  "tip:Cursor_outer": {
+   "instance": {
+    "simulation": 3060
+   }
+  },
+  "tip:Projectile_ant": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Projectile_badger": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Projectile_bat": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Projectile_bear": {
+   "instance": {
+    "simulation": 3060
+   }
+  },
+  "tip:Projectile_beaver": {
+   "instance": {
+    "simulation": 3060
+   }
+  },
+  "tip:Projectile_bee": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_boomslang": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Projectile_bushbaby": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Projectile_buzzard": {
+   "instance": {
+    "simulation": 5880
+   }
+  },
+  "tip:Projectile_zz3skunk": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_canary": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_zz3armadillo": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_cat": {
+   "instance": {
+    "simulation": 5148
+   }
+  },
+  "tip:Projectile_chameleon": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_chicken": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Projectile_zz2camel": {
+   "instance": {
+    "simulation": 3648
+   }
+  },
+  "tip:Projectile_cow": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_zz3crab": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Projectile_crocodile": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Projectile_crow": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Projectile_deer": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_zz3dinosaur": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Projectile_dog": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_dragonfly": {
+   "instance": {
+    "simulation": 3636
+   }
+  },
+  "tip:Projectile_duck": {
+   "instance": {
+    "simulation": 5776
+   }
+  },
+  "tip:Projectile_eagle": {
+   "instance": {
+    "simulation": 3440
+   }
+  },
+  "tip:Projectile_elephant": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_firefly": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_firesalamander": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_flyingpig": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Projectile_fox": {
+   "instance": {
+    "simulation": 5752
+   }
+  },
+  "tip:Projectile_frog": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Projectile_zz2gecko": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_goose": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Projectile_zz3gorilla": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Projectile_grasssnake": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_hedgehog": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_hippo": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_horse": {
+   "instance": {
+    "simulation": 5024
+   }
+  },
+  "tip:Projectile_zz2hyena": {
+   "instance": {
+    "simulation": 5616
+   }
+  },
+  "tip:Projectile_hydra": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_zz1lemming": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_zz1lemmingpest": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_zz3ladybird": {
+   "instance": {
+    "simulation": 3744
+   }
+  },
+  "tip:Projectile_lion": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Projectile_mandrill": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Projectile_mole": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_monkey": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Projectile_zz1moose": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_moth": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Projectile_mouse": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Projectile_newt": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Projectile_zz2ostrich": {
+   "instance": {
+    "simulation": 3512
+   }
+  },
+  "tip:Projectile_zz3owl": {
+   "instance": {
+    "simulation": 4320
+   }
+  },
+  "tip:Projectile_zz3peacock": {
+   "instance": {
+    "simulation": 3664
+   }
+  },
+  "tip:Projectile_parrot": {
+   "instance": {
+    "simulation": 3400
+   }
+  },
+  "tip:Projectile_zz1penguin": {
+   "instance": {
+    "simulation": 4152
+   }
+  },
+  "tip:Projectile_pig": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_pigeon": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_poisonfrog": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_pony": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_rabbit": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Projectile_raccoon": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Projectile_zz3rhino": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Projectile_zz3rhinopest": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Projectile_zz1robin": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_zz3skunkpest": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_sheep": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_zz2scorpion": {
+   "instance": {
+    "simulation": 3376
+   }
+  },
+  "tip:Projectile_zz2scorpionpest": {
+   "instance": {
+    "simulation": 3312
+   }
+  },
+  "tip:Projectile_zz3smallbird": {
+   "instance": {
+    "simulation": 3680
+   }
+  },
+  "tip:Projectile_sparrow": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Projectile_spider": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_squirrel": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_swan": {
+   "instance": {
+    "simulation": 6784
+   }
+  },
+  "tip:Projectile_zz3tiger": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_zz3turtle": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_batpest": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Projectile_zz2vulture": {
+   "instance": {
+    "simulation": 3512
+   }
+  },
+  "tip:Projectile_zz3walrus": {
+   "instance": {
+    "simulation": 3376
+   }
+  },
+  "tip:Projectile_zz3warthog": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_wolf": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Projectile_zz1yeti": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_worm": {
+   "instance": {
+    "simulation": 5360
+   }
+  },
+  "tip:Projectile_zz1yak": {
+   "instance": {
+    "simulation": 3512
+   }
+  },
+  "tip:Projectile_zebra": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Projectile_zz2scarab": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_crowpest": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Projectile_raccoonpest": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Projectile_crocodilepest": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Projectile_molepest": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:Projectile_wolfpest": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Projectile_mandrillpest": {
+   "instance": {
+    "simulation": 3252
+   }
+  },
+  "tip:Projectile_snail": {
+   "instance": {
+    "simulation": 3608
+   }
+  },
+  "tip:Projectile_snailpest": {
+   "instance": {
+    "simulation": 3608
+   }
+  },
+  "tip:Projectile_loather": {
+   "instance": {
+    "simulation": 3816
+   }
+  },
+  "tip:Sweet_pinata": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Sweet_bad": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_testdizzy": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_testsick": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_testangry": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_testscared": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_testcheered": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_testwhacked": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_testprice": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_testbecomeresident": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_testbecomenonresident": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_testgrowup": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_testexplode": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_testsleep": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_testeat": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_testbecomeyoung": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_happy": {
+   "instance": {
+    "simulation": 3492
+   }
+  },
+  "tip:Sweet_joyous": {
+   "instance": {
+    "simulation": 3556
+   }
+  },
+  "tip:Sweet_testpoison": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_romance": {
+   "instance": {
+    "simulation": 3428
+   }
+  },
+  "tip:Sweet_badsmelly": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Sweet_golfred": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Sweet_golfgreen": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Sweet_golfblue": {
+   "instance": {
+    "simulation": 3444
+   }
+  },
+  "tip:Sweet_golfamber": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Bud_apple": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Bud_blackberry": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Bud_zz2orange": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Bud_zz1hollybush": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Bud_zz3blueberrybush": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Bud_zz3palmtree": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Bud_zz3coconut": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Bud_hazelnut": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Bud_oak": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Bud_fir": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Bud_banana": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Bud_gooseberrybush": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Bud_gem": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Bud_helper": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Bud_monkeynut": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Bud_deadlynightshade": {
+   "instance": {
+    "simulation": 3188
+   }
+  },
+  "tip:Paving_slab": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Paving_stone": {
+   "instance": {
+    "simulation": 3728
+   }
+  },
+  "tip:Paving_block": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Paving_crazy": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Paving_oripaving": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Paving_cobble": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Paving_spopaving": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Paving_pirpaving": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Paving_hollywood": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Paving_octagonal": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Paving_trackstraight": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Paving_trackcorner": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Paving_trackjunction": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Paving_trackcross": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Paving_trackturntable": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Paving_advpaving": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Paving_faspaving": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Paving_fasredcarpet": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Paving_indpaving": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Paving_indrivetpaving": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Paving_muspaving": {
+   "instance": {
+    "simulation": 3380
+   }
+  },
+  "tip:Paving_spapaving": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Paving_discoblue": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Paving_discored": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Paving_discogreen": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Paving_discoyellow": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Paving_discowhite": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Paving_discopink": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:Paving_golden": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:HouseBlock_ant": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_badger": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_bat": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_bear": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_beaver": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_bee": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_bluebottle": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_butterfly": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_boomslang": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_beeshed": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_bushbaby": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_buzzard": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz3armadillo": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_canary": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz3crab": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_cat": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_chameleon": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_chicken": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz2camel": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_cow": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_cowshed": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_crocodile": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_crow": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_deer": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zzstore": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_dog": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_dragonfly": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_duck": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_eagle": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_elephant": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_firefly": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_firesalamander": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_flyingpig": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_fox": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_frog": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz2gecko": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_goose": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz3gorilla": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_grasssnake": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_hedgehog": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_hippo": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_horse": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_hydra": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz2hyena": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz1lemming": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz3ladybird": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_lion": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_mandrill": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_mole": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_monkey": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz1moose": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_moth": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_mouse": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_newt": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz2ostrich": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz3owl": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz3peacock": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_parrot": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz1polarbear": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz1penguin": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_pig": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_pigeon": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_poisonfrog": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_pony": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_rabbit": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_raccoon": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz3rhino": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz1robin": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz2scarab": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_sheep": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_sheepshed": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz2scorpion": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz3smallbird": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_sparrow": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_spider": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_squirrel": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz3skunk": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_swan": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz3tiger": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz3turtle": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_unicorn": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz2vulture": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz3walrus": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz3warthog": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_wolf": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz1yeti": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_worm": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zz1yak": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_zebra": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_snail": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_helpermine": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:HouseBlock_helperhomeone": {
+   "instance": {
+    "simulation": 16712
+   }
+  },
+  "tip:FlowerHead_daisy": {
+   "instance": {
+    "simulation": 4136
+   }
+  },
+  "tip:FlowerHead_buttercup": {
+   "instance": {
+    "simulation": 3784
+   }
+  },
+  "tip:FlowerHead_bluebell": {
+   "instance": {
+    "simulation": 3712
+   }
+  },
+  "tip:FlowerHead_poppy": {
+   "instance": {
+    "simulation": 3236
+   }
+  },
+  "tip:FlowerHead_sunflower": {
+   "instance": {
+    "simulation": 4000
+   }
+  },
+  "tip:FlowerHead_tulip": {
+   "instance": {
+    "simulation": 3236
+   }
+  },
+  "tip:FlowerHead_snapdragon": {
+   "instance": {
+    "simulation": 3172
+   }
+  },
+  "tip:FlowerHead_birdofparadiseplant": {
+   "instance": {
+    "simulation": 3488
+   }
+  },
+  "tip:FlowerHead_orchid": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:FlowerHead_watercress": {
+   "instance": {
+    "simulation": 3744
+   }
+  },
+  "tip:FlowerHead_waterlily": {
+   "instance": {
+    "simulation": 3556
+   }
+  },
+  "tip:FlowerHead_bulrush": {
+   "instance": {
+    "simulation": 3360
+   }
+  },
+  "tip:FlowerHead_thistle": {
+   "instance": {
+    "simulation": 4464
+   }
+  },
+  "tip:FlowerHead_poisonivy": {
+   "instance": {
+    "simulation": 4004
+   }
+  },
+  "tip:FlowerHead_venusflytrap": {
+   "instance": {
+    "simulation": 3172
+   }
+  },
+  "tip:FlowerHead_zz1snowdrop": {
+   "instance": {
+    "simulation": 3232
+   }
+  },
+  "tip:FlowerHead_zz1fireweed": {
+   "instance": {
+    "simulation": 3736
+   }
+  },
+  "tip:FlowerHead_zz2cactus": {
+   "instance": {
+    "simulation": 3416
+   }
+  },
+  "tip:FlowerHead_zz3tigerlily": {
+   "instance": {
+    "simulation": 4568
+   }
+  },
+  "tip:FlowerHead_zz3hemlock": {
+   "instance": {
+    "simulation": 3684
+   }
+  },
+  "tip:FlowerHead_zz3rose": {
+   "instance": {
+    "simulation": 4448
+   }
+  },
+  "tip:FlowerHead_zz3dandelion": {
+   "instance": {
+    "simulation": 4048
+   }
+  },
+  "tip:FlowerHead_zz2pricklypear": {
+   "instance": {
+    "simulation": 3888
+   }
+  },
+  "tip:SlotMachine_generalstore": {
+   "instance": {
+    "simulation": 7296
+   }
+  },
+  "tip:Vegetable_carrot": {
+   "instance": {
+    "simulation": 5048
+   }
+  },
+  "tip:Vegetable_turnip": {
+   "instance": {
+    "simulation": 5368
+   }
+  },
+  "tip:Vegetable_zz3garlic": {
+   "instance": {
+    "simulation": 7408
+   }
+  },
+  "tip:Vegetable_pumpkin": {
+   "instance": {
+    "simulation": 4032
+   }
+  },
+  "tip:Vegetable_chilli": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Vegetable_zz3pea": {
+   "instance": {
+    "simulation": 4000
+   }
+  },
+  "tip:Vegetable_maize": {
+   "instance": {
+    "simulation": 3364
+   }
+  },
+  "tip:Vegetable_zz1radish": {
+   "instance": {
+    "simulation": 4792
+   }
+  },
+  "tip:Vegetable_zz2yam": {
+   "instance": {
+    "simulation": 3316
+   }
+  },
+  "tip:LifeSweet_ant": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_badger": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_bat": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_bear": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_beaver": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_bee": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_blackbutterfly": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_bluebottle": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_bluebutterfly": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_boomslang": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_brownbutterfly": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_bushbaby": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_buzzard": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_canary": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_cat": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_chameleon": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_chicken": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_cow": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_crocodile": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_crow": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_deer": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_dog": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_dragon": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_dragonfly": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_duck": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_eagle": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_elephant": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_firefly": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_firesalamander": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_flyingpig": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_fox": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_frog": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz2gecko": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_goose": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_grasssnake": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_greenbutterfly": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_hedgehog": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_hippo": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_horse": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_hydra": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_lion": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_mandrill": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_mole": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_monkey": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_moth": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_mouse": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_newt": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_orangebutterfly": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_parrot": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_pig": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_pigeon": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_poisonfrog": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_pinkbutterfly": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_pony": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_purplebutterfly": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_rabbit": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_raccoon": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_redbutterfly": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_sheep": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_sparrow": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_spider": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_squirrel": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_swan": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_unicorn": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_whitebutterfly": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_wolf": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_worm": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_yellowbutterfly": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zebra": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_snail": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz1lemming": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz1moose": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz1polarbear": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz1penguin": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz1robin": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz1yeti": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz1yak": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz2camel": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz2hyena": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz2ostrich": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz2scorpion": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz2scarab": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz2vulture": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz3armadillo": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz3crab": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz3gorilla": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz3ladybird": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz3owl": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz3peacock": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz3rhino": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz3skunk": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz3smallbird": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz3tiger": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz3turtle": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz3walrus": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz3warthog": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:LifeSweet_zz3dinosaur": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:ShopKeeper_shopkeeper": {
+   "instance": {
+    "simulation": 14992
+   }
+  },
+  "tip:ShopKeeper_postman": {
+   "instance": {
+    "simulation": 11632
+   }
+  },
+  "tip:ShopKeeper_doctor": {
+   "instance": {
+    "simulation": 10752
+   }
+  },
+  "tip:ShopKeeper_innkeeper": {
+   "instance": {
+    "simulation": 7984
+   }
+  },
+  "tip:ShopKeeper_builder": {
+   "instance": {
+    "simulation": 21112
+   }
+  },
+  "tip:ShopKeeper_petshopowner": {
+   "instance": {
+    "simulation": 55064
+   }
+  },
+  "tip:ShopKeeper_trader": {
+   "instance": {
+    "simulation": 55064
+   }
+  },
+  "tip:ShopKeeper_tinker": {
+   "instance": {
+    "simulation": 9512
+   }
+  },
+  "tip:ShopKeeper_hunter": {
+   "instance": {
+    "simulation": 19536
+   }
+  },
+  "tip:ShopKeeper_langston": {
+   "instance": {
+    "simulation": 14648
+   }
+  },
+  "tip:Fertiliser_red": {
+   "instance": {
+    "simulation": 3768
+   }
+  },
+  "tip:Fertiliser_yellow": {
+   "instance": {
+    "simulation": 3768
+   }
+  },
+  "tip:Fertiliser_blue": {
+   "instance": {
+    "simulation": 3768
+   }
+  },
+  "tip:Fertiliser_green": {
+   "instance": {
+    "simulation": 3768
+   }
+  },
+  "tip:Fertiliser_purple": {
+   "instance": {
+    "simulation": 3768
+   }
+  },
+  "tip:Fertiliser_orange": {
+   "instance": {
+    "simulation": 3768
+   }
+  },
+  "tip:Fertiliser_brown": {
+   "instance": {
+    "simulation": 3768
+   }
+  },
+  "tip:Fertiliser_crocodiletears": {
+   "instance": {
+    "simulation": 3768
+   }
+  },
+  "tip:Fertiliser_beggarsmix": {
+   "instance": {
+    "simulation": 3768
+   }
+  },
+  "tip:Fertiliser_10": {
+   "instance": {
+    "simulation": 3768
+   }
+  },
+  "tip:Contract_waterer": {
+   "instance": {
+    "simulation": 4672
+   }
+  },
+  "tip:Contract_weeder": {
+   "instance": {
+    "simulation": 4672
+   }
+  },
+  "tip:Contract_groundskeeper": {
+   "instance": {
+    "simulation": 4880
+   }
+  },
+  "tip:Contract_harvester": {
+   "instance": {
+    "simulation": 4672
+   }
+  },
+  "tip:Contract_miner": {
+   "instance": {
+    "simulation": 4672
+   }
+  },
+  "tip:Contract_groundskeepernight": {
+   "instance": {
+    "simulation": 4672
+   }
+  },
+  "tip:FertiliserPile_red": {
+   "instance": {
+    "simulation": 3108
+   }
+  },
+  "tip:FertiliserPile_yellow": {
+   "instance": {
+    "simulation": 3108
+   }
+  },
+  "tip:FertiliserPile_blue": {
+   "instance": {
+    "simulation": 3108
+   }
+  },
+  "tip:FertiliserPile_green": {
+   "instance": {
+    "simulation": 3108
+   }
+  },
+  "tip:FertiliserPile_purple": {
+   "instance": {
+    "simulation": 3108
+   }
+  },
+  "tip:FertiliserPile_orange": {
+   "instance": {
+    "simulation": 3108
+   }
+  },
+  "tip:FertiliserPile_brown": {
+   "instance": {
+    "simulation": 3108
+   }
+  },
+  "tip:FertiliserPile_crocodiletears": {
+   "instance": {
+    "simulation": 3108
+   }
+  },
+  "tip:FertiliserPile_beggarsmix": {
+   "instance": {
+    "simulation": 3108
+   }
+  },
+  "tip:Journal_default": {
+   "instance": {
+    "simulation": 7032
+   }
+  },
+  "tip:Accessory_afro": {
+   "instance": {
+    "simulation": 5148
+   }
+  },
+  "tip:Accessory_backpack": {
+   "instance": {
+    "simulation": 3304
+   }
+  },
+  "tip:Accessory_sharktoothnecklace": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_sunglasses": {
+   "instance": {
+    "simulation": 3108
+   }
+  },
+  "tip:Accessory_trilby": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_deerStalker": {
+   "instance": {
+    "simulation": 3256
+   }
+  },
+  "tip:Accessory_aztecbracelet": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_furboots": {
+   "instance": {
+    "simulation": 4956
+   }
+  },
+  "tip:Accessory_corkedhat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_egyptianheaddress": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_teeth": {
+   "instance": {
+    "simulation": 3368
+   }
+  },
+  "tip:Accessory_cavemanwig": {
+   "instance": {
+    "simulation": 5368
+   }
+  },
+  "tip:Accessory_cowboyhat": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_sombrero": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_vikinghelm": {
+   "instance": {
+    "simulation": 3488
+   }
+  },
+  "tip:Accessory_mohawk": {
+   "instance": {
+    "simulation": 5060
+   }
+  },
+  "tip:Accessory_beaniehat": {
+   "instance": {
+    "simulation": 3688
+   }
+  },
+  "tip:Accessory_blondwig": {
+   "instance": {
+    "simulation": 5084
+   }
+  },
+  "tip:Accessory_minershelmet": {
+   "instance": {
+    "simulation": 3648
+   }
+  },
+  "tip:Accessory_gasmask": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_partyhorns": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_kazooieslippers": {
+   "instance": {
+    "simulation": 3304
+   }
+  },
+  "tip:Accessory_bushyeyebrows": {
+   "instance": {
+    "simulation": 5148
+   }
+  },
+  "tip:Accessory_spurs": {
+   "instance": {
+    "simulation": 3744
+   }
+  },
+  "tip:Accessory_costumebathero": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_schoolcap": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_baseballcap": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_saddle": {
+   "instance": {
+    "simulation": 3216
+   }
+  },
+  "tip:Accessory_tiara": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_neattache": {
+   "instance": {
+    "simulation": 5148
+   }
+  },
+  "tip:Accessory_collar": {
+   "instance": {
+    "simulation": 3328
+   }
+  },
+  "tip:Accessory_glasses": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_camera": {
+   "instance": {
+    "simulation": 3216
+   }
+  },
+  "tip:Accessory_goldteeth": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_bow": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_fez": {
+   "instance": {
+    "simulation": 3168
+   }
+  },
+  "tip:Accessory_rosette": {
+   "instance": {
+    "simulation": 3856
+   }
+  },
+  "tip:Accessory_diamondchoker": {
+   "instance": {
+    "simulation": 3096
+   }
+  },
+  "tip:Accessory_eyepatch": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_tapshoes": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_balletshoes": {
+   "instance": {
+    "simulation": 4752
+   }
+  },
+  "tip:Accessory_crown": {
+   "instance": {
+    "simulation": 6016
+   }
+  },
+  "tip:Accessory_french": {
+   "instance": {
+    "simulation": 5148
+   }
+  },
+  "tip:Accessory_americanfootballhelmet": {
+   "instance": {
+    "simulation": 3560
+   }
+  },
+  "tip:Accessory_armsweetbands": {
+   "instance": {
+    "simulation": 3108
+   }
+  },
+  "tip:Accessory_bangle": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_beads": {
+   "instance": {
+    "simulation": 5552
+   }
+  },
+  "tip:Accessory_policebadge": {
+   "instance": {
+    "simulation": 3192
+   }
+  },
+  "tip:Accessory_bowtie": {
+   "instance": {
+    "simulation": 3232
+   }
+  },
+  "tip:Accessory_bracelet": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_broach": {
+   "instance": {
+    "simulation": 3736
+   }
+  },
+  "tip:Accessory_bunnyear": {
+   "instance": {
+    "simulation": 5496
+   }
+  },
+  "tip:Accessory_bushy": {
+   "instance": {
+    "simulation": 5148
+   }
+  },
+  "tip:Accessory_chefhat": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_colonel": {
+   "instance": {
+    "simulation": 5148
+   }
+  },
+  "tip:Accessory_cowboyboots": {
+   "instance": {
+    "simulation": 3488
+   }
+  },
+  "tip:Accessory_danglyearrings": {
+   "instance": {
+    "simulation": 3160
+   }
+  },
+  "tip:Accessory_diamondnecklace": {
+   "instance": {
+    "simulation": 3232
+   }
+  },
+  "tip:Accessory_workboots": {
+   "instance": {
+    "simulation": 4024
+   }
+  },
+  "tip:Accessory_pegasuswings": {
+   "instance": {
+    "simulation": 3984
+   }
+  },
+  "tip:Accessory_earingheart": {
+   "instance": {
+    "simulation": 3536
+   }
+  },
+  "tip:Accessory_earingseashell": {
+   "instance": {
+    "simulation": 3648
+   }
+  },
+  "tip:Accessory_earringsdiamond": {
+   "instance": {
+    "simulation": 3232
+   }
+  },
+  "tip:Accessory_silvermedal": {
+   "instance": {
+    "simulation": 3216
+   }
+  },
+  "tip:Accessory_fakelips": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_falsenose": {
+   "instance": {
+    "simulation": 5944
+   }
+  },
+  "tip:Accessory_falseteeth": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_goldmedal": {
+   "instance": {
+    "simulation": 3216
+   }
+  },
+  "tip:Accessory_footballboots": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_furhat": {
+   "instance": {
+    "simulation": 5616
+   }
+  },
+  "tip:Accessory_glowsticknecklace": {
+   "instance": {
+    "simulation": 3680
+   }
+  },
+  "tip:Accessory_pendantnecklace": {
+   "instance": {
+    "simulation": 3512
+   }
+  },
+  "tip:Accessory_halo": {
+   "instance": {
+    "simulation": 5224
+   }
+  },
+  "tip:Accessory_hardhat": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_headsweetbands": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_wellies": {
+   "instance": {
+    "simulation": 3744
+   }
+  },
+  "tip:Accessory_bronzemedal": {
+   "instance": {
+    "simulation": 3216
+   }
+  },
+  "tip:Accessory_medallion": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_babysbib": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_monocle": {
+   "instance": {
+    "simulation": 4696
+   }
+  },
+  "tip:Accessory_moonboots": {
+   "instance": {
+    "simulation": 3280
+   }
+  },
+  "tip:Accessory_neckbolt": {
+   "instance": {
+    "simulation": 3160
+   }
+  },
+  "tip:Accessory_nosering": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_panama": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_rotarywatch": {
+   "instance": {
+    "simulation": 3216
+   }
+  },
+  "tip:Accessory_pearlnecklace": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_digitalwatch": {
+   "instance": {
+    "simulation": 3216
+   }
+  },
+  "tip:Accessory_piratehat": {
+   "instance": {
+    "simulation": 3368
+   }
+  },
+  "tip:Accessory_policehat": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_policehelm": {
+   "instance": {
+    "simulation": 3416
+   }
+  },
+  "tip:Accessory_readingglasses": {
+   "instance": {
+    "simulation": 3108
+   }
+  },
+  "tip:Accessory_rednose": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_robbersmask": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_safetygoggles": {
+   "instance": {
+    "simulation": 3280
+   }
+  },
+  "tip:Accessory_santahat": {
+   "instance": {
+    "simulation": 5528
+   }
+  },
+  "tip:Accessory_scarf": {
+   "instance": {
+    "simulation": 4656
+   }
+  },
+  "tip:Accessory_seashellnecklace": {
+   "instance": {
+    "simulation": 3880
+   }
+  },
+  "tip:Accessory_slippers": {
+   "instance": {
+    "simulation": 5696
+   }
+  },
+  "tip:Accessory_snowshoe": {
+   "instance": {
+    "simulation": 3392
+   }
+  },
+  "tip:Accessory_swimminggoggles": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_thin": {
+   "instance": {
+    "simulation": 5148
+   }
+  },
+  "tip:Accessory_tie": {
+   "instance": {
+    "simulation": 4720
+   }
+  },
+  "tip:Accessory_tophat": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_trainers": {
+   "instance": {
+    "simulation": 3392
+   }
+  },
+  "tip:Accessory_dummynecklace": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_dastardosscarf": {
+   "instance": {
+    "simulation": 5232
+   }
+  },
+  "tip:Accessory_bell": {
+   "instance": {
+    "simulation": 3944
+   }
+  },
+  "tip:Accessory_bonnet": {
+   "instance": {
+    "simulation": 5952
+   }
+  },
+  "tip:Accessory_beekeepershat": {
+   "instance": {
+    "simulation": 3108
+   }
+  },
+  "tip:Accessory_buttercup": {
+   "instance": {
+    "simulation": 3440
+   }
+  },
+  "tip:Accessory_daisy": {
+   "instance": {
+    "simulation": 3712
+   }
+  },
+  "tip:Accessory_earingbghoopgold": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_earingbghoopsilver": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_earingspendant": {
+   "instance": {
+    "simulation": 3392
+   }
+  },
+  "tip:Accessory_pearlbracelet": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_poppy": {
+   "instance": {
+    "simulation": 3208
+   }
+  },
+  "tip:Accessory_dogtags": {
+   "instance": {
+    "simulation": 3352
+   }
+  },
+  "tip:Accessory_sunflower": {
+   "instance": {
+    "simulation": 3552
+   }
+  },
+  "tip:Accessory_trafficcone": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_okeeyeballssprings": {
+   "instance": {
+    "simulation": 3480
+   }
+  },
+  "tip:Accessory_chainnecklace": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_chefhat2": {
+   "instance": {
+    "simulation": 3044
+   }
+  },
+  "tip:Accessory_tailbow": {
+   "instance": {
+    "simulation": 4400
+   }
+  },
+  "tip:Accessory_utilitybelt": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_fruithat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_mrpantshat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_sailorhat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_conkerhat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_velawig": {
+   "instance": {
+    "simulation": 6568
+   }
+  },
+  "tip:Accessory_junohelmet": {
+   "instance": {
+    "simulation": 3192
+   }
+  },
+  "tip:Accessory_gruntyhat": {
+   "instance": {
+    "simulation": 3192
+   }
+  },
+  "tip:Accessory_jamjarhat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_binnershat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_princesshat": {
+   "instance": {
+    "simulation": 7824
+   }
+  },
+  "tip:Accessory_vonghoulhat": {
+   "instance": {
+    "simulation": 3424
+   }
+  },
+  "tip:Accessory_sabremanhat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_orthohat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_knighthat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_headphones": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_jiggyearrings": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_lupusears": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_discoshades": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_flyinggoggles": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_jamjarsunglasses": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_romanticflower": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_battletoadbracelets": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_handcuffs": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_sheriffbadge": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_clockworkkey": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_sharkfin": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_flamencoshoes": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_ashslippers": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_egyptiannecklace": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_stethoscope": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_starearrings": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_earmuffs": {
+   "instance": {
+    "simulation": 5432
+   }
+  },
+  "tip:Accessory_cloverearrings": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_masquerademask": {
+   "instance": {
+    "simulation": 3512
+   }
+  },
+  "tip:Accessory_ridinghat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_camouflagecap": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_pearlykingshat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_unicornhorn": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_firemanshat": {
+   "instance": {
+    "simulation": 3592
+   }
+  },
+  "tip:Accessory_nurseshat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_indiannecklace": {
+   "instance": {
+    "simulation": 3224
+   }
+  },
+  "tip:Accessory_japanesewig": {
+   "instance": {
+    "simulation": 6088
+   }
+  },
+  "tip:Accessory_chinesehat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_russianhat": {
+   "instance": {
+    "simulation": 5840
+   }
+  },
+  "tip:Accessory_vampireteeth": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_turkishslippers": {
+   "instance": {
+    "simulation": 5744
+   }
+  },
+  "tip:Accessory_bullfightershat": {
+   "instance": {
+    "simulation": 6040
+   }
+  },
+  "tip:Accessory_laurelwreath": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_clogs": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_germanhat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_safarihat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_beret": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_beefeatershat": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_flowergarland": {
+   "instance": {
+    "simulation": 3376
+   }
+  },
+  "tip:Accessory_mountiehat": {
+   "instance": {
+    "simulation": 3648
+   }
+  },
+  "tip:Accessory_tribalmask": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_libertycrown": {
+   "instance": {
+    "simulation": 2980
+   }
+  },
+  "tip:Accessory_jokdurihat": {
+   "instance": {
+    "simulation": 3584
+   }
+  },
+  "tip:ZZBag_seed": {
+   "instance": {
+    "simulation": 3640
+   }
+  },
+  "tip:ZZBag_fertiliser": {
+   "instance": {
+    "simulation": 3768
+   }
+  },
+  "tip:ZZBag_bait": {
+   "instance": {
+    "simulation": 3640
+   }
+  },
+  "tip:ZZBouncerBoard_main": {
+   "instance": {
+    "simulation": 9568
+   }
+  },
+  "tip:ZZSignpost_main": {
+   "instance": {
+    "simulation": 3616
+   }
+  },
+  "tip:ZZSignpost_arctic": {
+   "instance": {
+    "simulation": 4032
+   }
+  },
+  "tip:ZZSignpost_desert": {
+   "instance": {
+    "simulation": 3784
+   }
+  },
+  "tip:ZZSignpost_offlinegarden": {
+   "instance": {
+    "simulation": 4712
+   }
+  },
+  "tip:ZZSignpost_tutorial": {
+   "instance": {
+    "simulation": 4712
+   }
+  },
+  "tip:ZZSignpost_safetyvideo": {
+   "instance": {
+    "simulation": 4712
+   }
+  },
+  "tip:ZZSignpost_livegarden": {
+   "instance": {
+    "simulation": 4712
+   }
+  },
+  "tip:ZZSignpost_systemlinkgarden": {
+   "instance": {
+    "simulation": 4712
+   }
+  },
+  "tip:ZZSignpost_playerstatus": {
+   "instance": {
+    "simulation": 4712
+   }
+  },
+  "tip:ZZSignpost_justforfun": {
+   "instance": {
+    "simulation": 4712
+   }
+  },
+  "tip:ZZSignpost_credits": {
+   "instance": {
+    "simulation": 4712
+   }
+  },
+  "tip:ZZTrap_home": {
+   "instance": {
+    "simulation": 7080
+   }
+  },
+  "tip:ZZTrap_business": {
+   "instance": {
+    "simulation": 6696
+   }
+  },
+  "tip:ZZTrap_ultimate": {
+   "instance": {
+    "simulation": 8000
+   }
+  },
+  "tip:ZZTrickStick_trickstick1": {
+   "instance": {
+    "simulation": 5944
+   }
+  },
+  "tip:ZZTrickStick_trickstick2": {
+   "instance": {
+    "simulation": 6744
+   }
+  },
+  "tip:ZZTrickStick_trickstick3": {
+   "instance": {
+    "simulation": 6848
+   }
+  },
+  "tip:ZZTrickStick_trickstick4": {
+   "instance": {
+    "simulation": 7560
+   }
+  },
+  "tip:ZZTrickStick_wand": {
+   "instance": {
+    "simulation": 3496
+   }
+  },
+  "tip:ZZTrickStick_crowbar": {
+   "instance": {
+    "simulation": 3560
+   }
+  },
+  "tip:ZZTrickStick_fish": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:ZZTrickStick_mankystick": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:ZZTrickStick_pixiewand": {
+   "instance": {
+    "simulation": 3536
+   }
+  },
+  "tip:ZZTrickStick_rollingpin": {
+   "instance": {
+    "simulation": 3124
+   }
+  },
+  "tip:ZZTrickStick_sausage": {
+   "instance": {
+    "simulation": 3640
+   }
+  },
+  "tip:ZZTrickStick_spatular": {
+   "instance": {
+    "simulation": 3792
+   }
+  },
+  "tip:ZZStore_main": {
+   "instance": {
+    "simulation": 5920
+   }
+  },
+  "tip:ZZToy_steamtrain": {
+   "instance": {
+    "simulation": 4432
+   }
+  },
+  "tip:ZZToy_station": {
+   "instance": {
+    "simulation": 4928
+   }
+  },
+  "tip:ZZToy_stopsign": {
+   "instance": {
+    "simulation": 3920
+   }
+  },
+  "tip:ZZToy_train2": {
+   "instance": {
+    "simulation": 4624
+   }
+  },
+  "tip:ZZToy_tank": {
+   "instance": {
+    "simulation": 6864
+   }
+  },
+  "tip:ZZToy_bulldozer": {
+   "instance": {
+    "simulation": 5520
+   }
+  },
+  "tip:ZZToy_sportscar": {
+   "instance": {
+    "simulation": 4608
+   }
+  },
+  "tip:ZZToy_dragster": {
+   "instance": {
+    "simulation": 4552
+   }
+  },
+  "tip:ZZToy_milkfloat": {
+   "instance": {
+    "simulation": 4872
+   }
+  },
+  "tip:ZZToy_sweettrain": {
+   "instance": {
+    "simulation": 5544
+   }
+  },
+  "tip:ZZToy_ghosttrain": {
+   "instance": {
+    "simulation": 4816
+   }
+  },
+  "tip:ZZToy_plane": {
+   "instance": {
+    "simulation": 4360
+   }
+  },
+  "tip:ZZToy_indconveyer": {
+   "instance": {
+    "simulation": 11560
+   }
+  },
+  "tip:ZZToy_sparocket": {
+   "instance": {
+    "simulation": 5600
+   }
+  },
+  "tip:ZZToy_advsign": {
+   "instance": {
+    "simulation": 6304
+   }
+  },
+  "tip:ZZToy_pirclock": {
+   "instance": {
+    "simulation": 9400
+   }
+  },
+  "tip:ZZToy_spocoffin": {
+   "instance": {
+    "simulation": 4544
+   }
+  },
+  "tip:ZZToy_fascamera": {
+   "instance": {
+    "simulation": 7344
+   }
+  },
+  "tip:ZZToy_origong": {
+   "instance": {
+    "simulation": 6208
+   }
+  },
+  "tip:ZZToy_muspiano": {
+   "instance": {
+    "simulation": 5384
+   }
+  },
+  "tip:ZZToy_mustrumpet": {
+   "instance": {
+    "simulation": 4352
+   }
+  },
+  "tip:ZZToy_muskettle": {
+   "instance": {
+    "simulation": 4184
+   }
+  },
+  "tip:ZZToy_minecart": {
+   "instance": {
+    "simulation": 5256
+   }
+  }
+ },
+ "adjust": {}
+}

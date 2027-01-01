@@ -1,0 +1,24 @@
+# story_return: back from the Desert, from story_catch: the Desert's signpost (tag 2167, held by the cursor test option,
+# which now works in sub gardens) offers "Return to Central Garden" (A), and its pip asks "Do you want to follow this
+# signpost back to the Central Garden?" (A on Follow signpost, the focused choice, once: more A presses can answer it
+# again in the garden's signpost pip). The central garden loads, the Post Office's Fannie Franker introduces herself and
+# a Mothdrop's first sighting plays (both pips closed by story_viewreqs' always step).
+include story_catch.txt
+wait not scene:remotecamera/60     # the tutorial's zoom to the Desert's signpost
+option --cursor-to 0-60:2167       # the Desert's signpost back to the central garden, held there while the route presses
+wait text:Return to Central Garden/30
++0.5:a
+wait text:Follow signpost/20       # "Do you want to follow this signpost back to the Central Garden?"
+wait seconds:1
++0.5:a                             # Follow signpost
+wait not text:Follow signpost/20
+option --cursor-to 0:2167          # the hold let go
+wait not scene:loadingborder/180   # the central garden loaded
+wait text:Postal Services/60       # Fannie Franker's pip: "Yoo-hoo! Pinata Island's Magnificent Postal Services..."
+wait not scene:Ingame_Pip/60
+wait seconds:20                    # a first sighting (a Mothdrop at night) may follow
+wait not scene:Ingame_Pip/60
+wait not scene:remotecamera/60
+option --cursor-at 0:0:-8           # the cursor off the garden's Desert signpost (over it X is not the menu) onto the lawn
+wait seconds:3
+shot returned

@@ -1,0 +1,14 @@
+# info_card: a resident's info card on its Basic Info page (docs/native_routes.md), from the playtest's garden (tag 65, a
+# Bispotti, lives there) as load_garden's.
+include load_garden.txt
+option --cursor-to 0-60:65       # the cursor held on the resident
+wait text:Information/60         # the cursor's prompts over it
++0.5:y
+wait scene:avatar_info
+wait seconds:1
+shot card
++0.5:dpad_down
+wait text:Rename                 # the Basic Info page
+wait seconds:1
+shot basic_info
+quit

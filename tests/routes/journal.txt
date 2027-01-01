@@ -1,0 +1,23 @@
+# journal: the journal's Garden Space page, its index, its Encyclopedia and its Resident Pinatas (docs/native_routes.md),
+# from a new garden as new_garden's. --budget-journal opens it on the Garden Space page. The index's Player Log leaf is
+# empty until the log has an entry, so the route keeps to leaves a new garden always has.
+include new_garden.txt
+option --budget-journal 0
+wait text:View Surface Info/120  # the Garden Space page
+wait seconds:1
+shot garden_space
+wait focus:Encyclopedia/60 pressing x every 3   # the index, which takes X only once the page has settled
+wait seconds:1
+shot index
+wait not focus:Encyclopedia/30 pressing a every 3   # opened (A taken once the menu has settled)
+wait seconds:2
+list
+shot encyclopedia
++0.5:b
+wait focus:Encyclopedia/30 pressing x every 3
+wait focus:Resident Pi/20 pressing lstick_down+lstick_right/0.8 every 2
+wait not focus:Resident Pi/30 pressing a every 3   # opened (A taken once the menu has settled)
+wait seconds:2
+list
+shot residents
+quit

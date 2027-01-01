@@ -1,0 +1,30 @@
+# settings_refs: the settings comparison's reference pictures (game/settings/settings_refs.h, docs/native_settings.md),
+# from the playtest's garden as load_garden's. Run it hidden at 1920x1080 from a folder of its own; the pictures go to
+# its refs folder, to be copied into data/settings_refs. The game is paused on its ring while they are taken, so
+# each option's values show the same moment (the capture holds Screen Effects off, whose blur the pause draws).
+include load_garden.txt
+
+# A wide view of the garden: the grass, the shadows, the far models and pinatas, the sky and the edges.
+wait seconds:3
++0.5:start
+wait seconds:2
+option --settings-refs refs|grass_layers,shadow_resolution,lod_distance,fur_lod_distance,bloom,depth_of_field,anti_aliasing,renderer
+wait seconds:60
++0.5:start
+wait seconds:2
+
+# Close on a furry pinata: a Squazzil (the squirrel, tag 114, its tail all fur) brought in as a resident, the cursor
+# held on it, the camera lowered: the fur's layers and its physics.
+always text:Done pressing a every 1   # Leafos's pop up about the new pinata, and any after it
+option --spawn-pinata squirrel:0:resident
+wait seconds:30
+option --cursor-to 0-60:114
+wait seconds:6
++0.5:wheel=8
+wait seconds:2
++0.5:start
+wait seconds:2
+option --settings-refs refs|fur_layers,fur_style,fur_physics
+wait seconds:20
+shot close
+quit

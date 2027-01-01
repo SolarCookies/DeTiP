@@ -1,0 +1,30 @@
+# sl_rejoin: join the first System Link garden, leave it through the star menu's save and quit leaf (the confirmation's
+# Yes), then search and join again; then stays (docs/native_online.md, Round 8).
+include sl_join.txt
+wait seconds:20
+shot joined1
++0.5:start
+wait focus:leafbutton_1/20
+wait focus:leafbutton_5/20 pressing lstick_down+lstick_left/0.8 every 2   # save and return to the Title Screen
+wait seconds:1
+shot quitleaf
++0.5:a
+wait seconds:3
+wait text:Play a Garden/300 pressing a every 3   # Yes to "Are you sure you want to save and quit?", then the title
+wait seconds:1
+wait text:over System Link/30 pressing lstick_right/0.8 every 2.5
++1:a
+wait text:System Link Menu/30
+wait seconds:1
++0.5:lstick_down/0.8
+wait text:Search for Games/10
++1:a
+wait text:New Gardener/120 pressing x every 6
+wait seconds:1
+shot search2
++0.5:a
+wait garden/240
+wait not scene:loadingborder/120
+wait seconds:2
+shot rejoined
+wait seconds:600

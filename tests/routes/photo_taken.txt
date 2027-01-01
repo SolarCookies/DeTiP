@@ -1,0 +1,17 @@
+# photo_taken: a photo taken with the camera from the star menu's Camera leaf in a saved garden, the camera put away
+# again (docs/native_routes.md), from a saved garden as load_garden's. Only pad presses, so a recording of it replays.
+include load_garden.txt
+wait focus:Shovel/240 pressing x every 4   # the star menu, on its first leaf (X waits out any video)
++0.5:lstick_down+lstick_left/0.8
+wait focus:Camera
++1:a
+wait text:Take Photo/60          # the camera's prompts
++1:a                             # the shutter
+wait text:Use Camera/60          # the slideshow with the new photo
+wait seconds:1
+shot slideshow
++0.5:b
+wait text:My Photos/30           # the camera's prompts again
++0.5:b
+wait not text:My Photos/30 pressing b every 3
+wait seconds:2

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Android app (docs/native_android.md). cmake/android_apk_build.cmake fills in the package's name, version and SDK levels. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.detip.game">
+
+    <uses-feature android:name="android.hardware.vulkan.version" android:version="0x401000" android:required="true" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.gamepad" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- System Link finds games with broadcasts, which a phone's Wi-Fi leaves out unless asked (DetipActivity.java). -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- For the saves in games/DeTiP, which stay when the app is uninstalled; the player is asked (DetipActivity.java). The second is Android 10's. -->
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
+
+    <application android:label="@string/app_name" android:icon="@mipmap/icon" android:theme="@style/Game" android:appCategory="game" android:isGame="true" android:allowBackup="false" android:requestLegacyExternalStorage="true" android:hardwareAccelerated="true" android:extractNativeLibs="false" android:enableOnBackInvokedCallback="false">
+        <!-- Every change of the screen or the devices is the program's to handle: none of them starts it again. -->
+        <activity android:name="com.detip.game.DetipActivity" android:exported="true" android:launchMode="singleInstance" android:alwaysRetainTaskState="true" android:screenOrientation="sensorLandscape" android:preferMinimalPostProcessing="true" android:configChanges="layoutDirection|locale|grammaticalGender|fontScale|fontWeightAdjustment|orientation|uiMode|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation|density">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,75 @@
+# journal_entries: Encyclopedia entries that are not pinatas: a tool, a plant and a character (docs/native_journal.md),
+# from a saved garden as load_garden's, such as a copy of the playtest's.
+include journal_open.txt
+wait focus:Encyclopedia/30
++1:a
+wait focus:Pi?ata/30             # the Encyclopedia's ring
+wait seconds:1
+shot encyclopedia_ring
++0.5:lstick_left/0.8             # Tools
+wait focus:leafbutton_3/10
++1:a
+wait focus:leafbutton/30         # the tools' ring
+wait seconds:1
+list
+shot tools_ring
++0.5:lstick_up/0.8               # the Shovel
+wait focus:leafbutton_1/10
++1:a
+wait not focus:leafbutton/30
+wait seconds:2
+list
+shot shovel_list
++0.5:a
+wait seconds:4
+list
+shot shovel_entry
++0.5:x
+wait focus:leafbutton/30 pressing x every 3
++0.5:lstick_up/0.8
+wait focus:Encyclopedia/10
++1:a
+wait focus:Pi?ata/30
++0.5:lstick_down/0.8             # Plants
+wait focus:leafbutton_6/10
++1:a
+wait focus:leafbutton/30
+wait seconds:1
+list
+shot plants_ring
++0.5:lstick_up/0.8               # Flowers
+wait focus:leafbutton_1/10
++1:a
+wait not focus:leafbutton/30
+wait seconds:2
+list
+shot flowers_list
++0.5:a
+wait seconds:4
+list
+shot flower_entry
++0.5:x
+wait focus:leafbutton/30 pressing x every 3
++0.5:lstick_up/0.8
+wait focus:Encyclopedia/10
++1:a
+wait focus:Pi?ata/30
++0.5:lstick_right/0.8            # Characters
+wait focus:leafbutton_4/10
++1:a
+wait focus:leafbutton/30
+wait seconds:1
+list
+shot characters_ring
++0.5:lstick_right/0.8            # Service Providers
+wait focus:leafbutton_4/10
++1:a
+wait not focus:leafbutton/30
+wait seconds:2
+list
+shot characters_list
++0.5:a
+wait seconds:4
+list
+shot character_entry
+quit

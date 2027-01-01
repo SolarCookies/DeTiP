@@ -1,0 +1,6 @@
+# story_reside: Warm Up's wait, from story_water: the seedling grows into the garden's third poppy and the Bispotti
+# moves in (about two minutes), and its residency brings the rename alert: "Press (D-pad down) to view the Alert".
+include story_water.txt
+wait text:view the Alert/420      # the Bispotti resident; the rename alert waits in the alerts bar
+wait seconds:1
+shot resided

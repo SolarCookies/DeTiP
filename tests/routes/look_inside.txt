@@ -1,0 +1,18 @@
+# look_inside: Look Inside on the Parmadillo house of a saved garden (tag 516), its bedroom, and back to the garden
+# (docs/native_routes.md). From sw/seed_h17 with sw/ini/r1.ini. The cursor is held on the house by --cursor-to with a
+# window from 0, so the route works the same with or without --record (docs/native_routes.md, Test options in a route).
+include load_garden.txt
+option --cursor-to 0-100000:516    # held on the house from here on
+wait text:Look Inside/30
++1:a
+wait scene:Ingame_HouseBorder/60
+wait seconds:4
+shot bedroom
+wait seconds:4
+shot bedroom2
++0:back                            # Return to Garden
+wait not scene:Ingame_HouseBorder/60
+wait garden
+wait seconds:3
+shot garden_after
+quit

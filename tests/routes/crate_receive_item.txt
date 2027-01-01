@@ -1,0 +1,63 @@
+# crate_receive_item: the playtest garden loaded signed in as the receiver (NetTestB), past the received crates check,
+# the post office's Received Crates opened, the friend's crate found (the fourth reel, one down: "NetTestA(n)"),
+# delivered, placed and unpacked (its item placed and the unpacking confirmed), with a census from the unpack on.
+include load_garden.txt
+wait seconds:315                 # past the received crates check, every 300 seconds of game time
+wait focus:Shovel/240 pressing x every 4
+wait focus:Village/20 pressing lstick_down/0.8 every 2
++1:a
+wait focus:Costolot
+wait focus:Post/20 pressing lstick_up+lstick_left/0.8 every 2
++1:a
+wait text:Received Crates/120
+wait seconds:2
++1:a
+wait text:Deliver This Crate/20
++1:lstick_right/0.4
+wait seconds:1
++1:lstick_right/0.4
+wait seconds:1
++1:lstick_right/0.4
+wait seconds:1
++1:lstick_down/0.4
+wait text:NetTestA/10
+list
+shot from_friend
++1:a
+wait text:Continue/20
++1:a
+wait text:Drop Crate/20
++1:a
+wait seconds:3
+list
+shot dropped
++1:back
+wait seconds:4
+list
+shot garden_crate
+wait text:Unpack/40 pressing back every 4
+shot before_unpack
+option --census 0,30,60,90,120
++1:y
+wait text:Crate Item/20
+wait seconds:2
+list
+shot unpacking
+wait seconds:4
++0.5:lstick_down/1.2             # the unpacked pinata, carried on the cursor, taken away from the crate
+wait seconds:2
+list
+shot carried
++0.5:a                           # dropped in the garden
+wait seconds:4
+list
+shot released
+wait text:Confirm/10
++1:y                             # Confirm Unpacking: what was unpacked goes to the garden
+wait seconds:8
+list
+shot unpacked
+wait seconds:30
+list
+shot later
+quit

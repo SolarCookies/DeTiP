@@ -1,0 +1,15 @@
+# settings_refs_cursor: Cursor Colour Glow's reference pictures (game/settings/settings_refs.h, docs/native_settings.md),
+# taken as settings_refs_night's and in the same place, with Cursor White Light off in the settings besides: the white
+# light covers most of the coloured glow.
+include load_garden.txt
+
+wait seconds:3
+option --garden-time 0:23
+option --cursor-to 1:2162
+wait seconds:12
++0.5:start
+wait seconds:2
+option --settings-refs refs|cursor_colour_glow
+wait seconds:10
+shot cursor
+quit

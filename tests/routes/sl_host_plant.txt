@@ -1,0 +1,35 @@
+# sl_host_plant: host a garden over System Link, give the joiner time to come in (about 50 to 130 seconds of the run),
+# then buy a seed at Costolot's and plant it; then stays. Needs unlock_shops = true (NETEXTRA, docs/native_online.md).
+include sl_host.txt
+wait seconds:150
+wait focus:Shovel/240 pressing x every 4   # the star menu, on its first leaf
+wait focus:Village/20 pressing lstick_down/0.8 every 2
++1:a
+wait focus:Costolot
++1:a
+wait text:Buy Items/240
+wait seconds:1
++1:a
+wait text:Shop Main Menu
++1:a
+wait not text:Shop Main Menu/20
+wait text:Seed/30                # the seed stock, on its first item
+wait seconds:1
+shot stock
++1:a
+wait text:Continue
++1:x
+wait not text:Continue
++1:back
+wait text:Plant Seed
+wait seconds:1
+shot placing
++0.5:a                           # planted
+wait seconds:2
++0.5:back                        # finish shopping: Costolot's checkout
+wait seconds:5
+shot checkout
+wait not scene:shop/120 pressing a every 3
+wait garden/120
+shot back
+wait seconds:600

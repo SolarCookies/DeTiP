@@ -1,0 +1,15 @@
+# load_garden: from the title to the first saved garden, played (docs/native_routes.md). The saves folder holds at least
+# one garden, such as a copy of the playtest's.
+wait text:Press START/240
+wait text:Play a Garden/120 pressing a every 3   # the title, then the auto save warning when the profile shows it
++1:a
+wait text:Garden Select Menu
++1:lstick_down/0.8
+wait text:Load Garden
++1:a                      # once the ring stopped turning
+wait text:Saved Gardens
++0.5:a
+wait garden
+wait not scene:loadingborder/120
+wait seconds:2
+shot garden

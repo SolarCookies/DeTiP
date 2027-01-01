@@ -1,0 +1,14 @@
+# romance: two residents of a species romancing, from the remote camera's view to the end (docs/native_routes.md). From
+# a saved garden as load_garden's that has room for two more Bispottis (species 19), such as the sweep's seed_h17 with
+# r1.ini.
+include load_garden.txt
+option --spawn-pinata 19:0:resident,19:3:resident
+option --romance 0:19            # started as soon as both can
+wait scene:remotecamera/240      # the romance's camera
+wait seconds:3
+shot romance
+wait not scene:remotecamera/300
+wait seconds:2
+list
+shot after
+quit

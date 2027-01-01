@@ -1,0 +1,20 @@
+# race_results: a race run to its results screen (docs/native_competitions.md), from the saves race.txt names. The
+# player's racer is left to stand, so it comes last.
+include load_garden.txt
+option --compete 0:65
+wait scene:competitionlobby/180
+wait focus:playerItem1
++0.5:dpad_right
+wait focus:playerPinata1
++0.5:dpad_right
+wait focus:playerCheck1
++0.5:a
+wait not scene:competitionlobby/120   # the race loads (the lobby's Ready! can come and go between two frames the route sees)
+wait seconds:5
+shot race_start
+wait seconds:10
+shot race_lap
+wait text:Competition Results/300
+wait seconds:2                   # the results list slides in under its title
+shot race_results
+quit

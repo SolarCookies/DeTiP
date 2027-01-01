@@ -1,0 +1,53 @@
+# story_pack: Warm Up's end, from story_rename: the tutorial's zoom to the challenge crate (tag 173, by the garden's
+# entrance), the crate selected and Pack chosen with Y, then the renamed resident Bispotti packed with A on "Pack
+# Item". Resident only: the nearest Bispotti to the crate is a visitor outside the garden. A second one may have moved
+# in, which is not at full Candiosity, so the route tries the other when Pack Item is not offered; and a Bispotti busy
+# celebrating its residency is not offered for a while. The crate leaves for the party, the challenge's award pip is
+# read, and the next challenge unlocks ("Press the Menu button").
+include story_rename.txt
+wait not scene:remotecamera/60    # the tutorial's zoom to the crate
+wait seconds:2
+option --cursor-to 0-60:173       # the challenge crate, held there while the route presses
+wait text:Pack ?/30               # "Press the (Pack) button"
++0.5:y
+wait text:Crate Count/20          # pack mode: "Crate Item: Pinata at full Candiosity", 0 of 1
+wait seconds:1
+option --cursor-to 0-90:65:resident
+wait seconds:6
+if text:Pack Item ? goto pack_renamed   # "Press the (Pack Item) button": the cursor is on the renamed Bispotti
+option --cursor-to 0-90:65:resident:other   # a second Bispotti may have moved in: the renamed one is the other
+wait seconds:6
+if text:Pack Item ? goto pack_renamed
+option --cursor-to 0-90:65:resident   # the residents move about and jump while they celebrate: try both again
+wait seconds:6
+if text:Pack Item ? goto pack_renamed
+option --cursor-to 0-90:65:resident:other
+wait seconds:6
+if text:Pack Item ? goto pack_renamed
+option --cursor-to 0-90:65:resident
+wait seconds:6
+if text:Pack Item ? goto pack_renamed
+option --cursor-to 0-90:65:resident:other
+wait seconds:6
+if text:Pack Item ? goto pack_renamed
+option --cursor-to 0-90:65:resident
+wait seconds:6
+if text:Pack Item ? goto pack_renamed
+option --cursor-to 0-90:65:resident:other
+wait seconds:6
+if text:Pack Item ? goto pack_renamed
+option --cursor-to 0-90:65:resident
+wait seconds:6
+if text:Pack Item ? goto pack_renamed
+option --cursor-to 0-90:65:resident:other
+wait seconds:6
+if text:Pack Item ? goto pack_renamed
+option --cursor-to 0-90:65:resident   # the only resident, busy for a while
+wait text:Pack Item ?/60
+label pack_renamed
+shot pack_item
+wait text:completed the first challenge/60 pressing a every 4   # packed and sent: the challenge's award pip
+option --cursor-to 0:65:resident  # the hold let go
+wait text:Menu ?/60               # the next challenge: "Press the (Menu) button"
+wait seconds:1
+shot warm_up_done

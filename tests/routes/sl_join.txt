@@ -1,0 +1,22 @@
+# sl_join: from the title into the first garden Search for Games lists over System Link (docs/native_online.md). The
+# saves folder starts empty and the settings skip the story's intro and turn System Link on (out/native/romance/netoff.sh
+# writes them). A host on sl_host.txt is in its garden by about 50 seconds; the joiner refreshes the list until it shows.
+wait text:Press START/240
+wait text:Save Game Profile/90 pressing a every 3
+wait text:Play a Garden/90 pressing a every 3
+wait seconds:1
+wait text:over System Link/30 pressing lstick_right/0.8 every 2.5   # the signpost past Play a Garden
++1:a
+wait text:System Link Menu/30
+wait seconds:1
++0.5:lstick_down/0.8
+wait text:Search for Games/10
++1:a
+wait text:New Gardener/120 pressing x every 6   # a found garden (Refresh until one shows)
+wait seconds:1
+shot search
++0.5:a
+wait garden/240
+wait not scene:loadingborder/120
+wait seconds:2
+shot garden

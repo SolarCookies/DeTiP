@@ -1,0 +1,88 @@
+# settings_refs_rays: the ray traced options' reference pictures (game/settings/settings_refs.h,
+# docs/native_settings.md), from the playtest's garden as load_garden's. Run it as settings_refs.txt is, with the
+# Renderer at Deferred and Ray Tracing on in its settings (the options light only then, and Ray Tracing holds from the
+# start) and the tools pimped (cheats.pimp_my_tools = true: the spade digs the reflections' pond); the pictures go to its
+# refs folder, to be copied into data/settings_refs.
+include load_garden.txt
+
+# A wide view of the garden by day: the shadows of the house, the plants and the fences on the lawn.
+wait seconds:3
++0.5:start
+wait seconds:2
+option --settings-refs refs|ray_shadows
+wait seconds:30
++0.5:start
+wait seconds:2
+
+# Close on a pinata standing on the lawn (a Squazzil brought in as a resident, the cursor held on it, the camera
+# lowered): the occlusion under it and round its feet.
+always text:Done pressing a every 1   # Leafos's pop up about the new pinata, and any after it
+option --spawn-pinata squirrel:0:resident
+wait seconds:30
+option --cursor-to 0-60:114
+wait seconds:6
++0.5:wheel=8
+wait seconds:2
++0.5:start
+wait seconds:2
+option --settings-refs refs|ray_occlusion
+wait seconds:30
+shot close
+
+# At night with a Sherbat brought in and the cursor held on it: its blue glow on the ground round it, and what the bounce
+# lights (docs/native_sdl_raytracing.md 13).
++0.5:start
+wait seconds:2
+option --garden-time 0:23
+option --spawn-pinata bat:0:resident
+wait seconds:25
+option --cursor-to 0-100000:6    # the cursor held on the Sherbat (tag 6)
+wait seconds:8
++0.5:start
+wait seconds:2
+option --settings-refs refs|ray_bounce
+wait seconds:30
+shot night
+
+# The lamps and the glowing things at night, traced (docs/native_sdl_raytracing.md 17): two lanterns, a jack o lantern
+# and the bat and crow totem heads placed in front of the ban board beside the Sherbat, the cursor held on the first
+# lantern.
++0.5:start
+wait seconds:2
+option --cursor-to 0-4:2162
+option --place-prop 3:730:-200:0,3:764:-260:40,4:692:-230:-40,4:860:-160:40,5:862:-170:-40
+wait seconds:12
+option --cursor-to 0-100000:730   # the cursor held on the lantern (tag 730)
+wait seconds:8
++0.5:start
+wait seconds:2
+option --settings-refs refs|ray_lights
+wait seconds:30
+shot lights
+
+# By day, a pond dug in the lawn (the spade's Dig Pond) and the camera low over it, the cursor at its far side: what the
+# water reflects, the pinatas and the garden round it (docs/native_sdl_raytracing.md 16).
++0.5:start
+wait seconds:2
+option --cursor-to 0:6               # the hold on the Sherbat let go
+option --garden-time 0:13
+option --tool 0:spade
+wait seconds:3
+option --cursor-at 0:4:-8
+wait seconds:2
++0.2:x
+wait seconds:4
++0.2:x
+wait seconds:4
+option --tool 0:cursor
+wait seconds:4
+option --cursor-at 0:4:-26
+wait seconds:3
++0.5:wheel=16
+wait seconds:3
++0.5:start
+wait seconds:2
+option --settings-refs refs|ray_reflections
+wait seconds:20
+shot pond
+quit

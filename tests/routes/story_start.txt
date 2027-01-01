@@ -1,0 +1,16 @@
+# story_start: from the title through a new garden's story intro movie and the garden's name to Leafos's first Pip, with
+# the story's intro on (skip_story_intro = false, no_cutscenes = false). The saves folder starts empty (no profile).
+wait text:Press START/240
+wait text:Save Game Profile/90 pressing a every 3   # the title takes a press only a while after it shows
+wait text:Play a Garden/90 pressing a every 3       # Yes to making a profile, then Done on the auto save warning
++0.5:a
+wait text:New Garden
++0.5:a
+wait keyboard/60                 # the garden's name, kept as it comes
++0.5:start
+wait not keyboard/30
+wait scene:attract/120           # the story's intro movie
+wait not scene:attract/300
+wait text:I'm Leafos/240         # Leafos's first Pip, once the garden is loaded
+wait seconds:1
+shot story_start

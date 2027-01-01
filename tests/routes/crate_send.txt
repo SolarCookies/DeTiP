@@ -1,0 +1,60 @@
+# crate_send: the playtest garden loaded signed in, a crate bought at the post office and placed, a resident (tag 65)
+# packed into it, and the crate sent to the friend NetTestB through the game's friends list.
+include load_garden.txt
+wait focus:Shovel/240 pressing x every 4
+wait focus:Village/20 pressing lstick_down/0.8 every 2
++1:a
+wait focus:Costolot
+wait focus:Post/20 pressing lstick_up+lstick_left/0.8 every 2
++1:a
+wait text:Received Crates/120
+wait seconds:2
++1:lstick_right/0.5
+wait text:Buy a Crate/10
++1:a
+wait text:Continue/20
++1:x
+wait not text:Continue
+wait text:Place Item/20
++0.5:a
+wait seconds:2
++0.5:back
+wait seconds:4
+list
+shot checkout
+wait text:Pack/30
+wait seconds:2
+shot placed
++1:y
+wait text:Select an item/20
+option --cursor-to 0-1:65
+wait seconds:2
++0.5:a
+wait seconds:2
+list
+shot marked
++1:y
+wait seconds:4
+list
+shot send_menu
++1:lstick_down/0.5
+wait seconds:2
+list
+shot send_menu_down
++1:y
+wait seconds:3
+list
+shot gamercard
++1:b
+wait seconds:2
+list
+shot gamercard_closed
++1:a
+wait seconds:3
+list
+shot confirm
++1:a
+wait seconds:5
+list
+shot sent
+quit

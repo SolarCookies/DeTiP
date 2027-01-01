@@ -1,0 +1,8 @@
+# journal_open: the journal opened from the star menu's Journal leaf, on its index (docs/native_routes.md), from a saved
+# garden as load_garden's.
+include load_garden.txt
+wait focus:Shovel/240 pressing x every 4   # the star menu, on its first leaf (X waits out any video)
++0.5:lstick_down+lstick_right/0.8
+wait focus:Journal
++1:a
+wait scene:journal_border/60

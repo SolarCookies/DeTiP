@@ -1,0 +1,15 @@
+# new_garden: from the title to a new garden, played (docs/native_routes.md). The saves folder starts empty (no profile)
+# and the settings skip the story's intro (skip_story_intro = true) but keep cutscenes (no_cutscenes = false).
+wait text:Press START/240
+wait text:Save Game Profile/90 pressing a every 3   # the title takes a press only a while after it shows
+wait text:Play a Garden/90 pressing a every 3       # Yes to making a profile, then Done on the auto save warning
++0.5:a
+wait text:New Garden
++0.5:a
+wait keyboard                    # the garden's name, kept as it comes
++0.5:start
+wait garden/240
+wait scene:attract/60            # the story's intro movie, which a new garden plays even with the intro skipped
+wait not scene:attract/240
+wait seconds:2
+shot garden

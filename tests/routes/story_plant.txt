@@ -1,0 +1,46 @@
+# story_plant: Warm Up's planting, from story_tappoppy: the spade put away (B), the flagged poppy seed picked up (A on
+# "Pick Up", pressed again only while it is still offered, as a first sighting may take a press), the tutorial's
+# zoom to the seed hole, and the seed planted in the hole (A, pressed again until the guide stops asking for it).
+include story_tappoppy.txt
+option --cursor-to 0-90:444         # the dropped, flagged seed, held there while the route presses
+wait seconds:12 pressing b every 4  # the spade put away: with no tool the seed can be picked up
+# A first sighting can arrive here: its remote camera holds the pad (focus "binoculars") until it ends, and afterwards
+# its alert can stay the alerts bar's focus, where A goes to the alert. D-pad presses do not leave the bar then (they
+# swap tools); the seed's own Information pip (Y, closed by story_viewreqs' always step) hands the pad back.
+wait not focus:binoculars/60
+wait seconds:1
+if focus:scene_Ingame_Alert goto alert_held
+if text:Pick Up goto seed_found
+option --cursor-to 0-90:444:other   # the nearest seed was another (one still on a poppy is not offered): the other
+wait seconds:3
+wait not focus:binoculars/60
+if focus:scene_Ingame_Alert goto alert_held
+wait text:Pick Up/60 pressing b every 4
+if focus:scene_Ingame_Alert goto alert_held
+if text:Pick Up goto seed_found
+label alert_held
++0.5:y                              # the seed's Information pip
+wait seconds:4
+wait not scene:Ingame_Pip/20
+wait seconds:1
+if focus:scene_Ingame_Alert goto alert_held_again
+if text:Pick Up goto seed_found
+label alert_held_again
++0.5:y
+wait seconds:4
+wait not scene:Ingame_Pip/20
+wait text:Pick Up/30 pressing b every 4
+label seed_found
+wait not text:Pick Up/60 pressing a every 6   # picked up (pressed again only if a first sighting took the press;
+                                    # a press while carrying would drop the seed again)
+wait seconds:2
+wait not scene:remotecamera/30      # the tutorial's zoom to the seed hole, which holds the pad
+wait text:Drop/30                   # carrying it
+option --cursor-to 0-60:499         # the seed hole, held there while the route presses
+wait seconds:3
+wait text:Plant/30                  # "Press the Plant button"
+shot over_hole
+wait not text:Plant/60 pressing a every 3   # planted: the guide and the button menu no longer offer Plant
+option --cursor-to 0:499            # the hold let go
+wait seconds:3
+shot planted

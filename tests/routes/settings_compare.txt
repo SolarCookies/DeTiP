@@ -1,0 +1,54 @@
+# settings_compare: every graphics option's comparison in the PC settings, over a saved garden (docs/native_settings.md,
+# Comparing a graphics option). As load_garden: the saves folder holds at least one garden.
+include load_garden.txt
++1:key_F11
++1:right_shoulder         # the Graphics page
++1:x                      # Anti-aliasing (taken as two pictures)
+wait seconds:3
+shot cmp_anti_aliasing
++0.5:dpad_down            # Shadow Resolution (two pictures)
+wait seconds:3
+shot cmp_shadow_resolution
++0.5:dpad_down            # Grass Layers (frames taking turns)
+wait seconds:1.5
+shot cmp_grass_layers
++0.5:dpad_right           # 8 against the default 12
+wait seconds:1.5
+shot cmp_grass_layers_8
++0.5:y                    # back to 12 (Default)
++0.5:dpad_down            # Fur Layers
+wait seconds:1.5
+shot cmp_fur_layers
++0.5:dpad_down            # Fur Style
+wait seconds:1.5
+shot cmp_fur_style
++0.5:dpad_down            # Fur Physics
+wait seconds:1.5
+shot cmp_fur_physics
++0.5:dpad_down            # LOD Distance
+wait seconds:1.5
+shot cmp_lod_distance
++0.5:dpad_down            # Fur LOD Distance
+wait seconds:1.5
+shot cmp_fur_lod_distance
++0.5:dpad_down            # Membrane Motion
+wait seconds:1.5
+shot cmp_membrane_motion
++0.5:dpad_down            # Bloom
+wait seconds:1.5
+shot cmp_bloom
++0.5:dpad_down            # Depth of Field
+wait seconds:1.5
+shot cmp_depth_of_field
++0.5:dpad_down            # Screen Effects
+wait seconds:1.5
+shot cmp_screen_effects
++0.5:right_shoulder       # the Performance page: the comparison shuts with the page
++1:x                      # Renderer (two pictures)
+wait seconds:3
+shot cmp_renderer
++0.5:x                    # the comparison shut
++0.5:key_F11              # the PC settings shut
+wait seconds:2
+shot closed
+quit

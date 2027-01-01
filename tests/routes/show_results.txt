@@ -1,0 +1,46 @@
+# show_results: The P Factor played through to its results and back to the garden (docs/native_competitions.md), from
+# the saves race.txt names. The judge is picked with the left stick and A; the AI pick theirs on a timer.
+include load_garden.txt
+option --compete 0:65
+wait scene:competitionlobby/180
+wait focus:playerItem1
++1:dpad_up                       # the competition's type
+wait focus:typeDownArrow
++0.5:a
+wait text:The P Factor/30
+wait seconds:1
+shot lobby
++0.5:dpad_down
+wait focus:playerItem1/10
++0.5:dpad_right
+wait focus:playerPinata1
++0.5:dpad_right
+wait focus:playerCheck1
++0.5:a                           # ready
+wait not scene:competitionlobby/120
+wait text:Select Your Judge/180
+wait seconds:2
++0.5:lstick_left/0.3             # along the list, off the locked judges ("?") in the middle
++0.7:lstick_left/0.3
++0.7:lstick_left/0.3
++1:a
+wait seconds:2
+shot judge
+wait seconds:30
+shot show
+wait text:Competition Results/600
+wait seconds:2
+shot show_results
++1:back                          # Back to Lobby
+wait scene:competitionlobby/120
+wait seconds:2
+shot lobby_again
++1:back                          # Garden
+wait text:Are you sure you want to quit/30
+shot leave
++1:a                             # yes
+wait not scene:competitionlobby/60
+wait garden/120
+wait seconds:3
+shot garden_again
+quit

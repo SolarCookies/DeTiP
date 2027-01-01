@@ -1,0 +1,27 @@
+# show: The P Factor, the talent show, chosen in the competition lobby (docs/native_routes.md), from a saved garden as
+# race's.
+include load_garden.txt
+option --compete 0:65            # the resident entered at once
+wait scene:competitionlobby/180
+wait focus:playerItem1
++1:dpad_up                       # the competition's type
+wait focus:typeDownArrow
++0.5:a
+wait text:The P Factor/30
+wait seconds:1
+shot lobby
++0.5:dpad_down
+wait focus:playerItem1/10
++0.5:dpad_right
+wait focus:playerPinata1
++0.5:dpad_right
+wait focus:playerCheck1
++0.5:a                           # ready
+wait not scene:competitionlobby/120
+wait seconds:5
+list
+shot show
+wait seconds:10
+list
+shot show_later
+quit

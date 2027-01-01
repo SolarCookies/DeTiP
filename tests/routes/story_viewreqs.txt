@@ -1,0 +1,17 @@
+# story_viewreqs: Warm Up's first steps, from story_challenge: the visiting Bispotti selected with the cursor (the
+# cursor test option holds it on the visitor, as a player would steer it there), its requirements viewed with Y (the
+# info card: "Have 3 poppies in the garden.") and the card closed with B. From here on any pip that pops up (the
+# first sightings the garden's changes bring) is closed with A whatever the route is waiting on.
+include story_challenge.txt
+always scene:Ingame_Pip pressing a every 3   # from here on, Done on any pip that pops up (first sightings, hints)
+option --cursor-to 0-20:65:visitor
+wait text:Information/40         # the cursor holds the Bispotti: Y shows "Information"
++1:y
+wait text:Resident Requirements/30
+wait seconds:2
+shot requirements
+wait not text:Resident Requirements/20 pressing b every 2
+wait seconds:20                  # the cursor test option lets the Bispotti go
+option --cursor-at 0:0:-8        # the cursor back into the garden, where it started
+wait not text:into the garden/30
+wait seconds:2

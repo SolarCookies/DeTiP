@@ -1,0 +1,338 @@
+# Builds the game when a tag is pushed (docs/native_builds.md): a zip for Windows, an AppImage for Linux, a dmg for Mac, an ipa for the
+# iPad, an apk for Android and an nro for the Switch, and publishes them as the tag's release. Nothing is built for a plain push.
+# A tag ending in -windows, -linux, -mac, -ios, -android or -switch builds that one alone, to repair a release without paying for the
+# others: v0.4-ios puts its file on the release v0.4. Without such a release the file is only among the run's artifacts.
+name: Build
+
+on:
+  push:
+    tags: ["**"]
+
+permissions:
+  contents: read
+
+# The tag names the files, and without its v it is the version the launcher shows, both without the ending that picks a system. A slash
+# in it would not do in a file's name.
+env:
+  KEEP_DAYS: 14
+
+jobs:
+  windows:
+    name: Windows
+    if: ${{ !contains(github.ref_name, '-') || endsWith(github.ref_name, '-windows') }}
+    runs-on: windows-2025
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      # Visual Studio's own Clang: its C++ library refuses the older one the runner has on its PATH.
+      - name: Find the compiler
+        run: |
+          $studio = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath
+          $crt = Get-ChildItem "$studio\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT" -Directory | Sort-Object FullName | Select-Object -Last 1
+          "$studio\VC\Tools\Llvm\x64\bin" >> $env:GITHUB_PATH
+          "CRT_FOLDER=$($crt.FullName -replace '\\', '/')" >> $env:GITHUB_ENV
+      - name: Configure
+        run: |
+          clang++ --version
+          $tag = "$env:GITHUB_REF_NAME" -replace '/', '-' -replace '-windows$', ''
+          "PACKAGE=DeTiP-$tag-windows-x64" >> $env:GITHUB_ENV
+          cmake --preset win-amd64-release "-DDETIP_VERSION=$($tag -replace '^v', '')" "-DDETIP_CRT_FOLDER=$env:CRT_FOLDER" "-DDETIP_RECORD_RUNS=OFF"
+      - name: Build
+        run: cmake --build --preset win-amd64-release --target detip_native detip_install
+      - name: Package
+        run: |
+          cmake --install out/native/win-amd64-release --component game --prefix "package/$env:PACKAGE"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Compress-Archive -Path "package/$env:PACKAGE" -DestinationPath "$env:PACKAGE.zip"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.PACKAGE }}.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: ${{ env.KEEP_DAYS }}
+
+  # Made once for Linux, Mac and iPad, on an ordinary Linux: Microsoft's shader compiler has no release for a Mac, and the one for Linux
+  # does not start on a system as old as the one the Linux game is built on.
+  shaders:
+    name: Shaders
+    if: ${{ !contains(github.ref_name, '-') || endsWith(github.ref_name, '-linux') || endsWith(github.ref_name, '-mac') || endsWith(github.ref_name, '-ios') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install what the build needs
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends ninja-build clang-20
+      - name: Build
+        run: DETIP_CMAKE_ARGS="-DDETIP_EXTRA_SHADER_FORMATS=msl -DSDL_UNIX_CONSOLE_BUILD=ON" DETIP_TARGETS=detip_shaders bash build.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shaders
+          path: out/native/linux-amd64-release/bin/shaders
+          if-no-files-found: error
+          retention-days: 1
+
+  # Built in Valve's Steam Runtime 3 SDK: its system libraries are of 2020, so what it makes runs on the Steam Deck and on nearly
+  # every distribution since then.
+  linux:
+    name: Linux
+    if: ${{ !contains(github.ref_name, '-') || endsWith(github.ref_name, '-linux') }}
+    needs: shaders
+    runs-on: ubuntu-24.04
+    container: registry.gitlab.steamos.cloud/steamrt/sniper/sdk:3.0.20261209.273065
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      # The SDK's newest C++ library, which its GCC 14 keeps in a folder of its own, and the older GCC's for what that one lacks.
+      CXXFLAGS: --gcc-install-dir=/usr/lib/gcc-14/lib/gcc/x86_64-linux-gnu/14
+      LDFLAGS: -L/usr/lib/gcc-14/lib/gcc/x86_64-linux-gnu/14 -L/usr/lib/gcc/x86_64-linux-gnu/10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: actions/download-artifact@v8
+        with:
+          name: shaders
+          path: shaders
+      # The SDK has all else, but its own Clang is an old one.
+      - name: Install the compiler
+        run: |
+          curl --fail --silent --show-error --output /etc/apt/trusted.gpg.d/llvm.asc https://apt.llvm.org/llvm-snapshot.gpg.key
+          echo "deb https://apt.llvm.org/bullseye/ llvm-toolchain-bullseye-20 main" > /etc/apt/sources.list.d/llvm.list
+          apt-get update && apt-get install --yes --no-install-recommends clang-20 nasm squashfs-tools
+          echo /usr/lib/llvm-20/bin >> "$GITHUB_PATH"
+      - name: Configure
+        run: |
+          tag="${GITHUB_REF_NAME//\//-}"
+          tag="${tag%-linux}"
+          echo "PACKAGE=DeTiP-$tag-linux-x64" >> "$GITHUB_ENV"
+          bash scripts/ffmpeg.sh ffmpeg
+          cmake --preset linux-amd64-release -DDETIP_RECORD_RUNS=OFF "-DDETIP_VERSION=${tag#v}" "-DDETIP_SHADER_FOLDER=$PWD/shaders" "-DDETIP_FFMPEG_FOLDER=$PWD/ffmpeg"
+      - name: Build
+        run: cmake --build --preset linux-amd64-release --target detip_native detip_install
+      - name: Package
+        run: |
+          cmake --install out/native/linux-amd64-release --component game --strip --prefix "package/$PACKAGE"
+          bash scripts/appimage.sh "package/$PACKAGE" "$PACKAGE.AppImage"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.PACKAGE }}.AppImage
+          archive: false
+          if-no-files-found: error
+          retention-days: ${{ env.KEEP_DAYS }}
+
+  mac:
+    name: Mac
+    if: ${{ !contains(github.ref_name, '-') || endsWith(github.ref_name, '-mac') }}
+    needs: shaders
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: actions/download-artifact@v8
+        with:
+          name: shaders
+          path: shaders
+      - name: Configure
+        run: |
+          tag="${GITHUB_REF_NAME//\//-}"
+          tag="${tag%-mac}"
+          echo "PACKAGE=DeTiP-$tag-mac-arm64" >> "$GITHUB_ENV"
+          bash scripts/ffmpeg.sh ffmpeg
+          cmake --preset mac-arm64-release -DDETIP_RECORD_RUNS=OFF "-DDETIP_VERSION=${tag#v}" "-DDETIP_SHADER_FOLDER=$PWD/shaders" "-DDETIP_FFMPEG_FOLDER=$PWD/ffmpeg"
+      - name: Build
+        run: cmake --build --preset mac-arm64-release --target detip_native detip_install -- -k 0  # every error in one run, as nobody has a Mac to find the next one on
+      - name: Package
+        run: |
+          cmake --install out/native/mac-arm64-release --component game --strip --prefix package
+          codesign --force --deep --sign - package/DeTiP.app
+          bash scripts/dmg.sh package/DeTiP.app "$PACKAGE.dmg"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.PACKAGE }}.dmg
+          archive: false
+          if-no-files-found: error
+          retention-days: ${{ env.KEEP_DAYS }}
+
+  # Without a signature, as an app for an iPad is signed for its owner: the player's own tool does it (docs/native_ios.md). Not stripped,
+  # so that the iPad's crash reports name the functions.
+  ios:
+    name: iPad
+    if: ${{ !contains(github.ref_name, '-') || endsWith(github.ref_name, '-ios') }}
+    needs: shaders
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: actions/download-artifact@v8
+        with:
+          name: shaders
+          path: shaders
+      - name: Configure
+        run: |
+          tag="${GITHUB_REF_NAME//\//-}"
+          tag="${tag%-ios}"
+          echo "PACKAGE=DeTiP-$tag-ios-arm64" >> "$GITHUB_ENV"
+          cmake --preset ios-release -DDETIP_RECORD_RUNS=OFF "-DDETIP_VERSION=${tag#v}" "-DDETIP_SHADER_FOLDER=$PWD/shaders"
+      - name: Build
+        run: cmake --build --preset ios-release --target detip_native -- -k 0  # every error in one run
+      - name: Package
+        run: |
+          cmake --install out/native/ios-release --component game --prefix package/Payload
+          plutil -lint package/Payload/DeTiP.app/Info.plist
+          cd package && zip --quiet --recurse-paths "$GITHUB_WORKSPACE/$PACKAGE.ipa" Payload
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.PACKAGE }}.ipa
+          archive: false
+          if-no-files-found: error
+          retention-days: ${{ env.KEEP_DAYS }}
+
+  # It makes its own shaders: a phone's graphics chip has no clip distances, which the ones for the other systems use.
+  android:
+    name: Android
+    if: ${{ !contains(github.ref_name, '-') || endsWith(github.ref_name, '-android') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      ANDROID_NDK: 29.0.14206865
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - name: Install what the build needs
+        run: |
+          sudo apt-get update && sudo apt-get install --yes --no-install-recommends ninja-build clang-20
+          [ -d "$ANDROID_HOME/ndk/$ANDROID_NDK" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ANDROID_NDK" > /dev/null
+      # The key is the repository's secret ANDROID_KEYSTORE, the file in base64: a phone updates the game only from a package signed
+      # with the same one. Without the secret the package gets a key of its own and installs only where the game is not yet.
+      - name: Take the key
+        env:
+          ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE" ]; then
+            echo "$ANDROID_KEYSTORE" | base64 --decode > "$RUNNER_TEMP/android.keystore"
+          else
+            echo "::warning::There is no secret ANDROID_KEYSTORE, so this package cannot update an installed game."
+          fi
+      - name: Build the shader tool
+        run: DETIP_CMAKE_ARGS="-DSDL_UNIX_CONSOLE_BUILD=ON" DETIP_TARGETS=detip_shader_tool bash build.sh
+      - name: Configure
+        run: |
+          tag="${GITHUB_REF_NAME//\//-}"
+          tag="${tag%-android}"
+          echo "PACKAGE=DeTiP-$tag-android-arm64" >> "$GITHUB_ENV"
+          cmake --preset android-release -DDETIP_RECORD_RUNS=OFF "-DDETIP_VERSION=${tag#v}" "-DDETIP_SHADER_TOOL=$PWD/out/native/linux-amd64-release/bin/detip_shader_tool" "-DDETIP_DXC=$(ls "$PWD"/out/tools/dxc_*/bin/dxc)" "-DDETIP_ANDROID_KEYSTORE=$RUNNER_TEMP/android.keystore"
+      - name: Build
+        run: |
+          cmake --build --preset android-release --target detip_android_apk
+          mv out/native/android-release/detip_native.apk "$PACKAGE.apk"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.PACKAGE }}.apk
+          archive: false
+          if-no-files-found: error
+          retention-days: ${{ env.KEEP_DAYS }}
+
+  # devkitPro's compiler is taken out of its own image, as its package server often turns build machines away. The shaders are made here,
+  # since the Switch's compiler for them comes with it.
+  switch:
+    name: Switch
+    if: ${{ !contains(github.ref_name, '-') || endsWith(github.ref_name, '-switch') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      DEVKITPRO_IMAGE: devkitpro/devkita64:latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - name: Install what the build needs
+        run: |
+          sudo apt-get update && sudo apt-get install --yes --no-install-recommends ninja-build clang-20
+          container=$(docker create "$DEVKITPRO_IMAGE")
+          docker cp "$container:/opt/devkitpro" - | sudo tar --extract --directory /opt  # copied to a folder, Docker refuses its links to the system
+      - name: Build the shader tool
+        run: DETIP_CMAKE_ARGS="-DSDL_UNIX_CONSOLE_BUILD=ON" DETIP_TARGETS=detip_shader_tool bash build.sh
+      - name: Configure
+        run: |
+          tag="${GITHUB_REF_NAME//\//-}"
+          tag="${tag%-switch}"
+          echo "PACKAGE=DeTiP-$tag-switch" >> "$GITHUB_ENV"
+          cmake --preset switch-release -DDETIP_RECORD_RUNS=OFF "-DDETIP_VERSION=${tag#v}" "-DDETIP_SHADER_TOOL=$PWD/out/native/linux-amd64-release/bin/detip_shader_tool" "-DDETIP_DXC=$(ls "$PWD"/out/tools/dxc_*/bin/dxc)"
+      - name: Build
+        run: |
+          cmake --build --preset switch-release --target detip_switch_nro
+          cp out/native/switch-release/bin/detip_native.nro "$PACKAGE.nro"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ env.PACKAGE }}.nro
+          archive: false
+          if-no-files-found: error
+          retention-days: ${{ env.KEEP_DAYS }}
+
+  # The release, a draft until every system's file is on it. It stays one when a system failed: what was built is there, and running the
+  # failed jobs again, or a tag for that system alone, adds the rest and publishes it.
+  release:
+    name: Release
+    if: ${{ !cancelled() && contains(needs.*.result, 'success') }}
+    needs: [windows, linux, mac, ios, android, switch]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+      SYSTEMS: 6  # each with one file
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: DeTiP-*
+          path: files
+          merge-multiple: true
+          skip-decompress: true  # the zip for Windows is the file itself
+      - name: Write what it says
+        run: |
+          cat > notes.md <<'NOTES'
+          You need your own copy of Viva Pinata: Trouble in Paradise, as a disc image or as the game's folder. The launcher installs from it the first time. An install takes 8.5 GB on a PC or a Mac and 6.5 GB on the others.
+
+          | File ends in | For | How to start it |
+          |---|---|---|
+          | `windows-x64.zip` | Windows | Unpack it and start `detip_native.exe` |
+          | `linux-x64.AppImage` | Linux and Steam Deck | Allow it to run as a program, then start it |
+          | `mac-arm64.dmg` | Macs with an Apple chip | Drag DeTiP to Applications. macOS refuses it the first time: allow it under System Settings, Privacy & Security, Open Anyway |
+          | `ios-arm64.ipa` | iPad | Install it with a tool that signs it with your Apple ID, such as Sideloadly |
+          | `android-arm64.apk` | Android | Open it on the phone and allow the install |
+          | `switch.nro` | Nintendo Switch with homebrew | Copy it to `/switch` on the card. Hold R while starting any game to open the homebrew menu, and start it there; from the album it has too little memory |
+
+          The Android, iPad and Switch versions are early and play no movies yet.
+          NOTES
+      - name: Publish
+        run: |
+          ls -l files
+          release="${TAG%-*}"
+          if ! gh release view "$release" > /dev/null 2>&1; then
+            if [ "$release" != "$TAG" ]; then
+              echo "::notice::There is no release $release, so the file is only among this run's artifacts."
+              exit 0
+            fi
+            gh release create "$release" --verify-tag --draft --title "DeTiP $release" --notes-file notes.md
+          fi
+          gh release upload "$release" files/DeTiP-* --clobber
+          if [ "$(gh release view "$release" --json assets --jq '.assets | length')" -ge "$SYSTEMS" ]; then
+            gh release edit "$release" --draft=false
+          else
+            echo "::warning::The release does not have every system's file yet, so it stays a draft."
+          fi

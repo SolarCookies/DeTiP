@@ -1,0 +1,38 @@
+# story_water: Warm Up's watering, from story_plant: the star menu's Watering Can leaf taken, the can held over the
+# seedling (the poppy nearest the cursor, which planting left over the seed hole), A held to pour until the guide asks
+# for the can to be put away, then the can put away (B, pressed again until the guide says to wait). The seedling is
+# sometimes watered before the player gets to it, and the tutorial then goes straight on to "Wait for the (Bispotti)
+# to reside", so the route checks first.
+include story_plant.txt
+wait seconds:20                     # the tutorial asks for the can, or goes on when the seedling was watered first
+if text:to reside goto watered      # ("Wait for the (Bispotti) to reside")
+wait not scene:remotecamera/90      # a first sighting's camera holds the pad while it shows
+option --cursor-at 0:4:-8           # the cursor beside the seedling, on open lawn: the tutorial opens the star menu
+wait not text:into the garden/20    # only with the cursor over the garden's ground ("Move the cursor into the garden")
+wait text:Back/60 pressing x every 5   # the star menu open (its B is "Back"; its scene stays listed while it fades)
+wait seconds:1
+if focus:Watering goto water_can
++0.5:lstick_left/0.8               # the Watering Can leaf
+wait seconds:1.5
+if focus:Watering goto water_can
+wait not scene:starmenu/20 pressing b every 2   # the menu left elsewhere by a press a pip took: open it again
+wait not scene:Ingame_Pip/30
+wait text:Back/60 pressing x every 5
+wait seconds:1
+wait focus:Watering/30 pressing lstick_left/0.8 every 2
+label water_can
+wait text:Put Away/30 pressing a every 3   # the can taken out (an A while the menu still opens is not taken)
+option --cursor-to 0-120:1073       # the seedling, held there while the can pours
+wait seconds:2
+shot can
+wait text:Put Away ?/90 pressing a/3 every 5   # A held to pour, again until the guide says "Press the (Put Away)
+                                    # button": the water reached the seedling (a pour can miss it while the cursor
+                                    # settles, and the guide then asks to select it again)
+wait seconds:1
+shot watered
+wait text:Wait for the/60 pressing b every 4   # the can put away: "Wait for the (Bispotti) to reside"
+wait not text:Put Away/30 pressing b every 3   # and put away even when the tutorial went on before it was
+option --cursor-to 0:1073           # the hold let go
+label watered
+wait seconds:2
+shot growing

@@ -1,0 +1,34 @@
+# story_trap: Bring 'em Back Alive!'s trap, from story_desert: the cursor taken off the Desert's signpost (over it X is
+# not the star menu), the star menu's Langston leaf (it carries the tutorial's cloud) opens Langston's TrapEase, where
+# the first Trap - Home Edition is free: chosen with A, Continue with A, placed with A where the cursor is (nudged onto
+# other sand when that spot is not free), and the shop left with Back (Finish Shopping). The bait hint's alert then
+# waits in the alerts bar.
+include story_desert.txt
+wait not scene:remotecamera/60
+wait text:Menu/30 pressing lstick_down/1 every 3   # the cursor off the signpost, over open sand
+wait text:Back/60 pressing x every 5   # the star menu open
+wait seconds:2
+wait focus:Langston/20 pressing lstick_down/0.8 every 2
++1:a
+wait text:Trap - Home Edition/60  # Langston's TrapEase
+wait seconds:2
++0.5:a
+wait text:Continue/20             # "I bet that will be irresistible to some candy-hungry Pinata."
++0.5:a
+wait text:Place Item ?/30         # the trap on the cursor: "Press the (Place Item) button"
++0.5:a
+wait seconds:2
+if text:Finish Shopping ? goto trap_placed   # placed; where the spot is not free the trap stays on the cursor
++0.5:lstick_down/0.6               # so the cursor is nudged onto other sand and A tried again
+wait seconds:1
++0.5:a
+wait seconds:2
+if text:Finish Shopping ? goto trap_placed
++0.5:lstick_left/0.6
+wait seconds:1
+wait text:Finish Shopping ?/30 pressing a every 3
+label trap_placed
+shot trap_placed
++0.5:back
+wait text:Bait Trap hint/60       # the bait hint's alert
+wait seconds:1

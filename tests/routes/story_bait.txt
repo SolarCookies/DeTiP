@@ -1,0 +1,38 @@
+# story_bait: Bring 'em Back Alive!'s bait, from story_trap: the bait hint read from the alerts bar ("It's not enough
+# to put down a trap and hope something will walk into it..."), stepping along the bar until the hint is the selected
+# alert, back to the garden, then the star menu's Bait Bag leaf (the menu opens on it) over the trap: "Buy And Bait" (A)
+# puts a Yam on the trap, and the bag is put away with B.
+include story_trap.txt
+wait seconds:6                    # let any other alert arrive before stepping along the bar
+wait not scene:Ingame_Pip/30
+wait not text:view the Alert/20 pressing dpad_down every 4   # into the alerts bar
+wait seconds:1
+if text:Bait Trap hint goto bait_hint
++0.5:dpad_left
+wait seconds:1
+if text:Bait Trap hint goto bait_hint
++0.5:dpad_left
+wait seconds:1
+if text:Bait Trap hint goto bait_hint
+wait text:Bait Trap hint/30 pressing dpad_right every 2
+label bait_hint
+wait seconds:1
+if text:Bait Trap hint goto bait_open
+wait text:Bait Trap hint/30 pressing dpad_left every 2
+label bait_open
+wait text:Open ?/20               # "Press the (Open) button"
++0.5:a
+wait text:lure the/20             # the hint's pip, closed by story_viewreqs' always step
+wait not text:lure the/30
+wait text:return to the garden/20
+wait not text:return to the garden/30 pressing dpad_up every 3
+wait text:Menu ?/30               # "Press the (Menu) button"
+wait text:Back/60 pressing x every 5   # the star menu open, on its Bait Bag leaf
+wait focus:Bait Bag/20
++1:a
+wait text:Buy And Bait ?/30       # the bag over the trap: "Press the (Buy And Bait) button"
++0.5:a
+wait text:Put Away ?/30           # baited: "Press the (Put Away) button"
+shot baited
+wait not text:Put Away ?/30 pressing b every 3
+wait seconds:2

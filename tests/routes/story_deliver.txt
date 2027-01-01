@@ -1,0 +1,145 @@
+# story_deliver: the trapped Sweetle delivered, from story_return: the star menu's Village ring opens on the Post leaf,
+# Fannie's greeting (A goes through her bubble first), A on My Received Crates spins the reels onto the posted trap's
+# crate ("Captured!!!"), Deliver This Crate (A) carries it out on the cursor, which moves onto open lawn until Drop
+# Crate is offered (A), then Unpack (Y), the Sweetle moved off the crate (A) and confirmed (Y). The Sweetle comes out as
+# a new visitor ("You have a new Sweetle visitor...") and the tutorial asks for its Information. A first sighting
+# arriving meanwhile can keep the pad's focus on its alert (as at story_plant's seed), so Unpack is pressed until the
+# unpack screen shows: up to five tries, each once any first sighting's pip and camera are done (Y in a pip picks its
+# other choices), with the cursor held on the crate (tag 175, Crate_traphome) so a pinata passing under it cannot take
+# the press. While a first sighting's alert holds the focus, A views it (its pip closes) and the pad comes back; Y on
+# the alert can open its pinata's card instead, which B closes.
+include story_return.txt
+wait not focus:binoculars/60
+wait focus:Shovel/120 pressing x every 4      # the star menu open
+wait seconds:1
+wait focus:Village/20 pressing lstick_down/0.8 every 2
++1:a
+wait seconds:3
+wait focus:Post/20 pressing lstick_up+lstick_left/0.8 every 2
++1:a
+wait text:Received Crates/120                 # Fannie's greeting over the Post Office's menu
+wait seconds:8
++0.5:a                                        # through her bubble
+wait seconds:2
++0.5:a                                        # My Received Crates: the reels spin onto the crate
+wait text:Deliver This Crate/30
+shot crate
++0.5:a                                        # Deliver This Crate: the crate out on the cursor
+wait seconds:3
++0.2:lstick_left/1.5
+wait seconds:1
+wait text:Drop Crate/20 pressing lstick_left/0.6 every 2
++0.5:a                                        # dropped (once it is down, A would pick it up again: A only while Drop shows)
+wait seconds:3
+if text:Drop Crate goto redrop1
+if garden goto dropped                        # (always true here: on past the retries)
+label redrop1
++0.2:lstick_left/0.4
+wait seconds:1
++0.5:a
+wait seconds:3
+if text:Drop Crate goto redrop2
+if garden goto dropped
+label redrop2
++0.2:lstick_left/0.4
+wait seconds:1
++0.5:a
+label dropped
+wait text:Unpack/30
+wait not focus:binoculars/60                  # a first sighting's camera holds the pad while it plays
+option --cursor-to 0-150:175                  # the cursor held on the dropped crate (Crate_traphome), not a passing pinata
+always text:Visit Requirements pressing b every 2   # Y on a first sighting's alert opens its pinata's card: Back
+always text:Basic Info pressing b every 2           # and Y on the resident opens its card: Back
+label try1
+wait not scene:Ingame_Pip/60
+wait not focus:binoculars/60
+if focus:First Sighting goto alert1
++0.5:y
+wait seconds:5
+if text:Move Pi goto unpacked
+if focus:First Sighting goto alert1
+if text:Unpack goto try2
+label alert1
+option --cursor-to 0-8:65                     # a resident Bispotti's Information (Y), closed again, gives the pad back
+wait seconds:2
++0.5:y
+wait seconds:4
+option --cursor-to 0-150:175
+wait seconds:2
+label try2
+wait not scene:Ingame_Pip/60
+wait not focus:binoculars/60
+if focus:First Sighting goto alert2
++0.5:y
+wait seconds:5
+if text:Move Pi goto unpacked
+if focus:First Sighting goto alert2
+if text:Unpack goto try3
+label alert2
+option --cursor-to 0-8:65                     # a resident Bispotti's Information (Y), closed again, gives the pad back
+wait seconds:2
++0.5:y
+wait seconds:4
+option --cursor-to 0-150:175
+wait seconds:2
+label try3
+wait not scene:Ingame_Pip/60
+wait not focus:binoculars/60
+if focus:First Sighting goto alert3
++0.5:y
+wait seconds:5
+if text:Move Pi goto unpacked
+if focus:First Sighting goto alert3
+if text:Unpack goto try4
+label alert3
+option --cursor-to 0-8:65                     # a resident Bispotti's Information (Y), closed again, gives the pad back
+wait seconds:2
++0.5:y
+wait seconds:4
+option --cursor-to 0-150:175
+wait seconds:2
+label try4
+wait not scene:Ingame_Pip/60
+wait not focus:binoculars/60
+if focus:First Sighting goto alert4
++0.5:y
+wait seconds:5
+if text:Move Pi goto unpacked
+if focus:First Sighting goto alert4
+if text:Unpack goto try5
+label alert4
+option --cursor-to 0-8:65                     # a resident Bispotti's Information (Y), closed again, gives the pad back
+wait seconds:2
++0.5:y
+wait seconds:4
+option --cursor-to 0-150:175
+wait seconds:2
+label try5
+wait not scene:Ingame_Pip/60
+wait not focus:binoculars/60
+if focus:First Sighting goto alert5
++0.5:y
+wait seconds:5
+if text:Move Pi goto unpacked
+if focus:First Sighting goto alert5
+if text:Unpack goto try6
+label alert5
+option --cursor-to 0-8:65                     # a resident Bispotti's Information (Y), closed again, gives the pad back
+wait seconds:2
++0.5:y
+wait seconds:4
+option --cursor-to 0-150:175
+wait seconds:2
+label try6
+wait text:Move Pi/20                          # five tries, each after any pip and sighting camera, then give up
+label unpacked
+always off
+always scene:Ingame_Pip pressing a every 3    # story_viewreqs' pip step again
+option --cursor-to 0:175                      # the hold let go
++0.2:lstick_up/0.8
+wait seconds:1
++0.5:a
+wait text:Confirm/20
++0.5:y
+wait text:new Sweetle visitor/90
+shot delivered

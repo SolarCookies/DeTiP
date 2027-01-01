@@ -1,0 +1,16 @@
+# camera_photo: a photo taken with the camera tool and seen in My Photos (docs/native_routes.md), from a new garden as
+# new_garden's.
+include new_garden.txt
+option --camera-tool 0           # the cursor takes out the camera
+wait text:Take Photo/60          # the camera's prompts
++1:a                             # the shutter
+wait text:Use Camera/60          # the slideshow with the new photo
+wait seconds:1
+shot slideshow
++0.5:b
+wait text:My Photos/30
++0.5:y
+wait seconds:3
+list
+shot my_photos
+quit

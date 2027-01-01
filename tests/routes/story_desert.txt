@@ -1,0 +1,11 @@
+# story_desert: into the Dessert Desert, from story_challenge2: the Desert's signpost selected and "Visit the Dessert
+# Desert" chosen with A; the Desert loads under its border and its first sightings play.
+include story_challenge2.txt
+option --cursor-to 0-60:2169       # the Desert's signpost, held there while the route presses
+wait text:Visit the Dessert Desert/30
++0.5:a
+wait scene:SubGarden_Desert_Border/60
+option --cursor-to 0:2169          # the hold let go
+wait not scene:SubGarden_Desert_Border/120
+wait seconds:5
+shot desert

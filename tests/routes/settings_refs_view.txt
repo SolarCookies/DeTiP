@@ -1,0 +1,92 @@
+# settings_refs_view: each graphics option's comparison opened, then switched between Reference and Your scene with the
+# right stick's press (docs/native_settings.md, Reference pictures). As load_garden: the saves folder holds a garden.
+include load_garden.txt
++1:key_F11
++1:right_shoulder         # the Graphics page
++1:x                      # the first option's comparison
+wait seconds:3
+shot ref_anti_aliasing
++0.3:rstick_press
+wait seconds:3
+shot ref_anti_aliasing_switched
++0.3:rstick_press
++0.5:dpad_down
+wait seconds:3
+shot ref_shadow_resolution
++0.3:rstick_press
+wait seconds:3
+shot ref_shadow_resolution_switched
++0.3:rstick_press
++0.5:dpad_down
+wait seconds:3
+shot ref_grass_layers
++0.3:rstick_press
+wait seconds:3
+shot ref_grass_layers_switched
++0.3:rstick_press
++0.5:dpad_down
+wait seconds:3
+shot ref_fur_layers
++0.3:rstick_press
+wait seconds:3
+shot ref_fur_layers_switched
++0.3:rstick_press
++0.5:dpad_down
+wait seconds:3
+shot ref_fur_physics
++0.3:rstick_press
+wait seconds:3
+shot ref_fur_physics_switched
++0.3:rstick_press
++0.5:dpad_down
+wait seconds:3
+shot ref_lod_distance
++0.3:rstick_press
+wait seconds:3
+shot ref_lod_distance_switched
++0.3:rstick_press
++0.5:dpad_down
+wait seconds:3
+shot ref_fur_lod_distance
++0.3:rstick_press
+wait seconds:3
+shot ref_fur_lod_distance_switched
++0.3:rstick_press
++0.5:dpad_down
+wait seconds:3
+shot ref_membrane_motion
++0.3:rstick_press
+wait seconds:3
+shot ref_membrane_motion_switched
++0.3:rstick_press
++0.5:dpad_down
+wait seconds:3
+shot ref_bloom
++0.3:rstick_press
+wait seconds:3
+shot ref_bloom_switched
++0.3:rstick_press
++0.5:dpad_down
+wait seconds:3
+shot ref_depth_of_field
++0.3:rstick_press
+wait seconds:3
+shot ref_depth_of_field_switched
++0.3:rstick_press
++0.5:dpad_down
+wait seconds:3
+shot ref_screen_effects
++0.3:rstick_press
+wait seconds:3
+shot ref_screen_effects_switched
++0.3:rstick_press
++0.5:right_shoulder       # the Performance page
++1:x                      # Renderer
+wait seconds:4
+shot ref_renderer
++0.3:rstick_press
+wait seconds:4
+shot ref_renderer_switched
++0.5:x
++0.5:key_F11
+quit

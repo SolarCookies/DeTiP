@@ -1,0 +1,22 @@
+# live_join: from the title into NetTestA's garden through Xbox LIVE's Custom Match search, signed in (net2.sh).
+wait text:Press START/240
+wait text:Play a Garden/120 pressing a every 3
+wait seconds:1
+wait text:on Xbox LIVE/30 pressing lstick_right/0.3 every 2.5
++1:a
+wait text:Create Game - Set up/120
+wait seconds:1
+wait text:Custom Match/20 pressing lstick_right/1 every 3
++1:a
+wait text:Search Options/30
+wait seconds:1
+wait focus:search_button/20 pressing dpad_down every 2
++1:a
+wait text:NetTestA/180 pressing x every 10   # the host's garden in the results (Refresh until it shows)
+wait seconds:1
+shot search
++0.5:a
+wait garden/300 pressing a every 10
+wait not scene:loadingborder/180
+wait seconds:2
+shot garden
