@@ -41,7 +41,15 @@ option(DETIP_PC_TOOLS "Build the installer's own program and the self tests" ${d
 # A phone, a tablet or a console (platform::IsWithoutDesktop): the launcher runs the installer inside the game, as such a system lets
 # a program start no other, and is laid out for a small screen. On a PC it can be turned on to look at that launcher.
 option(DETIP_WITHOUT_DESKTOP "Build for a phone, a tablet or a console" ${CMAKE_CROSSCOMPILING})
-set(DETIP_VERSION "0.1" CACHE STRING "The version shown to the player and written into the Mac's app bundle")
+set(DETIP_LOCAL_VERSION "0.1")  # what DETIP_VERSION is unless the build is told, as a release's is from its tag
+set(DETIP_VERSION "${DETIP_LOCAL_VERSION}" CACHE STRING "The version shown to the player and written into the Mac's app bundle")
+# The name the leaderboards' server knows this build by: "DeTiP 0.2.1" for a release, "DeTiP dev" for any other build. The server
+# refuses scores from releases older than its newest, and takes a dev build's from its admins alone, so a local build must not name a release.
+set(DETIP_BUILD_NAME "DeTiP dev")
+string(REGEX MATCH "^[0-9]+(\\.[0-9]+)*" detip_release "${DETIP_VERSION}")
+if(detip_release AND NOT DETIP_VERSION STREQUAL DETIP_LOCAL_VERSION)
+    set(DETIP_BUILD_NAME "DeTiP ${detip_release}")
+endif()
 
 enable_testing()
 
@@ -192,7 +200,7 @@ set(DETIP_NATIVE_REXLIVELESS_DIR "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/RexLive
 if(EXISTS "${DETIP_NATIVE_REXLIVELESS_DIR}/include/rexglue_guide/native.h")
     include("${DETIP_NATIVE_REXLIVELESS_DIR}/CMakeLists.txt")
     rexglue_guide_attach(detip_native_platform)
-    target_compile_definitions(detip_native_platform PRIVATE DETIP_NATIVE_REXLIVELESS=1)
+    target_compile_definitions(detip_native_platform PRIVATE DETIP_NATIVE_REXLIVELESS=1 "DETIP_BUILD_NAME=\"${DETIP_BUILD_NAME}\"")
 else()
     message(STATUS "RexLiveless is not checked out (git submodule update --init thirdparty/RexLiveless): no online play")
 endif()

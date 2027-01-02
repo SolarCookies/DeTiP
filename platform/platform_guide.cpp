@@ -147,6 +147,7 @@ void StartLive() {
   rl::LiveOptions options;
   options.title_id = online::kOnlineTitleId;
   options.title_name = std::string(online::kOnlineTitleName);
+  options.build = DETIP_BUILD_NAME;  // the server refuses scores that name no build (CMakeLists.txt)
   // An invite the player accepted on RexLiveless's "Game Invite" message: the game hears XN_LIVE_INVITE_ACCEPTED for the
   // first player and reads it (XInviteGetAcceptedInfo), as a console's title does.
   options.invite_accepted = [] { NotifyPost(kNotifyLiveInviteAccepted, 0); };
