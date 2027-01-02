@@ -124,14 +124,17 @@ struct pinataactorSpeechbankInst_s {
 
 // pinataactorSpeechPhraseAsset_s: an open speech phrase asset (aid_misc_pinata_speechphrase_*), the data assetManOpen
 // gives for it (docs/native_install.md 10.4, Misc as native records), filled from the json's fields of the same names.
-// The console's record was four texts of fixed size: text at +0, eventsTag at +128, soundName at +256 and, past eight
-// bytes no reader reads, shopTextName at +392.
+// The console's record was four texts of fixed size and two words: text at +0, eventsTag at +128, soundName at +256,
+// minLevel at +384, maxLevel at +388 and shopTextName at +392.
 inline constexpr uint32_t kSpeechPhraseTextSize = 128;
+inline constexpr int32_t kSpeechPhraseLevelMax = 255;  // the maxLevel of a phrase for every level
 
 struct pinataactorSpeechPhraseAsset_s {
   std::string text;          // the aid of the phrase's loc text
   std::string eventsTag;     // its speech events asset (support::supportPinataSpeechPhraseGetEventsTag)
   std::string soundName;     // its sound's cue name, empty for none
+  int32_t minLevel = 0;      // the player levels it is gossip for (support::meSelectGossipAid)
+  int32_t maxLevel = kSpeechPhraseLevelMax;
   std::string shopTextName;  // the name of its text in the "shopspeech" table, for the shops' bubbles
 };
 

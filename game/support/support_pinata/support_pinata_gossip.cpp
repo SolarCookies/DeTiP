@@ -5,6 +5,8 @@
 
 #include "core/native.h"
 #include "game/asset/asset.h"
+#include "game/pinataactor/pinataactor_accessory_types.h"
+#include "game/player/player_types.h"
 #include "game/scene/scene_pinata_target.h"
 #include "game/support/support_pinata_animal.h"
 #include "game/support/support_pinata_animal_support.h"
@@ -37,6 +39,22 @@ constexpr uint32_t kMaxLevel = 255;
 
 constexpr uint32_t kAssetArraySize = 256;
 constexpr uint32_t kAidNameSize = 128;
+
+// Whether a phrase is gossip for a player of that level; a level past the greatest suits every phrase.
+bool SuitsLevel(const pinataactor::pinataactorSpeechPhraseAsset_s& phrase, uint32_t level) {
+  return level > kMaxLevel || (static_cast<int32_t>(level) >= phrase.minLevel && static_cast<int32_t>(level) <= phrase.maxLevel);
+}
+
+// Whether the player's heard lines (playerConversations_s::speechbubbleItems) have the phrase's text from that tag.
+bool WasHeard(const ds::dsList2_s* heard, int32_t tag, const pinataactor::pinataactorSpeechPhraseAsset_s& phrase) {
+  const auto* end = reinterpret_cast<const player::playerConversationsItem_s*>(heard->top.get());
+  for (const auto* item = reinterpret_cast<const player::playerConversationsItem_s*>(heard->base.get()); item < end; ++item) {
+    if (item->talkerTag == tag && asset::assetIdIsEqual(phrase.text.c_str(), item->loctextId) != 0) {
+      return true;
+    }
+  }
+  return false;
+}
 
 }  // namespace
 
@@ -152,25 +170,12 @@ uint32_t meSelectGossipAid(int32_t tag, player::playerInst_s* player, const char
     uint32_t index = static_cast<uint32_t>(static_cast<int32_t>(scaled));
     for (uint32_t tries = 0; tries < count; ++tries) {
       const char* name = reinterpret_cast<const char*>(array->aidList.base.get() + static_cast<uint32_t>(array->aidList.blockSize) * index);
-      const auto* gossip = static_cast<const supportPinataGossip_s*>(asset::assetManOpen(name));
+      const auto* gossip = static_cast<const pinataactor::pinataactorSpeechPhraseAsset_s*>(asset::assetManOpen(name));
       bool suits = false;
-      if (level <= kMaxLevel && (static_cast<int32_t>(level) < gossip->minLevel || static_cast<int32_t>(level) > gossip->maxLevel)) {
-        suits = false;
-      } else if (any != 0) {
-        suits = true;
-      } else {
-        bool wasHeard = false;
-        const uint8_t* end = heard->top;
-        for (const uint8_t* entry = heard->base; entry < end; entry += sizeof(supportPinataGossipHeard_s)) {
-          const auto* told = reinterpret_cast<const supportPinataGossipHeard_s*>(entry);
-          if (tag == told->tag && asset::assetIdIsEqual(reinterpret_cast<const char*>(gossip), told->aid) != 0) {
-            wasHeard = true;
-            break;
-          }
-        }
-        suits = !wasHeard;
+      if (gossip != nullptr) {
+        suits = SuitsLevel(*gossip, level) && (any != 0 || !WasHeard(heard, tag, *gossip));
+        asset::assetManCloseData(gossip);
       }
-      asset::assetManCloseUnitX(asset::meFindUnitByData(gossip));
       if (suits) {
         libcmt::strncpy_s(out, kAidNameSize, name, kAidNameSize - 1);
         found = 1;

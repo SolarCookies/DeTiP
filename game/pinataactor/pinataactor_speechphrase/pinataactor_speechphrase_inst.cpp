@@ -12,6 +12,7 @@
 #include "game/pinatajuice/pinatajuice.h"
 #include "game/scene/scene_sfx.h"
 #include "ml/ml_fpu.h"
+#include "platform/platform_log.h"
 
 namespace detip::native::pinataactor {
 
@@ -40,16 +41,28 @@ uint32_t PhraseCue(const pinataactorSpeechPhrase_s* phrase, bool* has) {
   return unit->sfxRef;
 }
 
+// What a phrase without an asset holds: no text and no sound. The original reads the same from address 0, where
+// everything is zero.
+const pinataactorSpeechPhraseAsset_s& EmptyPhrase() {
+  static const pinataactorSpeechPhraseAsset_s empty;
+  return empty;
+}
+
 const support::supportPinataSpeechPhrase_s* AsSpeaker(const pinataactorSpeechPhrase_s* phrase) {
   return reinterpret_cast<const support::supportPinataSpeechPhrase_s*>(phrase);
 }
 
 }  // namespace
 
-// pinataactorSpeechPhraseInit(aid): a new phrase of the asset, silent, with no duration yet.
+// pinataactorSpeechPhraseInit(aid): a new phrase of the asset, silent, with no duration yet. An aid no asset has gives
+// the empty phrase, so a phrase always has data.
 pinataactorSpeechPhrase_s* pinataactorSpeechPhraseInit(const char* aid) {
   pinataactorSpeechPhrase_s* phrase = static_cast<pinataactorSpeechPhrase_s*>(gl::glMemAlloc(sizeof(pinataactorSpeechPhrase_s)));
   const pinataactorSpeechPhraseAsset_s* data = static_cast<const pinataactorSpeechPhraseAsset_s*>(asset::assetManOpen(aid));
+  if (data == nullptr) {
+    platform::LogWarn("speech: no phrase asset \"{}\", an empty phrase is used", aid);
+    data = &EmptyPhrase();
+  }
   phrase->data = data;
   phrase->talker = nullptr;
   phrase->unit = nullptr;
@@ -67,7 +80,9 @@ DETIP_NATIVE(sub_82510D90, pinataactorSpeechPhraseInit);
 // pinataactorSpeechPhraseRelease(phrase): the asset closed, the cue's callbacks cleared, the sound released (and its
 // own unit freed), the speech events stopped, and the phrase freed.
 void pinataactorSpeechPhraseRelease(pinataactorSpeechPhrase_s* phrase) {
-  asset::assetManCloseData(phrase->data.get());
+  if (phrase->data.get() != &EmptyPhrase()) {
+    asset::assetManCloseData(phrase->data.get());
+  }
   phrase->data = nullptr;
   bool has = false;
   const uint32_t cue = PhraseCue(phrase, &has);

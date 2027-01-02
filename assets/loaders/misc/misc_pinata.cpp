@@ -15,11 +15,21 @@ namespace {
 using records::BytesOf;
 using records::Fields;
 
+// The phrase's least and greatest player level, in the json under the name the converter gives bytes it has no name for.
+// A mod's phrase may leave them out: it then suits every level.
+constexpr const char* kSpeechPhraseLevels = "unknown_180+0x0";
+
 bool SpeechPhrase(Fields& fields, const LoadRequest&, Loaded& out, std::string* problem) {
   pinataactor::pinataactorSpeechPhraseAsset_s phrase;
   fields.Read("text", phrase.text);
   fields.Read("eventsTag", phrase.eventsTag);
   fields.Read("soundName", phrase.soundName);
+  if (fields.Has(kSpeechPhraseLevels)) {
+    int32_t levels[2] = {};
+    fields.Read(kSpeechPhraseLevels, levels);
+    phrase.minLevel = levels[0];
+    phrase.maxLevel = levels[1];
+  }
   fields.Read("shopTextName", phrase.shopTextName);
   return fields.Give(std::move(phrase), sizeof(phrase), out, problem);
 }

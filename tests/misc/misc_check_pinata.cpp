@@ -21,6 +21,8 @@ void CheckSpeechPhrase(Check& c, const void* data) {
   c.T(0, 128, r.text, "text");
   c.T(128, 128, r.eventsTag, "eventsTag");
   c.T(256, 128, r.soundName, "soundName");
+  c.I32(384, r.minLevel, "minLevel");
+  c.I32(388, r.maxLevel, "maxLevel");
   c.T(392, 64, r.shopTextName, "shopTextName");
 }
 

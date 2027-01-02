@@ -95,19 +95,6 @@ struct supportPinataQueueEntry_s {
   int32_t priority;                  // +0x04
 };
 
-// supportPinataGossip_s: the levels of players a gossip asset suits (its name is the asset's own first bytes).
-struct supportPinataGossip_s {
-  char name[128];     // +0x00
-  int32_t minLevel;   // +0x80
-  int32_t maxLevel;   // +0x84
-};
-
-// supportPinataGossipHeard_s: a gossip line a player has heard from a tag (the aid text of the line first).
-struct supportPinataGossipHeard_s {
-  int32_t tag;       // +0x00
-  char aid[128];     // +0x04
-};
-
 // The callback of an experience, run on the pinata once enough memories of it are kept.
 using supportPinataMemoryExperienceFunc = void (*)(avatar::avatarInst_s* pinata);
 
