@@ -1,4 +1,4 @@
 [submodule "thirdparty/RexLiveless"]
 	path = thirdparty/RexLiveless
 	url = https://github.com/SolarCookies/RexLiveless.git
-	branch = pr-9-sdk
+	branch = discord
