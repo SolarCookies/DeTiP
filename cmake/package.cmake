@@ -59,14 +59,14 @@ if(DETIP_FFMPEG_LIBRARIES)
     install(FILES "${DETIP_FFMPEG_FOLDER}/COPYING.LGPLv2.1" DESTINATION "${detip_files}/licences" COMPONENT game RENAME "ffmpeg COPYING.LGPLv2.1.txt")
 endif()
 
-# Each library's licence, named after it.
-file(GLOB detip_licences "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/*/LICENSE*" "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/*/COPYING*")
+# Each library's licence, named after it, and the notice of what is in it from others.
+file(GLOB detip_licences "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/*/LICENSE*" "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/*/COPYING*" "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/*/NOTICE*")
 foreach(licence IN LISTS detip_licences)
     get_filename_component(folder "${licence}" DIRECTORY)
     get_filename_component(library "${folder}" NAME)
     get_filename_component(name "${licence}" NAME)
     if(NOT library STREQUAL "dxc")  # it builds the shaders and is not in the package
-        string(REGEX REPLACE "\\.txt$" "" name "${name}")
+        string(REGEX REPLACE "\\.(txt|md)$" "" name "${name}")
         install(FILES "${licence}" DESTINATION "${detip_files}/licences" COMPONENT game RENAME "${library} ${name}.txt")
     endif()
 endforeach()
